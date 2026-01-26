@@ -4,10 +4,94 @@ import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
 
+async function seedDatabase() {
+  // Seed Hero Content
+  const existingHero = await storage.getHeroContent();
+  if (!existingHero) {
+    await storage.createHeroContent({
+      badge: "Platform Konstruksi Terpadu #1 di Indonesia",
+      title: "Satu Platform Digital untuk Legalitas, Tender, & Proyek",
+      subtitle: "Mendukung badan usaha jasa konstruksi dari perizinan, tender, pelaksanaan proyek, keselamatan kerja, hingga praktik ekonomi sirkular dalam satu ekosistem terintegrasi.",
+      primaryButtonText: "Jelajahi Ekosistem",
+      secondaryButtonText: "Pelajari Lebih Lanjut",
+      backgroundImage: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070&auto=format&fit=crop",
+      isActive: true,
+    });
+  }
+
+  // Seed Modules
+  const existingModules = await storage.getModules();
+  if (existingModules.length === 0) {
+    const modulesData = [
+      { icon: "BookOpen", title: "Kompeten & Latih", description: "Pengembangan kompetensi usaha & tenaga kerja profesional.", features: ["Chatbot konsultasi kompetensi", "Generator dokumen usaha", "Mini apps & E-course digital"], type: "default", sortOrder: 1 },
+      { icon: "Users", title: "Tuman (Tenaga Kerja)", description: "Platform temu cepat tukang, mandor, dan pengguna jasa.", features: ["Pekerjaan konstruksi khusus", "Pekerjaan spesialis", "Infrastruktur skala masyarakat"], type: "default", sortOrder: 2 },
+      { icon: "Building", title: "RancangBangun", description: "Fasilitasi badan usaha dengan pengguna jasa untuk proyek bangunan.", features: ["Pekerjaan bangunan hunian", "Bagian dari bangunan", "Pekerjaan infrastruktur"], type: "default", sortOrder: 3 },
+      { icon: "ShoppingBasket", title: "Pasok (Marketplace)", description: "Marketplace pengadaan material & tenaga kerja terverifikasi.", features: ["Penyedia terverifikasi & aman", "Harga kompetitif pasar", "Sistem pembayaran escrow"], type: "default", sortOrder: 4 },
+      { icon: "FileText", title: "Tender", description: "Informasi proyek & Generator dokumen tender otomatis.", features: ["Informasi peluang proyek terkini", "Generator dokumen tender otomatis", "Template administrasi & teknis", "Checklist kepatuhan regulasi"], type: "featured", featuredLabel: "UNGGULAN", anchorId: "mod-tender", sortOrder: 5 },
+      { icon: "ShieldCheck", title: "Perizinan & Legalitas", description: "Layanan terpadu legalitas usaha dan sertifikasi konstruksi.", features: ["Jasa pengurusan SBU & SKK", "Legalitas perusahaan (NIB, NPWP)", "Izin lingkungan & operasional", "Reminder otomatis kadaluarsa"], type: "featured", featuredLabel: "WAJIB", anchorId: "mod-legalitas", sortOrder: 6 },
+      { icon: "PieChart", title: "Kendali Proyek", description: "Monitoring & kinerja proyek secara real-time dashboard.", features: ["Dashboard real-time progress", "Tracking progress proyek harian", "Reporting otomatis", "Monitoring biaya & deviasi waktu"], type: "featured", featuredLabel: "POPULER", anchorId: "mod-kendali", sortOrder: 7 },
+      { icon: "UserCheck", title: "Penilai Ahli", description: "Akses konsultasi teknis, administratif, hukum konstruksi.", features: ["Konsultasi ahli berpengalaman", "Review dokumen teknis", "Opini profesional & hukum"], type: "default", sortOrder: 8 },
+      { icon: "Truck", title: "Alat", description: "Sewa & manajemen peralatan konstruksi.", features: ["Marketplace sewa alat", "Sewa harian / mingguan fleksibel", "Manajemen inventaris", "Solusi hukum penggunaan alat"], type: "default", sortOrder: 9 },
+      { icon: "Wallet", title: "Financial", description: "Laporan keuangan, perpajakan, dan permodalan.", features: ["Laporan keuangan otomatis", "Kalkulator pajak konstruksi", "Konsultasi perpajakan", "Konsultasi permodalan (KUR/KJK)"], type: "default", anchorId: "mod-financial", sortOrder: 10 },
+      { icon: "HardHat", title: "Safety Ready", description: "Integrasi K3 dan keselamatan kerja di setiap tahapan proyek.", features: ["Rencana & Sistem Manajemen K3", "Checklist APD & Risk Assessment", "Training & Sertifikasi Safety", "Laporan insiden digital"], type: "safety", featuredLabel: "SAFETY FIRST", anchorId: "mod-safety", sortOrder: 11 },
+      { icon: "Leaf", title: "Ekonomi Sirkular", description: "Praktik konstruksi berkelanjutan dan pengelolaan limbah.", features: ["Manajemen limbah konstruksi (B3)", "Penggunaan material daur ulang", "Green Procurement & Sertifikasi", "Laporan keberlanjutan proyek"], type: "circular", featuredLabel: "SUSTAINABILITY", anchorId: "mod-circular", sortOrder: 12 },
+    ];
+    for (const mod of modulesData) {
+      await storage.createModule({ ...mod, isActive: true });
+    }
+  }
+
+  // Seed User Roles
+  const existingRoles = await storage.getUserRoles();
+  if (existingRoles.length === 0) {
+    const rolesData = [
+      { icon: "Building", title: "Badan Usaha", subtitle: "Kontraktor & Pengadaan", sortOrder: 1 },
+      { icon: "Users", title: "Anggota", subtitle: "Member Ekosistem", sortOrder: 2 },
+      { icon: "HardHat", title: "Tenaga Kerja", subtitle: "Tukang & Mandor", sortOrder: 3 },
+      { icon: "Users", title: "Masyarakat", subtitle: "Pengguna Jasa", sortOrder: 4 },
+      { icon: "Truck", title: "Mitra", subtitle: "Vendor Material & Alat", sortOrder: 5 },
+    ];
+    for (const role of rolesData) {
+      await storage.createUserRole({ ...role, isActive: true });
+    }
+  }
+
+  // Seed Benefits
+  const existingBenefits = await storage.getBenefits();
+  if (existingBenefits.length === 0) {
+    const benefitsData = [
+      { text: "Dikembangkan oleh ekosistem konstruksi profesional berpengalaman.", sortOrder: 1 },
+      { text: "Fokus pada kepatuhan & keberlanjutan usaha (SMAP).", sortOrder: 2 },
+      { text: "Terintegrasi penuh dari hulu ke hilir (End-to-End).", sortOrder: 3 },
+      { text: "Digital, praktis, dan data terverifikasi otomatis.", sortOrder: 4 },
+      { text: "Mendukung kewajiban pasca-sertifikasi badan usaha.", sortOrder: 5 },
+    ];
+    for (const benefit of benefitsData) {
+      await storage.createBenefit({ ...benefit, isActive: true });
+    }
+  }
+
+  // Seed CTA Content
+  const existingCta = await storage.getCtaContent();
+  if (!existingCta) {
+    await storage.createCtaContent({
+      title: "Siap Mengembangkan Usaha Konstruksi Anda?",
+      subtitle: "Gabung dalam ekosistem digital dokumentender.com. Dari legalitas, tender, proyek, safety, hingga keberlanjutan dalam satu platform terintegrasi.",
+      primaryButtonText: "Daftar Anggota Sekarang",
+      secondaryButtonText: "Konsultasi dengan Tim",
+      isActive: true,
+    });
+  }
+}
+
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
+  // Seed database on startup
+  await seedDatabase();
+
+  // Contact form
   app.post(api.contact.create.path, async (req, res) => {
     try {
       const input = api.contact.create.input.parse(req.body);
@@ -22,6 +106,54 @@ export async function registerRoutes(
       }
       throw err;
     }
+  });
+
+  // Get all modules
+  app.get(api.modules.list.path, async (req, res) => {
+    const mods = await storage.getModules();
+    res.json(mods);
+  });
+
+  // Get all user roles
+  app.get(api.userRoles.list.path, async (req, res) => {
+    const roles = await storage.getUserRoles();
+    res.json(roles);
+  });
+
+  // Get all benefits
+  app.get(api.benefits.list.path, async (req, res) => {
+    const benefitsList = await storage.getBenefits();
+    res.json(benefitsList);
+  });
+
+  // Get hero content
+  app.get(api.hero.get.path, async (req, res) => {
+    const hero = await storage.getHeroContent();
+    res.json(hero);
+  });
+
+  // Get CTA content
+  app.get(api.cta.get.path, async (req, res) => {
+    const cta = await storage.getCtaContent();
+    res.json(cta);
+  });
+
+  // Get all landing page content in one request
+  app.get(api.landingContent.get.path, async (req, res) => {
+    const [hero, mods, roles, benefitsList, cta] = await Promise.all([
+      storage.getHeroContent(),
+      storage.getModules(),
+      storage.getUserRoles(),
+      storage.getBenefits(),
+      storage.getCtaContent(),
+    ]);
+    res.json({
+      hero,
+      modules: mods,
+      userRoles: roles,
+      benefits: benefitsList,
+      cta,
+    });
   });
 
   return httpServer;
