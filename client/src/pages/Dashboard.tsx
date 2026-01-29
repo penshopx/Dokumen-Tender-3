@@ -4,6 +4,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { NotificationCenter } from "@/components/NotificationCenter";
+import { SmartSearch } from "@/components/SmartSearch";
+import { ActivityTimeline } from "@/components/ActivityTimeline";
 import { 
   FileText, 
   Shield, 
@@ -26,7 +29,8 @@ import {
   Calendar,
   MessageSquare,
   Sparkles,
-  ExternalLink
+  ExternalLink,
+  BarChart3
 } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import type { Opportunity, Product, UserProfile } from "@shared/schema";
@@ -42,6 +46,7 @@ const moduleLinks: Record<string, string> = {
   "Pendapatan": "/financial",
   "Alat": "/equipment",
   "Sewa Alat": "/equipment",
+  "Analytics": "/analytics",
 };
 
 const modulesByStakeholder: Record<string, Array<{icon: any, label: string, description: string, color: string}>> = {
@@ -215,9 +220,10 @@ export default function Dashboard() {
           </div>
           
           <div className="flex items-center gap-3">
-            <Button variant="ghost" size="icon" data-testid="button-notifications">
-              <Bell className="w-5 h-5" />
-            </Button>
+            <SmartSearch />
+            <div className="relative">
+              <NotificationCenter />
+            </div>
             <Button variant="ghost" size="icon" data-testid="button-settings">
               <Settings className="w-5 h-5" />
             </Button>
@@ -320,6 +326,39 @@ export default function Dashboard() {
             </div>
           </CardContent>
         </Card>
+
+        <div className="grid md:grid-cols-2 gap-4 mb-8">
+          <Link href="/analytics">
+            <Card className="hover-elevate cursor-pointer border-0 bg-gradient-to-r from-violet-500 to-purple-600">
+              <CardContent className="p-6">
+                <div className="flex items-center gap-4">
+                  <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center">
+                    <BarChart3 className="w-7 h-7 text-white" />
+                  </div>
+                  <div className="text-white">
+                    <h3 className="text-lg font-bold">Dashboard Analytics</h3>
+                    <p className="text-white/80 text-sm">Visualisasi data bisnis real-time dengan chart dan statistik</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
+          <Link href="/verify">
+            <Card className="hover-elevate cursor-pointer border-0 bg-gradient-to-r from-cyan-500 to-blue-600">
+              <CardContent className="p-6">
+                <div className="flex items-center gap-4">
+                  <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center">
+                    <Shield className="w-7 h-7 text-white" />
+                  </div>
+                  <div className="text-white">
+                    <h3 className="text-lg font-bold">Verifikasi Dokumen</h3>
+                    <p className="text-white/80 text-sm">QR Code untuk verifikasi keaslian dokumen tender</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
+        </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-8">
           {quickAccessModules.map((mod) => {
@@ -505,6 +544,10 @@ export default function Dashboard() {
               </CardContent>
             </Card>
           </div>
+        </div>
+
+        <div className="mt-6">
+          <ActivityTimeline limit={5} />
         </div>
       </main>
     </div>
