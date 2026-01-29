@@ -1,17 +1,24 @@
 import { Switch, Route } from "wouter";
 import { queryClient } from "./lib/queryClient";
-import { QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/use-auth";
 import LandingPage from "@/pages/LandingPage";
 import Dashboard from "@/pages/Dashboard";
+import ProfileSetup from "@/pages/ProfileSetup";
 import NotFound from "@/pages/not-found";
+import type { UserProfile } from "@shared/schema";
 
 function AuthenticatedRouter() {
-  const { user, isLoading } = useAuth();
+  const { user, isLoading: authLoading } = useAuth();
+  
+  const { data: profile, isLoading: profileLoading } = useQuery<UserProfile | null>({
+    queryKey: ["/api/profile"],
+    enabled: !!user,
+  });
 
-  if (isLoading) {
+  if (authLoading || (user && profileLoading)) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-50">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
@@ -20,9 +27,20 @@ function AuthenticatedRouter() {
   }
 
   if (user) {
+    if (!profile) {
+      return (
+        <Switch>
+          <Route path="/" component={ProfileSetup} />
+          <Route path="/setup" component={ProfileSetup} />
+          <Route component={ProfileSetup} />
+        </Switch>
+      );
+    }
+    
     return (
       <Switch>
         <Route path="/" component={Dashboard} />
+        <Route path="/setup" component={ProfileSetup} />
         <Route component={NotFound} />
       </Switch>
     );

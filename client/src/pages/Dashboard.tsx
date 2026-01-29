@@ -27,7 +27,60 @@ import {
 } from "lucide-react";
 import type { Opportunity, Product, UserProfile } from "@shared/schema";
 
-const quickAccessModules = [
+const modulesByStakeholder: Record<string, Array<{icon: any, label: string, description: string, color: string}>> = {
+  kontraktor: [
+    { icon: FileText, label: "Tender", description: "Cari peluang tender", color: "bg-amber-500" },
+    { icon: Shield, label: "Perizinan", description: "Kelola legalitas", color: "bg-blue-500" },
+    { icon: LayoutDashboard, label: "Proyek", description: "Pantau proyek", color: "bg-green-500" },
+    { icon: ShoppingCart, label: "Marketplace", description: "Beli material", color: "bg-purple-500" },
+    { icon: Truck, label: "Alat", description: "Sewa peralatan", color: "bg-orange-500" },
+    { icon: DollarSign, label: "Financial", description: "Keuangan & modal", color: "bg-emerald-500" },
+    { icon: HardHat, label: "Safety", description: "K3 & keselamatan", color: "bg-red-500" },
+    { icon: Recycle, label: "Sirkular", description: "Ekonomi sirkular", color: "bg-teal-500" },
+  ],
+  konsultan: [
+    { icon: FileText, label: "Tender", description: "Peluang konsultasi", color: "bg-amber-500" },
+    { icon: Shield, label: "Perizinan", description: "Sertifikasi profesi", color: "bg-blue-500" },
+    { icon: LayoutDashboard, label: "Pengawasan", description: "Monitor proyek", color: "bg-green-500" },
+    { icon: Users, label: "Klien", description: "Kelola klien", color: "bg-purple-500" },
+    { icon: DollarSign, label: "Financial", description: "Invoice & payment", color: "bg-emerald-500" },
+    { icon: HardHat, label: "Safety", description: "Audit K3", color: "bg-red-500" },
+  ],
+  vendor: [
+    { icon: ShoppingCart, label: "Produk", description: "Kelola katalog", color: "bg-purple-500" },
+    { icon: Truck, label: "Alat Sewa", description: "Sewakan peralatan", color: "bg-orange-500" },
+    { icon: Briefcase, label: "Order", description: "Kelola pesanan", color: "bg-blue-500" },
+    { icon: DollarSign, label: "Pendapatan", description: "Tracking income", color: "bg-emerald-500" },
+    { icon: Shield, label: "Legalitas", description: "Izin usaha", color: "bg-amber-500" },
+    { icon: Users, label: "Pelanggan", description: "Data pelanggan", color: "bg-teal-500" },
+  ],
+  supplier: [
+    { icon: ShoppingCart, label: "Marketplace", description: "Jual material", color: "bg-purple-500" },
+    { icon: Truck, label: "Pengiriman", description: "Track delivery", color: "bg-orange-500" },
+    { icon: Briefcase, label: "Order", description: "Kelola pesanan", color: "bg-blue-500" },
+    { icon: DollarSign, label: "Financial", description: "Invoice & escrow", color: "bg-emerald-500" },
+    { icon: Shield, label: "Legalitas", description: "Izin usaha", color: "bg-amber-500" },
+    { icon: Recycle, label: "Sirkular", description: "Material daur ulang", color: "bg-teal-500" },
+  ],
+  tenaga_kerja: [
+    { icon: Briefcase, label: "Lowongan", description: "Cari pekerjaan", color: "bg-amber-500" },
+    { icon: HardHat, label: "Safety", description: "Sertifikasi K3", color: "bg-red-500" },
+    { icon: Users, label: "Profil", description: "Keahlian & CV", color: "bg-blue-500" },
+    { icon: LayoutDashboard, label: "Riwayat", description: "History proyek", color: "bg-green-500" },
+    { icon: DollarSign, label: "Gaji", description: "Tracking upah", color: "bg-emerald-500" },
+    { icon: Shield, label: "Sertifikat", description: "SKK & SKA", color: "bg-purple-500" },
+  ],
+  masyarakat: [
+    { icon: Building2, label: "Kontraktor", description: "Cari kontraktor", color: "bg-amber-500" },
+    { icon: FileText, label: "Request", description: "Buat permintaan", color: "bg-blue-500" },
+    { icon: LayoutDashboard, label: "Proyek", description: "Pantau progres", color: "bg-green-500" },
+    { icon: Users, label: "Review", description: "Ulasan & rating", color: "bg-purple-500" },
+    { icon: DollarSign, label: "Pembayaran", description: "Status payment", color: "bg-emerald-500" },
+    { icon: ShoppingCart, label: "Material", description: "Beli langsung", color: "bg-orange-500" },
+  ],
+};
+
+const defaultModules = [
   { icon: FileText, label: "Tender", description: "Cari peluang tender", color: "bg-amber-500" },
   { icon: Shield, label: "Perizinan", description: "Kelola legalitas", color: "bg-blue-500" },
   { icon: LayoutDashboard, label: "Proyek", description: "Pantau proyek", color: "bg-green-500" },
@@ -36,6 +89,61 @@ const quickAccessModules = [
   { icon: DollarSign, label: "Financial", description: "Keuangan & modal", color: "bg-emerald-500" },
   { icon: HardHat, label: "Safety", description: "K3 & keselamatan", color: "bg-red-500" },
   { icon: Recycle, label: "Sirkular", description: "Ekonomi sirkular", color: "bg-teal-500" },
+];
+
+const welcomeMessages: Record<string, string> = {
+  kontraktor: "Kelola tender, proyek, dan tim Anda dalam satu platform terintegrasi",
+  konsultan: "Kelola klien dan proyek konsultasi Anda dengan mudah",
+  vendor: "Kelola katalog produk dan pesanan pelanggan Anda",
+  supplier: "Jual material dan kelola pengiriman dengan efisien",
+  tenaga_kerja: "Temukan peluang kerja sesuai keahlian Anda",
+  masyarakat: "Temukan kontraktor terpercaya untuk proyek Anda",
+};
+
+const quickActionsByStakeholder: Record<string, Array<{icon: any, label: string, testId: string}>> = {
+  kontraktor: [
+    { icon: FileText, label: "Ikuti Tender Baru", testId: "button-join-tender" },
+    { icon: ShoppingCart, label: "Beli Material", testId: "button-buy-material" },
+    { icon: Truck, label: "Sewa Alat", testId: "button-rent-equipment" },
+    { icon: Users, label: "Cari Tenaga Kerja", testId: "button-find-labor" },
+  ],
+  konsultan: [
+    { icon: FileText, label: "Ikuti Tender Konsultasi", testId: "button-join-consultation" },
+    { icon: LayoutDashboard, label: "Buat Laporan Proyek", testId: "button-create-report" },
+    { icon: Users, label: "Kelola Klien", testId: "button-manage-clients" },
+    { icon: Shield, label: "Perbarui Sertifikasi", testId: "button-update-cert" },
+  ],
+  vendor: [
+    { icon: ShoppingCart, label: "Tambah Produk", testId: "button-add-product" },
+    { icon: Truck, label: "Sewakan Alat", testId: "button-rent-equipment" },
+    { icon: Briefcase, label: "Kelola Order", testId: "button-manage-orders" },
+    { icon: DollarSign, label: "Tarik Dana", testId: "button-withdraw" },
+  ],
+  supplier: [
+    { icon: ShoppingCart, label: "Jual Material Baru", testId: "button-sell-material" },
+    { icon: Truck, label: "Update Stok", testId: "button-update-stock" },
+    { icon: Briefcase, label: "Kelola Order", testId: "button-manage-orders" },
+    { icon: DollarSign, label: "Tarik Dana", testId: "button-withdraw" },
+  ],
+  tenaga_kerja: [
+    { icon: Briefcase, label: "Cari Lowongan", testId: "button-find-jobs" },
+    { icon: HardHat, label: "Ikuti Pelatihan K3", testId: "button-k3-training" },
+    { icon: Users, label: "Update Profil", testId: "button-update-profile" },
+    { icon: Shield, label: "Upload Sertifikat", testId: "button-upload-cert" },
+  ],
+  masyarakat: [
+    { icon: Building2, label: "Cari Kontraktor", testId: "button-find-contractor" },
+    { icon: FileText, label: "Buat Permintaan Proyek", testId: "button-create-request" },
+    { icon: Users, label: "Lihat Review", testId: "button-view-reviews" },
+    { icon: ShoppingCart, label: "Beli Material", testId: "button-buy-material" },
+  ],
+};
+
+const defaultQuickActions = [
+  { icon: FileText, label: "Post Peluang Tender", testId: "button-post-tender" },
+  { icon: ShoppingCart, label: "Jual di Marketplace", testId: "button-sell-product" },
+  { icon: Truck, label: "Sewakan Alat", testId: "button-rent-equipment" },
+  { icon: Users, label: "Cari Tenaga Kerja", testId: "button-find-labor" },
 ];
 
 const stakeholderLabels: Record<string, string> = {
@@ -73,6 +181,10 @@ export default function Dashboard() {
 
   const displayName = user?.firstName || user?.email?.split("@")[0] || "Pengguna";
   const initials = displayName.substring(0, 2).toUpperCase();
+  const stakeholderType = profile?.stakeholderType || "";
+  const quickAccessModules = modulesByStakeholder[stakeholderType] || defaultModules;
+  const welcomeMessage = welcomeMessages[stakeholderType] || "Kelola bisnis konstruksi Anda dalam satu platform terintegrasi";
+  const quickActions = quickActionsByStakeholder[stakeholderType] || defaultQuickActions;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900">
@@ -124,7 +236,7 @@ export default function Dashboard() {
             Selamat datang, {displayName}!
           </h1>
           <p className="text-muted-foreground">
-            Kelola bisnis konstruksi Anda dalam satu platform terintegrasi
+            {welcomeMessage}
           </p>
         </div>
 
@@ -305,18 +417,16 @@ export default function Dashboard() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
-                <Button variant="outline" className="w-full justify-start" data-testid="button-post-tender">
-                  <FileText className="w-4 h-4 mr-2" /> Post Peluang Tender
-                </Button>
-                <Button variant="outline" className="w-full justify-start" data-testid="button-sell-product">
-                  <ShoppingCart className="w-4 h-4 mr-2" /> Jual di Marketplace
-                </Button>
-                <Button variant="outline" className="w-full justify-start" data-testid="button-rent-equipment">
-                  <Truck className="w-4 h-4 mr-2" /> Sewakan Alat
-                </Button>
-                <Button variant="outline" className="w-full justify-start" data-testid="button-find-labor">
-                  <Users className="w-4 h-4 mr-2" /> Cari Tenaga Kerja
-                </Button>
+                {quickActions.map((action) => (
+                  <Button 
+                    key={action.testId}
+                    variant="outline" 
+                    className="w-full justify-start" 
+                    data-testid={action.testId}
+                  >
+                    <action.icon className="w-4 h-4 mr-2" /> {action.label}
+                  </Button>
+                ))}
               </CardContent>
             </Card>
           </div>
