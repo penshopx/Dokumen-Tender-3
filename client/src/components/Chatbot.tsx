@@ -75,7 +75,35 @@ Asisten AI untuk kebutuhan lebih kompleks. Fitur:
 • Image Generation - buat gambar dengan AI
 • Deep Research - analisis topik mendalam
 • Product Photoshoot - foto produk profesional
-• Konsultasi dokumen tender dan proyek`
+• Konsultasi dokumen tender dan proyek`,
+
+    analytics: `**Dashboard Analytics**
+Visualisasi data bisnis secara real-time. Fitur:
+• Chart pendapatan bulanan
+• Statistik proyek aktif
+• Jumlah tender dan produk
+• Insight bisnis untuk pengambilan keputusan`,
+
+    verification: `**Verifikasi Dokumen**
+Sistem verifikasi keaslian dokumen tender. Fitur:
+• Scan QR Code pada dokumen
+• Cek validitas dokumen tender
+• Lihat detail dokumen asli
+• Akses publik tanpa login di /verify`,
+
+    smartsearch: `**Smart Search**
+Pencarian cepat ke semua modul. Fitur:
+• Tekan Cmd+K (Mac) atau Ctrl+K (Windows) untuk membuka
+• Cari halaman, modul, atau aksi
+• Quick links ke fitur populer
+• Navigasi cepat ke mana saja`,
+
+    notifications: `**Notification Center**
+Pusat notifikasi untuk update terbaru. Fitur:
+• Notifikasi real-time untuk aktivitas penting
+• Mark as read / unread
+• History notifikasi
+• Badge counter untuk notif yang belum dibaca`
   },
 
   stakeholders: `**Jenis Stakeholder di DokumenTender:**
@@ -143,6 +171,18 @@ function findAnswer(question: string): string {
   if (q.includes("ai chat") || q.includes("ai assistant") || q.includes("voice") || q.includes("transcription") || q.includes("image generation")) {
     return platformKnowledge.modules.aichat;
   }
+  if (q.includes("analytics") || q.includes("analitik") || q.includes("chart") || q.includes("grafik") || q.includes("statistik")) {
+    return platformKnowledge.modules.analytics;
+  }
+  if (q.includes("verifikasi") || q.includes("verification") || q.includes("qr") || q.includes("keaslian") || q.includes("asli") || q.includes("palsu")) {
+    return platformKnowledge.modules.verification;
+  }
+  if (q.includes("search") || q.includes("cari") || q.includes("ctrl+k") || q.includes("cmd+k")) {
+    return platformKnowledge.modules.smartsearch;
+  }
+  if (q.includes("notif") || q.includes("notification") || q.includes("pemberitahuan")) {
+    return platformKnowledge.modules.notifications;
+  }
   if (q.includes("stakeholder") || q.includes("kontraktor") || q.includes("konsultan") || q.includes("vendor") || q.includes("supplier") || q.includes("tenaga kerja") || q.includes("masyarakat")) {
     return platformKnowledge.stakeholders;
   }
@@ -167,6 +207,10 @@ function findAnswer(question: string): string {
 5. **Alat/Equipment** - Sewa peralatan
 6. **Peluang** - Cari peluang bisnis
 7. **AI Chat** - Asisten AI untuk kebutuhan kompleks
+8. **Analytics** - Dashboard analitik bisnis
+9. **Verifikasi** - Cek keaslian dokumen via QR
+10. **Smart Search** - Pencarian cepat (Cmd+K)
+11. **Notifikasi** - Pusat pemberitahuan
 
 Tanyakan modul spesifik untuk info lebih detail!`;
   }

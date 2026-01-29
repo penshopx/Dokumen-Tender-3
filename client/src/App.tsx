@@ -71,6 +71,7 @@ function AuthenticatedRouter() {
     <Switch>
       <Route path="/" component={LandingPage} />
       <Route path="/ai-chat" component={AIChat} />
+      <Route path="/verify" component={DocumentVerification} />
       <Route component={NotFound} />
     </Switch>
   );

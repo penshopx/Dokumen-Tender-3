@@ -30,12 +30,25 @@ client/
 │   │   ├── Dashboard.tsx       # Dashboard untuk user login (stakeholder-specific)
 │   │   ├── ProfileSetup.tsx    # Profile completion for new users
 │   │   ├── Opportunities.tsx   # Opportunity matching & browsing
+│   │   ├── Marketplace.tsx     # Material marketplace with escrow
+│   │   ├── TenderGenerator.tsx # Auto-generate tender documents
+│   │   ├── ProjectDashboard.tsx # Project monitoring
+│   │   ├── FinancialModule.tsx # Financial management
+│   │   ├── EquipmentRental.tsx # Equipment rental marketplace
+│   │   ├── AIChat.tsx          # AI Chat iframe integration
+│   │   ├── Analytics.tsx       # Business analytics dashboard
+│   │   ├── DocumentVerification.tsx # QR verification (public)
 │   │   └── not-found.tsx
 │   ├── components/
 │   │   ├── ui/                 # shadcn components
-│   │   ├── Navbar.tsx
+│   │   ├── Navbar.tsx          # Public navbar with verification
 │   │   ├── FeatureCard.tsx
-│   │   └── ContactForm.tsx
+│   │   ├── ContactForm.tsx
+│   │   ├── Chatbot.tsx         # Platform knowledge chatbot
+│   │   ├── SmartSearch.tsx     # Cmd+K global search
+│   │   ├── NotificationCenter.tsx # Notification panel
+│   │   ├── ActivityTimeline.tsx # User activity log
+│   │   └── FloatingChatButton.tsx # AI Chat floating button
 │   ├── hooks/
 │   │   ├── use-auth.ts         # Auth hook
 │   │   └── use-contact.ts
@@ -105,6 +118,13 @@ shared/
 - 2026-01-29: Added Financial Module for transaction tracking and cash flow reporting
 - 2026-01-29: Built Equipment Rental Marketplace for construction equipment with booking system
 - 2026-01-29: Added AI Chat integration (chat.dokumentender.com) with floating button and dashboard card
+- 2026-01-29: Added Dashboard Analytics with business data visualization
+- 2026-01-29: Implemented QR Code Document Verification (/verify) - public access
+- 2026-01-29: Added Activity Timeline for user accountability
+- 2026-01-29: Built Notification Center with read/unread states
+- 2026-01-29: Created Smart Search with Cmd+K shortcut for quick navigation
+- 2026-01-29: Integrated Chatbot with comprehensive platform knowledge
+- 2026-01-29: Added verification button to public navbar for document verification
 
 ## External Integrations
 - **AI Chat**: https://chat.dokumentender.com - AI assistant for tender documents, project analysis, construction consultation

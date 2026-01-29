@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { Link as ScrollLink } from "react-scroll";
-import { Building2, Menu, X } from "lucide-react";
+import { Building2, Menu, X, Shield } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -63,12 +63,28 @@ export function Navbar() {
               {link.name}
             </ScrollLink>
           ))}
+          <Link href="/verify">
+            <Button 
+              variant="outline"
+              size="sm"
+              className={cn(
+                "font-medium gap-1",
+                isScrolled 
+                  ? "border-primary/30 text-primary" 
+                  : "border-white/30 text-white bg-white/10"
+              )}
+              data-testid="button-verify-navbar"
+            >
+              <Shield className="w-4 h-4" />
+              Verifikasi
+            </Button>
+          </Link>
           <Button 
             className={cn(
-              "font-semibold shadow-lg transition-all hover:-translate-y-0.5",
+              "font-semibold shadow-lg transition-all",
               isScrolled 
-                ? "bg-primary hover:bg-primary/90 text-white" 
-                : "bg-white text-primary hover:bg-white/90"
+                ? "bg-primary text-white" 
+                : "bg-white text-primary"
             )}
             onClick={() => window.location.href = "/api/login"}
             data-testid="button-login-navbar"
@@ -99,8 +115,18 @@ export function Navbar() {
                     {link.name}
                   </ScrollLink>
                 ))}
+                <Link href="/verify">
+                  <Button 
+                    variant="outline"
+                    className="w-full mt-4"
+                    data-testid="button-verify-mobile"
+                  >
+                    <Shield className="w-4 h-4 mr-2" />
+                    Verifikasi Dokumen
+                  </Button>
+                </Link>
                 <Button 
-                  className="w-full mt-4 bg-primary text-white"
+                  className="w-full mt-2 bg-primary text-white"
                   onClick={() => window.location.href = "/api/login"}
                   data-testid="button-login-mobile"
                 >

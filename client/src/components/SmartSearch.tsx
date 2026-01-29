@@ -17,7 +17,8 @@ import {
   Users,
   ArrowRight,
   Clock,
-  Command
+  Command,
+  Shield
 } from "lucide-react";
 import { useLocation } from "wouter";
 
@@ -41,9 +42,11 @@ const allResults: SearchResult[] = [
   { id: '7', type: 'module', title: 'Sewa Alat', description: 'Rental peralatan konstruksi', path: '/equipment', icon: Truck, color: 'bg-orange-500' },
   { id: '8', type: 'module', title: 'AI Chat', description: 'Asisten AI untuk konstruksi', path: '/ai-chat', icon: MessageSquare, color: 'bg-indigo-600' },
   { id: '9', type: 'page', title: 'Analytics', description: 'Dashboard analitik bisnis', path: '/analytics', icon: BarChart3, color: 'bg-violet-500' },
-  { id: '10', type: 'action', title: 'Buat Tender Baru', description: 'Generate dokumen tender', path: '/tender-generator', icon: FileText, color: 'bg-amber-500' },
-  { id: '11', type: 'action', title: 'Tambah Produk', description: 'Jual produk di marketplace', path: '/marketplace', icon: ShoppingCart, color: 'bg-purple-500' },
-  { id: '12', type: 'action', title: 'Posting Peluang', description: 'Buat peluang bisnis baru', path: '/opportunities', icon: Briefcase, color: 'bg-green-500' },
+  { id: '10', type: 'page', title: 'Verifikasi Dokumen', description: 'Verifikasi keaslian dokumen QR', path: '/verify', icon: Shield, color: 'bg-cyan-500' },
+  { id: '11', type: 'action', title: 'Buat Tender Baru', description: 'Generate dokumen tender', path: '/tender-generator', icon: FileText, color: 'bg-amber-500' },
+  { id: '12', type: 'action', title: 'Tambah Produk', description: 'Jual produk di marketplace', path: '/marketplace', icon: ShoppingCart, color: 'bg-purple-500' },
+  { id: '13', type: 'action', title: 'Posting Peluang', description: 'Buat peluang bisnis baru', path: '/opportunities', icon: Briefcase, color: 'bg-green-500' },
+  { id: '14', type: 'action', title: 'Verifikasi Keaslian', description: 'Cek dokumen asli atau palsu', path: '/verify', icon: Shield, color: 'bg-cyan-500' },
 ];
 
 const recentSearches = ['tender', 'marketplace', 'proyek'];
