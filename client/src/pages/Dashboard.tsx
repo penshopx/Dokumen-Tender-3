@@ -293,20 +293,15 @@ export default function Dashboard() {
                 </div>
               </div>
               <div className="flex flex-col sm:flex-row gap-3">
-                <a 
-                  href="https://chat.dokumentender.com" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                >
+                <Link href="/ai-chat">
                   <Button 
                     className="bg-white text-indigo-600 hover:bg-white/90 font-semibold px-6"
                     data-testid="button-open-chat"
                   >
                     <MessageSquare className="w-4 h-4 mr-2" />
                     Buka AI Chat
-                    <ExternalLink className="w-3 h-3 ml-2" />
                   </Button>
-                </a>
+                </Link>
               </div>
             </div>
             <div className="mt-4 flex flex-wrap gap-2">

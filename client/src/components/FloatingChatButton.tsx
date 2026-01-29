@@ -1,9 +1,15 @@
 import { MessageSquare, X, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Link, useLocation } from "wouter";
 
 export function FloatingChatButton() {
   const [showTooltip, setShowTooltip] = useState(true);
+  const [location] = useLocation();
+
+  if (location === "/ai-chat") {
+    return null;
+  }
 
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
@@ -25,11 +31,7 @@ export function FloatingChatButton() {
           </p>
         </div>
       )}
-      <a 
-        href="https://chat.dokumentender.com" 
-        target="_blank" 
-        rel="noopener noreferrer"
-      >
+      <Link href="/ai-chat">
         <Button
           size="lg"
           className="w-14 h-14 rounded-full shadow-lg bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 p-0"
@@ -37,7 +39,7 @@ export function FloatingChatButton() {
         >
           <MessageSquare className="w-6 h-6" />
         </Button>
-      </a>
+      </Link>
     </div>
   );
 }

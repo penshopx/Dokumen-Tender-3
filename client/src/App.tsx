@@ -13,6 +13,7 @@ import TenderGenerator from "@/pages/TenderGenerator";
 import ProjectDashboard from "@/pages/ProjectDashboard";
 import FinancialModule from "@/pages/FinancialModule";
 import EquipmentRental from "@/pages/EquipmentRental";
+import AIChat from "@/pages/AIChat";
 import NotFound from "@/pages/not-found";
 import { FloatingChatButton } from "@/components/FloatingChatButton";
 import type { UserProfile } from "@shared/schema";
@@ -54,6 +55,7 @@ function AuthenticatedRouter() {
         <Route path="/projects" component={ProjectDashboard} />
         <Route path="/financial" component={FinancialModule} />
         <Route path="/equipment" component={EquipmentRental} />
+        <Route path="/ai-chat" component={AIChat} />
         <Route component={NotFound} />
       </Switch>
     );
