@@ -104,6 +104,11 @@ shared/
 - 2026-01-29: Created Project Dashboard for real-time project monitoring
 - 2026-01-29: Added Financial Module for transaction tracking and cash flow reporting
 - 2026-01-29: Built Equipment Rental Marketplace for construction equipment with booking system
+- 2026-01-29: Added AI Chat integration (chat.dokumentender.com) with floating button and dashboard card
+
+## External Integrations
+- **AI Chat**: https://chat.dokumentender.com - AI assistant for tender documents, project analysis, construction consultation
+  - Features: Voice Transcription, Image Generation, Deep Research, Product Photoshoot
 
 ## User Preferences
 - Language: Indonesian (Bahasa Indonesia)

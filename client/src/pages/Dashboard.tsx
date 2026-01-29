@@ -23,7 +23,10 @@ import {
   ChevronRight,
   Building2,
   MapPin,
-  Calendar
+  Calendar,
+  MessageSquare,
+  Sparkles,
+  ExternalLink
 } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import type { Opportunity, Product, UserProfile } from "@shared/schema";
@@ -271,6 +274,57 @@ export default function Dashboard() {
             </CardContent>
           </Card>
         )}
+
+        <Card className="mb-8 overflow-hidden border-0 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600">
+          <CardContent className="p-6">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+              <div className="flex items-center gap-4">
+                <div className="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center">
+                  <Sparkles className="w-8 h-8 text-white" />
+                </div>
+                <div className="text-white">
+                  <h3 className="text-xl font-bold flex items-center gap-2">
+                    AI Assistant
+                    <Badge className="bg-white/20 text-white border-white/30">NEW</Badge>
+                  </h3>
+                  <p className="text-white/80 text-sm mt-1">
+                    Chat dengan AI untuk bantuan dokumen tender, analisis proyek, dan konsultasi konstruksi
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <a 
+                  href="https://chat.dokumentender.com" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                >
+                  <Button 
+                    className="bg-white text-indigo-600 hover:bg-white/90 font-semibold px-6"
+                    data-testid="button-open-chat"
+                  >
+                    <MessageSquare className="w-4 h-4 mr-2" />
+                    Buka AI Chat
+                    <ExternalLink className="w-3 h-3 ml-2" />
+                  </Button>
+                </a>
+              </div>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Badge variant="secondary" className="bg-white/10 text-white border-white/20">
+                Voice Transcription
+              </Badge>
+              <Badge variant="secondary" className="bg-white/10 text-white border-white/20">
+                Image Generation
+              </Badge>
+              <Badge variant="secondary" className="bg-white/10 text-white border-white/20">
+                Deep Research
+              </Badge>
+              <Badge variant="secondary" className="bg-white/10 text-white border-white/20">
+                Product Photoshoot
+              </Badge>
+            </div>
+          </CardContent>
+        </Card>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-8">
           {quickAccessModules.map((mod) => {

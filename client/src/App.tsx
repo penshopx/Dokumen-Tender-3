@@ -14,6 +14,7 @@ import ProjectDashboard from "@/pages/ProjectDashboard";
 import FinancialModule from "@/pages/FinancialModule";
 import EquipmentRental from "@/pages/EquipmentRental";
 import NotFound from "@/pages/not-found";
+import { FloatingChatButton } from "@/components/FloatingChatButton";
 import type { UserProfile } from "@shared/schema";
 
 function AuthenticatedRouter() {
@@ -72,6 +73,7 @@ function App() {
       <TooltipProvider>
         <Toaster />
         <AuthenticatedRouter />
+        <FloatingChatButton />
       </TooltipProvider>
     </QueryClientProvider>
   );
