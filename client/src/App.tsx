@@ -16,6 +16,7 @@ import EquipmentRental from "@/pages/EquipmentRental";
 import AIChat from "@/pages/AIChat";
 import NotFound from "@/pages/not-found";
 import { FloatingChatButton } from "@/components/FloatingChatButton";
+import { Chatbot } from "@/components/Chatbot";
 import type { UserProfile } from "@shared/schema";
 
 function AuthenticatedRouter() {
@@ -76,6 +77,7 @@ function App() {
         <Toaster />
         <AuthenticatedRouter />
         <FloatingChatButton />
+        <Chatbot />
       </TooltipProvider>
     </QueryClientProvider>
   );
