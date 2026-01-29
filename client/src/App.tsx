@@ -41,6 +41,7 @@ function AuthenticatedRouter() {
         <Switch>
           <Route path="/" component={ProfileSetup} />
           <Route path="/setup" component={ProfileSetup} />
+          <Route path="/ai-chat" component={AIChat} />
           <Route component={ProfileSetup} />
         </Switch>
       );
@@ -65,6 +66,7 @@ function AuthenticatedRouter() {
   return (
     <Switch>
       <Route path="/" component={LandingPage} />
+      <Route path="/ai-chat" component={AIChat} />
       <Route component={NotFound} />
     </Switch>
   );
