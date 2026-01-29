@@ -8,6 +8,7 @@ import {
   userProfiles,
   opportunities,
   products,
+  orders,
   type ContactMessage, 
   type InsertContactMessage,
   type Module,
@@ -25,7 +26,9 @@ import {
   type Opportunity,
   type InsertOpportunity,
   type Product,
-  type InsertProduct
+  type InsertProduct,
+  type Order,
+  type InsertOrder
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, asc, desc } from "drizzle-orm";
@@ -66,8 +69,17 @@ export interface IStorage {
   
   // Products
   getProducts(): Promise<Product[]>;
+  getProduct(id: number): Promise<Product | null>;
   getProductsByUser(userId: string): Promise<Product[]>;
   createProduct(product: InsertProduct): Promise<Product>;
+  
+  // Orders
+  getOrders(): Promise<Order[]>;
+  getOrdersByBuyer(buyerId: string): Promise<Order[]>;
+  getOrdersBySeller(sellerId: string): Promise<Order[]>;
+  getOrder(id: number): Promise<Order | null>;
+  createOrder(order: InsertOrder): Promise<Order>;
+  updateOrderStatus(id: number, status: string, escrowReleased?: boolean): Promise<Order | null>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -203,6 +215,14 @@ export class DatabaseStorage implements IStorage {
       .orderBy(desc(products.createdAt));
   }
 
+  async getProduct(id: number): Promise<Product | null> {
+    const [product] = await db
+      .select()
+      .from(products)
+      .where(eq(products.id, id));
+    return product || null;
+  }
+
   async getProductsByUser(userId: string): Promise<Product[]> {
     return await db
       .select()
@@ -217,6 +237,59 @@ export class DatabaseStorage implements IStorage {
       .values(product)
       .returning();
     return newProduct;
+  }
+
+  // Orders
+  async getOrders(): Promise<Order[]> {
+    return await db
+      .select()
+      .from(orders)
+      .orderBy(desc(orders.createdAt));
+  }
+
+  async getOrdersByBuyer(buyerId: string): Promise<Order[]> {
+    return await db
+      .select()
+      .from(orders)
+      .where(eq(orders.buyerId, buyerId))
+      .orderBy(desc(orders.createdAt));
+  }
+
+  async getOrdersBySeller(sellerId: string): Promise<Order[]> {
+    return await db
+      .select()
+      .from(orders)
+      .where(eq(orders.sellerId, sellerId))
+      .orderBy(desc(orders.createdAt));
+  }
+
+  async getOrder(id: number): Promise<Order | null> {
+    const [order] = await db
+      .select()
+      .from(orders)
+      .where(eq(orders.id, id));
+    return order || null;
+  }
+
+  async createOrder(order: InsertOrder): Promise<Order> {
+    const [newOrder] = await db
+      .insert(orders)
+      .values(order)
+      .returning();
+    return newOrder;
+  }
+
+  async updateOrderStatus(id: number, status: string, escrowReleased?: boolean): Promise<Order | null> {
+    const updateData: any = { status, updatedAt: new Date() };
+    if (escrowReleased !== undefined) {
+      updateData.escrowReleased = escrowReleased;
+    }
+    const [updated] = await db
+      .update(orders)
+      .set(updateData)
+      .where(eq(orders.id, id))
+      .returning();
+    return updated || null;
   }
 }
 

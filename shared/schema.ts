@@ -159,3 +159,24 @@ export const products = pgTable("products", {
 export const insertProductSchema = createInsertSchema(products).omit({ id: true, createdAt: true });
 export type InsertProduct = z.infer<typeof insertProductSchema>;
 export type Product = typeof products.$inferSelect;
+
+// Orders for marketplace (with escrow status)
+export const orders = pgTable("orders", {
+  id: serial("id").primaryKey(),
+  productId: integer("product_id").notNull(),
+  buyerId: varchar("buyer_id").notNull(),
+  sellerId: varchar("seller_id").notNull(),
+  quantity: integer("quantity").default(1),
+  totalPrice: text("total_price"),
+  status: text("status").default("pending"), // pending, paid, escrow, shipped, delivered, completed, cancelled, refunded
+  paymentMethod: text("payment_method"),
+  shippingAddress: text("shipping_address"),
+  notes: text("notes"),
+  escrowReleased: boolean("escrow_released").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertOrderSchema = createInsertSchema(orders).omit({ id: true, createdAt: true, updatedAt: true });
+export type InsertOrder = z.infer<typeof insertOrderSchema>;
+export type Order = typeof orders.$inferSelect;

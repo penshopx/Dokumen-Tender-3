@@ -4,7 +4,7 @@ import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
 import { isAuthenticated } from "./replit_integrations/auth";
-import { insertUserProfileSchema, insertOpportunitySchema, insertProductSchema } from "@shared/schema";
+import { insertUserProfileSchema, insertOpportunitySchema, insertProductSchema, insertOrderSchema } from "@shared/schema";
 
 async function seedDatabase() {
   // Seed Hero Content
@@ -244,6 +244,119 @@ export async function registerRoutes(
       }
       res.status(500).json({ message: "Failed to create product" });
     }
+  });
+
+  app.get("/api/products/:id", async (req, res) => {
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) {
+      return res.status(400).json({ message: "Invalid product ID" });
+    }
+    const product = await storage.getProduct(id);
+    if (!product) {
+      return res.status(404).json({ message: "Product not found" });
+    }
+    res.json(product);
+  });
+
+  // Orders (Marketplace with Escrow)
+  app.get("/api/my-orders", isAuthenticated, async (req: any, res) => {
+    const userId = req.user.claims.sub;
+    const buyerOrders = await storage.getOrdersByBuyer(userId);
+    const sellerOrders = await storage.getOrdersBySeller(userId);
+    res.json({ buyerOrders, sellerOrders });
+  });
+
+  app.post("/api/orders", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { productId, quantity, shippingAddress, notes, paymentMethod } = req.body;
+      
+      // Validate product exists and get seller info
+      const product = await storage.getProduct(productId);
+      if (!product) {
+        return res.status(404).json({ message: "Product not found" });
+      }
+      if (!product.isAvailable) {
+        return res.status(400).json({ message: "Product is not available" });
+      }
+      if (product.sellerId === userId) {
+        return res.status(400).json({ message: "Cannot order your own product" });
+      }
+      
+      const totalPrice = product.price 
+        ? (parseFloat(product.price.replace(/[^0-9]/g, "")) * (quantity || 1)).toString()
+        : "0";
+      
+      const data = insertOrderSchema.parse({
+        productId,
+        buyerId: userId,
+        sellerId: product.sellerId,
+        quantity: quantity || 1,
+        totalPrice,
+        shippingAddress,
+        notes,
+        paymentMethod,
+        status: "escrow", // Start with escrow - payment assumed successful
+      });
+      const order = await storage.createOrder(data);
+      res.status(201).json(order);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
+      res.status(500).json({ message: "Failed to create order" });
+    }
+  });
+
+  app.patch("/api/orders/:id/status", isAuthenticated, async (req: any, res) => {
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) {
+      return res.status(400).json({ message: "Invalid order ID" });
+    }
+    
+    const userId = req.user.claims.sub;
+    const { status } = req.body;
+    
+    // Get existing order to check authorization
+    const existingOrder = await storage.getOrder(id);
+    if (!existingOrder) {
+      return res.status(404).json({ message: "Order not found" });
+    }
+    
+    // Authorization and valid transitions
+    const isBuyer = existingOrder.buyerId === userId;
+    const isSeller = existingOrder.sellerId === userId;
+    
+    if (!isBuyer && !isSeller) {
+      return res.status(403).json({ message: "Not authorized to update this order" });
+    }
+    
+    // Validate state transitions
+    const currentStatus = existingOrder.status;
+    const validTransitions: Record<string, { seller?: string[]; buyer?: string[] }> = {
+      escrow: { seller: ["shipped"] },
+      shipped: { seller: ["delivered"] },
+      delivered: { buyer: ["completed"] },
+    };
+    
+    const allowed = validTransitions[currentStatus || ""];
+    if (!allowed) {
+      return res.status(400).json({ message: "Order cannot be updated from current status" });
+    }
+    
+    if (isSeller && allowed.seller?.includes(status)) {
+      const order = await storage.updateOrderStatus(id, status, false);
+      return res.json(order);
+    }
+    
+    if (isBuyer && allowed.buyer?.includes(status)) {
+      // Release escrow when buyer confirms
+      const escrowReleased = status === "completed";
+      const order = await storage.updateOrderStatus(id, status, escrowReleased);
+      return res.json(order);
+    }
+    
+    return res.status(400).json({ message: "Invalid status transition" });
   });
 
   return httpServer;

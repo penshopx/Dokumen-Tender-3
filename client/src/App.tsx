@@ -8,6 +8,7 @@ import LandingPage from "@/pages/LandingPage";
 import Dashboard from "@/pages/Dashboard";
 import ProfileSetup from "@/pages/ProfileSetup";
 import Opportunities from "@/pages/Opportunities";
+import Marketplace from "@/pages/Marketplace";
 import NotFound from "@/pages/not-found";
 import type { UserProfile } from "@shared/schema";
 
@@ -43,6 +44,7 @@ function AuthenticatedRouter() {
         <Route path="/" component={Dashboard} />
         <Route path="/setup" component={ProfileSetup} />
         <Route path="/opportunities" component={Opportunities} />
+        <Route path="/marketplace" component={Marketplace} />
         <Route component={NotFound} />
       </Switch>
     );

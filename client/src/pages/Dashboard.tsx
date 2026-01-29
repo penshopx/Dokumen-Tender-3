@@ -25,8 +25,15 @@ import {
   MapPin,
   Calendar
 } from "lucide-react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import type { Opportunity, Product, UserProfile } from "@shared/schema";
+
+const moduleLinks: Record<string, string> = {
+  "Tender": "/opportunities",
+  "Marketplace": "/marketplace",
+  "Produk": "/marketplace",
+  "Order": "/marketplace",
+};
 
 const modulesByStakeholder: Record<string, Array<{icon: any, label: string, description: string, color: string}>> = {
   kontraktor: [
@@ -260,21 +267,29 @@ export default function Dashboard() {
         )}
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-8">
-          {quickAccessModules.map((mod) => (
-            <Card 
-              key={mod.label} 
-              className="hover-elevate cursor-pointer group"
-              data-testid={`card-module-${mod.label.toLowerCase()}`}
-            >
-              <CardContent className="p-4 flex flex-col items-center text-center">
-                <div className={`w-12 h-12 rounded-xl ${mod.color} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform`}>
-                  <mod.icon className="w-6 h-6 text-white" />
-                </div>
-                <h3 className="font-semibold text-sm mb-1">{mod.label}</h3>
-                <p className="text-xs text-muted-foreground">{mod.description}</p>
-              </CardContent>
-            </Card>
-          ))}
+          {quickAccessModules.map((mod) => {
+            const link = moduleLinks[mod.label];
+            const cardContent = (
+              <Card 
+                key={mod.label} 
+                className="hover-elevate cursor-pointer group"
+                data-testid={`card-module-${mod.label.toLowerCase()}`}
+              >
+                <CardContent className="p-4 flex flex-col items-center text-center">
+                  <div className={`w-12 h-12 rounded-xl ${mod.color} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform`}>
+                    <mod.icon className="w-6 h-6 text-white" />
+                  </div>
+                  <h3 className="font-semibold text-sm mb-1">{mod.label}</h3>
+                  <p className="text-xs text-muted-foreground">{mod.description}</p>
+                </CardContent>
+              </Card>
+            );
+            return link ? (
+              <Link key={mod.label} href={link}>{cardContent}</Link>
+            ) : (
+              <div key={mod.label}>{cardContent}</div>
+            );
+          })}
         </div>
 
         <div className="grid lg:grid-cols-3 gap-6">
