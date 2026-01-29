@@ -102,11 +102,7 @@ export default function EquipmentRentalPage() {
   });
 
   const createEquipmentMutation = useMutation({
-    mutationFn: async (data: any) => apiRequest("/api/equipments", { 
-      method: "POST", 
-      body: JSON.stringify(data), 
-      headers: { "Content-Type": "application/json" } 
-    }),
+    mutationFn: async (data: any) => apiRequest("POST", "/api/equipments", data),
     onSuccess: () => {
       toast({ title: "Alat berhasil ditambahkan" });
       queryClient.invalidateQueries({ queryKey: ["/api/equipments"] });
@@ -120,11 +116,7 @@ export default function EquipmentRentalPage() {
   });
 
   const createRentalMutation = useMutation({
-    mutationFn: async (data: any) => apiRequest("/api/rentals", { 
-      method: "POST", 
-      body: JSON.stringify(data), 
-      headers: { "Content-Type": "application/json" } 
-    }),
+    mutationFn: async (data: any) => apiRequest("POST", "/api/rentals", data),
     onSuccess: () => {
       toast({ title: "Permintaan sewa berhasil dikirim" });
       queryClient.invalidateQueries({ queryKey: ["/api/rentals/mine"] });
@@ -139,11 +131,7 @@ export default function EquipmentRentalPage() {
 
   const updateRentalMutation = useMutation({
     mutationFn: async ({ id, status }: { id: number; status: string }) => 
-      apiRequest(`/api/rentals/${id}/status`, { 
-        method: "PATCH", 
-        body: JSON.stringify({ status }), 
-        headers: { "Content-Type": "application/json" } 
-      }),
+      apiRequest("PATCH", `/api/rentals/${id}/status`, { status }),
     onSuccess: () => {
       toast({ title: "Status berhasil diperbarui" });
       queryClient.invalidateQueries({ queryKey: ["/api/rentals/mine"] });
