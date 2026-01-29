@@ -25,6 +25,7 @@ import {
   MapPin,
   Calendar
 } from "lucide-react";
+import { Link } from "wouter";
 import type { Opportunity, Product, UserProfile } from "@shared/schema";
 
 const modulesByStakeholder: Record<string, Array<{icon: any, label: string, description: string, color: string}>> = {
@@ -284,18 +285,22 @@ export default function Dashboard() {
                   <Briefcase className="w-5 h-5 text-primary" />
                   Peluang Terbaru
                 </CardTitle>
-                <Button variant="ghost" size="sm" data-testid="button-view-all-opportunities">
-                  Lihat Semua <ChevronRight className="w-4 h-4 ml-1" />
-                </Button>
+                <Link href="/opportunities">
+                  <Button variant="ghost" size="sm" data-testid="button-view-all-opportunities">
+                    Lihat Semua <ChevronRight className="w-4 h-4 ml-1" />
+                  </Button>
+                </Link>
               </CardHeader>
               <CardContent>
                 {opportunities.length === 0 ? (
                   <div className="text-center py-8 text-muted-foreground">
                     <Briefcase className="w-12 h-12 mx-auto mb-3 opacity-50" />
                     <p>Belum ada peluang tersedia</p>
-                    <Button variant="outline" className="mt-4" data-testid="button-add-opportunity">
-                      <Plus className="w-4 h-4 mr-2" /> Tambah Peluang
-                    </Button>
+                    <Link href="/opportunities">
+                      <Button variant="outline" className="mt-4" data-testid="button-add-opportunity">
+                        <Plus className="w-4 h-4 mr-2" /> Tambah Peluang
+                      </Button>
+                    </Link>
                   </div>
                 ) : (
                   <div className="space-y-4">

@@ -27,7 +27,9 @@ client/
 ├── src/
 │   ├── pages/
 │   │   ├── LandingPage.tsx     # Landing page untuk visitor
-│   │   ├── Dashboard.tsx       # Dashboard untuk user login
+│   │   ├── Dashboard.tsx       # Dashboard untuk user login (stakeholder-specific)
+│   │   ├── ProfileSetup.tsx    # Profile completion for new users
+│   │   ├── Opportunities.tsx   # Opportunity matching & browsing
 │   │   └── not-found.tsx
 │   ├── components/
 │   │   ├── ui/                 # shadcn components
@@ -94,6 +96,9 @@ shared/
 - 2026-01-29: Created Dashboard for logged-in users
 - 2026-01-29: Added user_profiles, opportunities, products schemas
 - 2026-01-29: Implemented API routes for profile, opportunities, products
+- 2026-01-29: Added ProfileSetup page for new user onboarding with stakeholder selection
+- 2026-01-29: Made Dashboard content dynamic based on stakeholder type
+- 2026-01-29: Created Opportunities page with matching, filtering, and creation features
 
 ## User Preferences
 - Language: Indonesian (Bahasa Indonesia)

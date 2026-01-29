@@ -7,6 +7,7 @@ import { useAuth } from "@/hooks/use-auth";
 import LandingPage from "@/pages/LandingPage";
 import Dashboard from "@/pages/Dashboard";
 import ProfileSetup from "@/pages/ProfileSetup";
+import Opportunities from "@/pages/Opportunities";
 import NotFound from "@/pages/not-found";
 import type { UserProfile } from "@shared/schema";
 
@@ -41,6 +42,7 @@ function AuthenticatedRouter() {
       <Switch>
         <Route path="/" component={Dashboard} />
         <Route path="/setup" component={ProfileSetup} />
+        <Route path="/opportunities" component={Opportunities} />
         <Route component={NotFound} />
       </Switch>
     );
