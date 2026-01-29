@@ -9,6 +9,7 @@ import {
   opportunities,
   products,
   orders,
+  tenderDocuments,
   type ContactMessage, 
   type InsertContactMessage,
   type Module,
@@ -28,7 +29,24 @@ import {
   type Product,
   type InsertProduct,
   type Order,
-  type InsertOrder
+  type InsertOrder,
+  type TenderDocument,
+  type InsertTenderDocument,
+  type Project,
+  type InsertProject,
+  type ProjectUpdate,
+  type InsertProjectUpdate,
+  projects,
+  projectUpdates,
+  transactions,
+  type Transaction,
+  type InsertTransaction,
+  equipments,
+  type Equipment,
+  type InsertEquipment,
+  equipmentRentals,
+  type EquipmentRental,
+  type InsertEquipmentRental
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, asc, desc } from "drizzle-orm";
@@ -80,6 +98,39 @@ export interface IStorage {
   getOrder(id: number): Promise<Order | null>;
   createOrder(order: InsertOrder): Promise<Order>;
   updateOrderStatus(id: number, status: string, escrowReleased?: boolean): Promise<Order | null>;
+  
+  // Tender Documents
+  getTenderDocumentsByUser(userId: string): Promise<TenderDocument[]>;
+  getTenderDocument(id: number): Promise<TenderDocument | null>;
+  createTenderDocument(doc: InsertTenderDocument): Promise<TenderDocument>;
+  updateTenderDocument(id: number, doc: Partial<InsertTenderDocument>): Promise<TenderDocument | null>;
+  
+  // Projects
+  getProjectsByUser(userId: string): Promise<Project[]>;
+  getProject(id: number): Promise<Project | null>;
+  createProject(project: InsertProject): Promise<Project>;
+  updateProject(id: number, project: Partial<InsertProject>): Promise<Project | null>;
+  
+  // Project Updates
+  getProjectUpdates(projectId: number): Promise<ProjectUpdate[]>;
+  createProjectUpdate(update: InsertProjectUpdate): Promise<ProjectUpdate>;
+  
+  // Financial Transactions
+  getTransactionsByUser(userId: string): Promise<Transaction[]>;
+  createTransaction(transaction: InsertTransaction): Promise<Transaction>;
+  
+  // Equipment Rental
+  getAllEquipments(): Promise<Equipment[]>;
+  getEquipment(id: number): Promise<Equipment | null>;
+  getEquipmentsByOwner(ownerId: string): Promise<Equipment[]>;
+  createEquipment(equipment: InsertEquipment): Promise<Equipment>;
+  updateEquipment(id: number, equipment: Partial<InsertEquipment>): Promise<Equipment | null>;
+  
+  // Equipment Rentals
+  getRentalsByRenter(renterId: string): Promise<EquipmentRental[]>;
+  getRentalsByOwner(ownerId: string): Promise<EquipmentRental[]>;
+  createRental(rental: InsertEquipmentRental): Promise<EquipmentRental>;
+  updateRentalStatus(id: number, status: string): Promise<EquipmentRental | null>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -288,6 +339,184 @@ export class DatabaseStorage implements IStorage {
       .update(orders)
       .set(updateData)
       .where(eq(orders.id, id))
+      .returning();
+    return updated || null;
+  }
+
+  // Tender Documents
+  async getTenderDocumentsByUser(userId: string): Promise<TenderDocument[]> {
+    return await db
+      .select()
+      .from(tenderDocuments)
+      .where(eq(tenderDocuments.userId, userId))
+      .orderBy(desc(tenderDocuments.createdAt));
+  }
+
+  async getTenderDocument(id: number): Promise<TenderDocument | null> {
+    const [doc] = await db
+      .select()
+      .from(tenderDocuments)
+      .where(eq(tenderDocuments.id, id));
+    return doc || null;
+  }
+
+  async createTenderDocument(doc: InsertTenderDocument): Promise<TenderDocument> {
+    const [newDoc] = await db
+      .insert(tenderDocuments)
+      .values(doc)
+      .returning();
+    return newDoc;
+  }
+
+  async updateTenderDocument(id: number, doc: Partial<InsertTenderDocument>): Promise<TenderDocument | null> {
+    const [updated] = await db
+      .update(tenderDocuments)
+      .set({ ...doc, updatedAt: new Date() })
+      .where(eq(tenderDocuments.id, id))
+      .returning();
+    return updated || null;
+  }
+
+  // Projects
+  async getProjectsByUser(userId: string): Promise<Project[]> {
+    return await db
+      .select()
+      .from(projects)
+      .where(eq(projects.userId, userId))
+      .orderBy(desc(projects.createdAt));
+  }
+
+  async getProject(id: number): Promise<Project | null> {
+    const [project] = await db
+      .select()
+      .from(projects)
+      .where(eq(projects.id, id));
+    return project || null;
+  }
+
+  async createProject(project: InsertProject): Promise<Project> {
+    const [newProject] = await db
+      .insert(projects)
+      .values(project)
+      .returning();
+    return newProject;
+  }
+
+  async updateProject(id: number, project: Partial<InsertProject>): Promise<Project | null> {
+    const [updated] = await db
+      .update(projects)
+      .set({ ...project, updatedAt: new Date() })
+      .where(eq(projects.id, id))
+      .returning();
+    return updated || null;
+  }
+
+  // Project Updates
+  async getProjectUpdates(projectId: number): Promise<ProjectUpdate[]> {
+    return await db
+      .select()
+      .from(projectUpdates)
+      .where(eq(projectUpdates.projectId, projectId))
+      .orderBy(desc(projectUpdates.createdAt));
+  }
+
+  async createProjectUpdate(update: InsertProjectUpdate): Promise<ProjectUpdate> {
+    const [newUpdate] = await db
+      .insert(projectUpdates)
+      .values(update)
+      .returning();
+    return newUpdate;
+  }
+
+  // Financial Transactions
+  async getTransactionsByUser(userId: string): Promise<Transaction[]> {
+    return await db
+      .select()
+      .from(transactions)
+      .where(eq(transactions.userId, userId))
+      .orderBy(desc(transactions.date));
+  }
+
+  async createTransaction(transaction: InsertTransaction): Promise<Transaction> {
+    const [newTransaction] = await db
+      .insert(transactions)
+      .values(transaction)
+      .returning();
+    return newTransaction;
+  }
+
+  // Equipment Rental
+  async getAllEquipments(): Promise<Equipment[]> {
+    return await db
+      .select()
+      .from(equipments)
+      .where(eq(equipments.availability, "available"))
+      .orderBy(desc(equipments.createdAt));
+  }
+
+  async getEquipment(id: number): Promise<Equipment | null> {
+    const [equipment] = await db
+      .select()
+      .from(equipments)
+      .where(eq(equipments.id, id));
+    return equipment || null;
+  }
+
+  async getEquipmentsByOwner(ownerId: string): Promise<Equipment[]> {
+    return await db
+      .select()
+      .from(equipments)
+      .where(eq(equipments.ownerId, ownerId))
+      .orderBy(desc(equipments.createdAt));
+  }
+
+  async createEquipment(equipment: InsertEquipment): Promise<Equipment> {
+    const [newEquipment] = await db
+      .insert(equipments)
+      .values(equipment)
+      .returning();
+    return newEquipment;
+  }
+
+  async updateEquipment(id: number, equipment: Partial<InsertEquipment>): Promise<Equipment | null> {
+    const [updated] = await db
+      .update(equipments)
+      .set(equipment)
+      .where(eq(equipments.id, id))
+      .returning();
+    return updated || null;
+  }
+
+  // Equipment Rentals
+  async getRentalsByRenter(renterId: string): Promise<EquipmentRental[]> {
+    return await db
+      .select()
+      .from(equipmentRentals)
+      .where(eq(equipmentRentals.renterId, renterId))
+      .orderBy(desc(equipmentRentals.createdAt));
+  }
+
+  async getRentalsByOwner(ownerId: string): Promise<EquipmentRental[]> {
+    return await db
+      .select()
+      .from(equipmentRentals)
+      .where(eq(equipmentRentals.ownerId, ownerId))
+      .orderBy(desc(equipmentRentals.createdAt));
+  }
+
+  async createRental(rental: InsertEquipmentRental): Promise<EquipmentRental> {
+    const [newRental] = await db
+      .insert(equipmentRentals)
+      .values(rental)
+      .returning();
+    return newRental;
+  }
+
+  async updateRentalStatus(id: number, status: string): Promise<EquipmentRental | null> {
+    const [updated] = await db
+      .update(equipmentRentals)
+      .set({ status })
+      .where(eq(equipmentRentals.id, id))
       .returning();
     return updated || null;
   }

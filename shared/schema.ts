@@ -180,3 +180,130 @@ export const orders = pgTable("orders", {
 export const insertOrderSchema = createInsertSchema(orders).omit({ id: true, createdAt: true, updatedAt: true });
 export type InsertOrder = z.infer<typeof insertOrderSchema>;
 export type Order = typeof orders.$inferSelect;
+
+// Tender Documents
+export const tenderDocuments = pgTable("tender_documents", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull(),
+  projectName: text("project_name").notNull(),
+  projectType: text("project_type").notNull(), // gedung, infrastruktur, sipil, mekanikal, elektrikal
+  projectValue: text("project_value"),
+  projectLocation: text("project_location"),
+  clientName: text("client_name"),
+  deadline: timestamp("deadline"),
+  documentType: text("document_type").notNull(), // administrasi, teknis, harga, semua
+  companyName: text("company_name"),
+  companyAddress: text("company_address"),
+  npwp: text("npwp"),
+  sbuNumber: text("sbu_number"),
+  sbuClassification: text("sbu_classification"),
+  directorName: text("director_name"),
+  generatedContent: text("generated_content"),
+  status: text("status").default("draft"), // draft, generated, submitted
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertTenderDocumentSchema = createInsertSchema(tenderDocuments).omit({ id: true, createdAt: true, updatedAt: true });
+export type InsertTenderDocument = z.infer<typeof insertTenderDocumentSchema>;
+export type TenderDocument = typeof tenderDocuments.$inferSelect;
+
+// Projects for monitoring
+export const projects = pgTable("projects", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull(),
+  name: text("name").notNull(),
+  description: text("description"),
+  clientName: text("client_name"),
+  location: text("location"),
+  contractValue: text("contract_value"),
+  startDate: timestamp("start_date"),
+  endDate: timestamp("end_date"),
+  status: text("status").default("planning"), // planning, ongoing, completed, delayed, cancelled
+  progress: integer("progress").default(0), // 0-100
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertProjectSchema = createInsertSchema(projects).omit({ id: true, createdAt: true, updatedAt: true });
+export type InsertProject = z.infer<typeof insertProjectSchema>;
+export type Project = typeof projects.$inferSelect;
+
+// Project Progress Updates
+export const projectUpdates = pgTable("project_updates", {
+  id: serial("id").primaryKey(),
+  projectId: integer("project_id").notNull(),
+  userId: varchar("user_id").notNull(),
+  title: text("title").notNull(),
+  description: text("description"),
+  progressDelta: integer("progress_delta").default(0), // % change
+  updateType: text("update_type").default("progress"), // progress, issue, milestone, expense
+  attachments: text("attachments").array(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertProjectUpdateSchema = createInsertSchema(projectUpdates).omit({ id: true, createdAt: true });
+export type InsertProjectUpdate = z.infer<typeof insertProjectUpdateSchema>;
+export type ProjectUpdate = typeof projectUpdates.$inferSelect;
+
+// Financial Transactions
+export const transactions = pgTable("transactions", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull(),
+  projectId: integer("project_id"),
+  type: text("type").notNull(), // income, expense
+  category: text("category").notNull(), // material, labor, equipment, overhead, payment_received, etc.
+  description: text("description").notNull(),
+  amount: integer("amount").notNull(), // in smallest unit (rupiah)
+  date: timestamp("date").defaultNow(),
+  notes: text("notes"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertTransactionSchema = createInsertSchema(transactions).omit({ id: true, createdAt: true });
+export type InsertTransaction = z.infer<typeof insertTransactionSchema>;
+export type Transaction = typeof transactions.$inferSelect;
+
+// Equipment Rental
+export const equipments = pgTable("equipments", {
+  id: serial("id").primaryKey(),
+  ownerId: varchar("owner_id").notNull(),
+  name: text("name").notNull(),
+  category: text("category").notNull(), // excavator, crane, truck, mixer, scaffolding, etc.
+  brand: text("brand"),
+  model: text("model"),
+  yearManufactured: integer("year_manufactured"),
+  condition: text("condition").notNull(), // excellent, good, fair
+  description: text("description"),
+  dailyRate: integer("daily_rate").notNull(), // per day in rupiah
+  weeklyRate: integer("weekly_rate"), // optional
+  monthlyRate: integer("monthly_rate"), // optional
+  location: text("location").notNull(),
+  specifications: text("specifications"), // JSON string
+  images: text("images").array(),
+  availability: text("availability").default("available"), // available, rented, maintenance
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertEquipmentSchema = createInsertSchema(equipments).omit({ id: true, createdAt: true });
+export type InsertEquipment = z.infer<typeof insertEquipmentSchema>;
+export type Equipment = typeof equipments.$inferSelect;
+
+// Equipment Rentals (Bookings)
+export const equipmentRentals = pgTable("equipment_rentals", {
+  id: serial("id").primaryKey(),
+  equipmentId: integer("equipment_id").notNull(),
+  renterId: varchar("renter_id").notNull(),
+  ownerId: varchar("owner_id").notNull(),
+  startDate: timestamp("start_date").notNull(),
+  endDate: timestamp("end_date").notNull(),
+  totalDays: integer("total_days").notNull(),
+  totalAmount: integer("total_amount").notNull(),
+  status: text("status").default("pending"), // pending, confirmed, active, completed, cancelled
+  notes: text("notes"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertEquipmentRentalSchema = createInsertSchema(equipmentRentals).omit({ id: true, createdAt: true });
+export type InsertEquipmentRental = z.infer<typeof insertEquipmentRentalSchema>;
+export type EquipmentRental = typeof equipmentRentals.$inferSelect;

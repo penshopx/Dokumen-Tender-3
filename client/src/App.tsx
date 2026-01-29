@@ -9,6 +9,10 @@ import Dashboard from "@/pages/Dashboard";
 import ProfileSetup from "@/pages/ProfileSetup";
 import Opportunities from "@/pages/Opportunities";
 import Marketplace from "@/pages/Marketplace";
+import TenderGenerator from "@/pages/TenderGenerator";
+import ProjectDashboard from "@/pages/ProjectDashboard";
+import FinancialModule from "@/pages/FinancialModule";
+import EquipmentRental from "@/pages/EquipmentRental";
 import NotFound from "@/pages/not-found";
 import type { UserProfile } from "@shared/schema";
 
@@ -45,6 +49,10 @@ function AuthenticatedRouter() {
         <Route path="/setup" component={ProfileSetup} />
         <Route path="/opportunities" component={Opportunities} />
         <Route path="/marketplace" component={Marketplace} />
+        <Route path="/tender-generator" component={TenderGenerator} />
+        <Route path="/projects" component={ProjectDashboard} />
+        <Route path="/financial" component={FinancialModule} />
+        <Route path="/equipment" component={EquipmentRental} />
         <Route component={NotFound} />
       </Switch>
     );

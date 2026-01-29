@@ -29,10 +29,16 @@ import { Link, useLocation } from "wouter";
 import type { Opportunity, Product, UserProfile } from "@shared/schema";
 
 const moduleLinks: Record<string, string> = {
-  "Tender": "/opportunities",
+  "Tender": "/tender-generator",
   "Marketplace": "/marketplace",
   "Produk": "/marketplace",
   "Order": "/marketplace",
+  "Proyek": "/projects",
+  "Pengawasan": "/projects",
+  "Financial": "/financial",
+  "Pendapatan": "/financial",
+  "Alat": "/equipment",
+  "Sewa Alat": "/equipment",
 };
 
 const modulesByStakeholder: Record<string, Array<{icon: any, label: string, description: string, color: string}>> = {
