@@ -5,6 +5,9 @@ import {
   benefits, 
   heroContent, 
   ctaContent,
+  userProfiles,
+  opportunities,
+  products,
   type ContactMessage, 
   type InsertContactMessage,
   type Module,
@@ -16,10 +19,16 @@ import {
   type HeroContent,
   type InsertHeroContent,
   type CtaContent,
-  type InsertCtaContent
+  type InsertCtaContent,
+  type UserProfile,
+  type InsertUserProfile,
+  type Opportunity,
+  type InsertOpportunity,
+  type Product,
+  type InsertProduct
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, asc } from "drizzle-orm";
+import { eq, asc, desc } from "drizzle-orm";
 
 export interface IStorage {
   // Contact
@@ -44,6 +53,21 @@ export interface IStorage {
   // CTA
   getCtaContent(): Promise<CtaContent | null>;
   createCtaContent(cta: InsertCtaContent): Promise<CtaContent>;
+  
+  // User Profiles
+  getUserProfile(userId: string): Promise<UserProfile | null>;
+  createUserProfile(profile: InsertUserProfile): Promise<UserProfile>;
+  updateUserProfile(userId: string, profile: Partial<InsertUserProfile>): Promise<UserProfile | null>;
+  
+  // Opportunities
+  getOpportunities(): Promise<Opportunity[]>;
+  getOpportunity(id: number): Promise<Opportunity | null>;
+  createOpportunity(opportunity: InsertOpportunity): Promise<Opportunity>;
+  
+  // Products
+  getProducts(): Promise<Product[]>;
+  getProductsByUser(userId: string): Promise<Product[]>;
+  createProduct(product: InsertProduct): Promise<Product>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -120,6 +144,79 @@ export class DatabaseStorage implements IStorage {
   async createCtaContent(cta: InsertCtaContent): Promise<CtaContent> {
     const [newCta] = await db.insert(ctaContent).values(cta).returning();
     return newCta;
+  }
+
+  async getUserProfile(userId: string): Promise<UserProfile | null> {
+    const [profile] = await db
+      .select()
+      .from(userProfiles)
+      .where(eq(userProfiles.userId, userId));
+    return profile || null;
+  }
+
+  async createUserProfile(profile: InsertUserProfile): Promise<UserProfile> {
+    const [newProfile] = await db
+      .insert(userProfiles)
+      .values(profile)
+      .returning();
+    return newProfile;
+  }
+
+  async updateUserProfile(userId: string, profile: Partial<InsertUserProfile>): Promise<UserProfile | null> {
+    const [updated] = await db
+      .update(userProfiles)
+      .set({ ...profile, updatedAt: new Date() })
+      .where(eq(userProfiles.userId, userId))
+      .returning();
+    return updated || null;
+  }
+
+  async getOpportunities(): Promise<Opportunity[]> {
+    return await db
+      .select()
+      .from(opportunities)
+      .where(eq(opportunities.status, "open"))
+      .orderBy(desc(opportunities.createdAt));
+  }
+
+  async getOpportunity(id: number): Promise<Opportunity | null> {
+    const [opp] = await db
+      .select()
+      .from(opportunities)
+      .where(eq(opportunities.id, id));
+    return opp || null;
+  }
+
+  async createOpportunity(opportunity: InsertOpportunity): Promise<Opportunity> {
+    const [newOpp] = await db
+      .insert(opportunities)
+      .values(opportunity)
+      .returning();
+    return newOpp;
+  }
+
+  async getProducts(): Promise<Product[]> {
+    return await db
+      .select()
+      .from(products)
+      .where(eq(products.isAvailable, true))
+      .orderBy(desc(products.createdAt));
+  }
+
+  async getProductsByUser(userId: string): Promise<Product[]> {
+    return await db
+      .select()
+      .from(products)
+      .where(eq(products.sellerId, userId))
+      .orderBy(desc(products.createdAt));
+  }
+
+  async createProduct(product: InsertProduct): Promise<Product> {
+    const [newProduct] = await db
+      .insert(products)
+      .values(product)
+      .returning();
+    return newProduct;
   }
 }
 

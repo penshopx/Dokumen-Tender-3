@@ -1,0 +1,100 @@
+# DokumenTender.com - Platform Konstruksi Terintegrasi
+
+## Overview
+DokumenTender.com adalah platform digital terpadu untuk industri konstruksi Indonesia. Platform ini menyediakan solusi end-to-end untuk berbagai stakeholder konstruksi termasuk kontraktor, konsultan, vendor, supplier, tenaga kerja, dan masyarakat pengguna jasa.
+
+## Project Goals
+- Menyediakan ekosistem terintegrasi untuk semua stakeholder konstruksi
+- Membantu kontraktor mendapatkan peluang usaha dan diversifikasi pendapatan
+- Menyederhanakan proses legalitas, tender, dan pelaksanaan proyek
+- Menghindari potensi kebangkrutan melalui multiple revenue streams
+
+## Current State
+- Landing page dengan informasi lengkap tentang modul platform
+- Sistem autentikasi terintegrasi (Replit Auth)
+- Dashboard untuk pengguna login dengan akses ke berbagai modul
+- Database PostgreSQL untuk penyimpanan data
+
+## Tech Stack
+- **Frontend**: React, Vite, TailwindCSS, shadcn/ui, Framer Motion
+- **Backend**: Express.js, Node.js
+- **Database**: PostgreSQL dengan Drizzle ORM
+- **Authentication**: Replit Auth (OpenID Connect)
+
+## Project Architecture
+```
+client/
+├── src/
+│   ├── pages/
+│   │   ├── LandingPage.tsx     # Landing page untuk visitor
+│   │   ├── Dashboard.tsx       # Dashboard untuk user login
+│   │   └── not-found.tsx
+│   ├── components/
+│   │   ├── ui/                 # shadcn components
+│   │   ├── Navbar.tsx
+│   │   ├── FeatureCard.tsx
+│   │   └── ContactForm.tsx
+│   ├── hooks/
+│   │   ├── use-auth.ts         # Auth hook
+│   │   └── use-contact.ts
+│   └── lib/
+│       ├── queryClient.ts
+│       └── auth-utils.ts
+server/
+├── index.ts                    # Express server entry
+├── routes.ts                   # API routes
+├── storage.ts                  # Database operations
+├── db.ts                       # Database connection
+└── replit_integrations/
+    └── auth/                   # Replit Auth module
+shared/
+├── schema.ts                   # Drizzle schema
+├── routes.ts                   # API route definitions
+└── models/
+    └── auth.ts                 # Auth schema (users, sessions)
+```
+
+## Database Schema
+- **users** - User accounts (from Replit Auth)
+- **sessions** - Session storage
+- **user_profiles** - Extended user info with stakeholder type
+- **contact_messages** - Contact form submissions
+- **modules** - Platform modules/features
+- **user_roles** - Stakeholder types display
+- **benefits** - Platform benefits
+- **hero_content** - Landing page hero section
+- **cta_content** - Call-to-action section
+- **opportunities** - Tender/project opportunities
+- **products** - Marketplace products
+
+## Stakeholder Types
+1. **Kontraktor** - Construction contractors
+2. **Konsultan** - Consultants
+3. **Vendor** - Equipment/material vendors
+4. **Supplier** - Material suppliers
+5. **Tenaga Kerja** - Construction workers
+6. **Masyarakat** - Service users
+
+## Modules
+1. Kompeten & Latih - Training and certification
+2. Tuman (Tenaga Kerja) - Worker matching
+3. RancangBangun - Design and build services
+4. Pasok (Marketplace) - Material marketplace
+5. Tender - Tender document generator
+6. Perizinan & Legalitas - Licensing and permits
+7. Kendali Proyek - Project monitoring
+8. Penilai Ahli - Expert consultation
+9. Alat - Equipment rental
+10. Financial - Financial management
+11. Safety Ready - K3/Safety compliance
+12. Ekonomi Sirkular - Circular economy
+
+## Recent Changes
+- 2026-01-29: Added Replit Auth integration
+- 2026-01-29: Created Dashboard for logged-in users
+- 2026-01-29: Added user_profiles, opportunities, products schemas
+- 2026-01-29: Implemented API routes for profile, opportunities, products
+
+## User Preferences
+- Language: Indonesian (Bahasa Indonesia)
+- Platform focus: Construction industry

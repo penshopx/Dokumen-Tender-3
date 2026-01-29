@@ -1,6 +1,9 @@
-import { pgTable, text, serial, timestamp, boolean, integer } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, timestamp, boolean, integer, varchar } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
+
+// Re-export auth models
+export * from "./models/auth";
 
 // Contact messages table
 export const contactMessages = pgTable("contact_messages", {
@@ -93,3 +96,66 @@ export const ctaContent = pgTable("cta_content", {
 export const insertCtaContentSchema = createInsertSchema(ctaContent).omit({ id: true });
 export type InsertCtaContent = z.infer<typeof insertCtaContentSchema>;
 export type CtaContent = typeof ctaContent.$inferSelect;
+
+// Stakeholder types
+export const stakeholderTypes = ["kontraktor", "konsultan", "vendor", "supplier", "tenaga_kerja", "masyarakat"] as const;
+export type StakeholderType = typeof stakeholderTypes[number];
+
+// User profiles table - extended info for stakeholders
+export const userProfiles = pgTable("user_profiles", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().unique(),
+  stakeholderType: text("stakeholder_type").notNull(),
+  companyName: text("company_name"),
+  phone: text("phone"),
+  address: text("address"),
+  city: text("city"),
+  province: text("province"),
+  description: text("description"),
+  isVerified: boolean("is_verified").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertUserProfileSchema = createInsertSchema(userProfiles).omit({ id: true, createdAt: true, updatedAt: true });
+export type InsertUserProfile = z.infer<typeof insertUserProfileSchema>;
+export type UserProfile = typeof userProfiles.$inferSelect;
+
+// Opportunities table - tender, project, jobs
+export const opportunities = pgTable("opportunities", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  description: text("description").notNull(),
+  category: text("category").notNull(), // tender, subcontract, supply, rental, labor
+  location: text("location"),
+  budget: text("budget"),
+  deadline: timestamp("deadline"),
+  requirements: text("requirements").array(),
+  targetStakeholders: text("target_stakeholders").array(),
+  status: text("status").default("open"), // open, closed, awarded
+  postedBy: varchar("posted_by"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertOpportunitySchema = createInsertSchema(opportunities).omit({ id: true, createdAt: true });
+export type InsertOpportunity = z.infer<typeof insertOpportunitySchema>;
+export type Opportunity = typeof opportunities.$inferSelect;
+
+// Products/Services for marketplace
+export const products = pgTable("products", {
+  id: serial("id").primaryKey(),
+  sellerId: varchar("seller_id").notNull(),
+  name: text("name").notNull(),
+  description: text("description").notNull(),
+  category: text("category").notNull(), // material, equipment, service
+  price: text("price"),
+  unit: text("unit"),
+  location: text("location"),
+  imageUrl: text("image_url"),
+  isAvailable: boolean("is_available").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertProductSchema = createInsertSchema(products).omit({ id: true, createdAt: true });
+export type InsertProduct = z.infer<typeof insertProductSchema>;
+export type Product = typeof products.$inferSelect;

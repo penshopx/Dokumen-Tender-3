@@ -3,6 +3,8 @@ import type { Server } from "http";
 import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
+import { isAuthenticated } from "./replit_integrations/auth";
+import { insertUserProfileSchema, insertOpportunitySchema, insertProductSchema } from "@shared/schema";
 
 async function seedDatabase() {
   // Seed Hero Content
@@ -154,6 +156,94 @@ export async function registerRoutes(
       benefits: benefitsList,
       cta,
     });
+  });
+
+  // User Profile routes
+  app.get("/api/profile", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const profile = await storage.getUserProfile(userId);
+      res.json(profile);
+    } catch (err) {
+      res.status(500).json({ message: "Failed to get profile" });
+    }
+  });
+
+  app.post("/api/profile", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const existing = await storage.getUserProfile(userId);
+      
+      const data = insertUserProfileSchema.parse({ ...req.body, userId });
+      
+      if (existing) {
+        const updated = await storage.updateUserProfile(userId, data);
+        res.json(updated);
+      } else {
+        const profile = await storage.createUserProfile(data);
+        res.status(201).json(profile);
+      }
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
+      res.status(500).json({ message: "Failed to save profile" });
+    }
+  });
+
+  // Opportunities routes
+  app.get("/api/opportunities", async (req, res) => {
+    const opps = await storage.getOpportunities();
+    res.json(opps);
+  });
+
+  app.get("/api/opportunities/:id", async (req, res) => {
+    const id = parseInt(req.params.id);
+    const opp = await storage.getOpportunity(id);
+    if (!opp) {
+      return res.status(404).json({ message: "Opportunity not found" });
+    }
+    res.json(opp);
+  });
+
+  app.post("/api/opportunities", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const data = insertOpportunitySchema.parse({ ...req.body, postedBy: userId });
+      const opp = await storage.createOpportunity(data);
+      res.status(201).json(opp);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
+      res.status(500).json({ message: "Failed to create opportunity" });
+    }
+  });
+
+  // Products/Marketplace routes
+  app.get("/api/products", async (req, res) => {
+    const prods = await storage.getProducts();
+    res.json(prods);
+  });
+
+  app.get("/api/my-products", isAuthenticated, async (req: any, res) => {
+    const userId = req.user.claims.sub;
+    const prods = await storage.getProductsByUser(userId);
+    res.json(prods);
+  });
+
+  app.post("/api/products", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const data = insertProductSchema.parse({ ...req.body, sellerId: userId });
+      const product = await storage.createProduct(data);
+      res.status(201).json(product);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
+      res.status(500).json({ message: "Failed to create product" });
+    }
   });
 
   return httpServer;

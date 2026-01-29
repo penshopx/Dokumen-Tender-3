@@ -70,8 +70,10 @@ export function Navbar() {
                 ? "bg-primary hover:bg-primary/90 text-white" 
                 : "bg-white text-primary hover:bg-white/90"
             )}
+            onClick={() => window.location.href = "/api/login"}
+            data-testid="button-login-navbar"
           >
-            Gabung Sekarang
+            Masuk / Daftar
           </Button>
         </div>
 
@@ -97,8 +99,12 @@ export function Navbar() {
                     {link.name}
                   </ScrollLink>
                 ))}
-                <Button className="w-full mt-4 bg-primary text-white">
-                  Gabung Sekarang
+                <Button 
+                  className="w-full mt-4 bg-primary text-white"
+                  onClick={() => window.location.href = "/api/login"}
+                  data-testid="button-login-mobile"
+                >
+                  Masuk / Daftar
                 </Button>
               </div>
             </SheetContent>

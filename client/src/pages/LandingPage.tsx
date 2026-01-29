@@ -305,12 +305,24 @@ export default function LandingPage() {
             {cta?.subtitle || "Gabung dalam ekosistem digital dokumentender.com. Dari legalitas, tender, proyek, safety, hingga keberlanjutan dalam satu platform terintegrasi."}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-accent text-slate-900 hover:bg-accent/90 text-lg px-8 py-6 h-auto shadow-xl shadow-accent/20">
+            <Button 
+              size="lg" 
+              className="bg-accent text-slate-900 hover:bg-accent/90 text-lg px-8 py-6 h-auto shadow-xl shadow-accent/20"
+              onClick={() => window.location.href = "/api/login"}
+              data-testid="button-cta-register"
+            >
               {cta?.primaryButtonText || "Daftar Anggota Sekarang"}
             </Button>
-            <Button variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-primary text-lg px-8 py-6 h-auto bg-transparent">
-              {cta?.secondaryButtonText || "Konsultasi dengan Tim"}
-            </Button>
+            <ScrollLink to="footer" smooth={true} duration={500}>
+              <Button 
+                variant="outline" 
+                size="lg" 
+                className="border-white text-white hover:bg-white hover:text-primary text-lg px-8 py-6 h-auto bg-transparent"
+                data-testid="button-cta-contact"
+              >
+                {cta?.secondaryButtonText || "Konsultasi dengan Tim"}
+              </Button>
+            </ScrollLink>
           </div>
         </div>
       </section>
