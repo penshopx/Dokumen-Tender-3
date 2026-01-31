@@ -11,6 +11,19 @@ import {
   Minimize2
 } from "lucide-react";
 
+function cleanMarkdown(text: string): string {
+  return text
+    .replace(/\*\*\*(.*?)\*\*\*/g, '$1')
+    .replace(/\*\*(.*?)\*\*/g, '$1')
+    .replace(/\*(.*?)\*/g, '$1')
+    .replace(/^###\s*/gm, '')
+    .replace(/^##\s*/gm, '')
+    .replace(/^#\s*/gm, '')
+    .replace(/^---+$/gm, '')
+    .replace(/^___+$/gm, '')
+    .replace(/`(.*?)`/g, '$1');
+}
+
 interface Message {
   id: number;
   text: string;
@@ -327,7 +340,7 @@ export function Chatbot() {
                       : "bg-emerald-500 text-white rounded-br-md"
                   }`}
                 >
-                  {msg.text}
+                  {msg.isBot ? cleanMarkdown(msg.text) : msg.text}
                 </div>
               </div>
             ))}
