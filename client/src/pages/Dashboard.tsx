@@ -30,150 +30,154 @@ import {
   MessageSquare,
   Sparkles,
   ExternalLink,
-  BarChart3
+  BarChart3,
+  Award,
+  GraduationCap,
+  FolderOpen,
+  ShieldCheck,
+  UserCheck,
+  Cpu,
+  ClipboardList,
+  BadgeCheck
 } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import type { Opportunity, Product, UserProfile } from "@shared/schema";
 
 const moduleLinks: Record<string, string> = {
+  "Legalitas": "/tender-generator",
+  "Perizinan": "/tender-generator",
+  "SBU": "/tender-generator",
+  "SKK": "/tender-generator",
   "Tender": "/tender-generator",
-  "Marketplace": "/marketplace",
-  "Produk": "/marketplace",
-  "Order": "/marketplace",
   "Proyek": "/projects",
-  "Pengawasan": "/projects",
-  "Financial": "/financial",
-  "Pendapatan": "/financial",
-  "Alat": "/equipment",
-  "Sewa Alat": "/equipment",
-  "Analytics": "/analytics",
+  "Dokumen Proyek": "/projects",
+  "Laporan": "/projects",
+  "AI Hub": "/agent-hub",
 };
+
+const coreServices = [
+  { icon: Building2, label: "Legalitas Usaha", description: "PT, CV, NIB, NPWP", color: "bg-slate-600", link: "/tender-generator" },
+  { icon: ShieldCheck, label: "Perizinan", description: "SIUJK, IUJK, OSS", color: "bg-blue-600", link: "/tender-generator" },
+  { icon: Award, label: "Sertifikasi SBU", description: "SBU Kontraktor & Konsultan", color: "bg-amber-500", link: "/tender-generator" },
+  { icon: GraduationCap, label: "Sertifikasi SKK", description: "SKA & SKT Tenaga Ahli", color: "bg-purple-600", link: "/tender-generator" },
+  { icon: FileText, label: "Dokumen Tender", description: "Penawaran, BOQ, RAB", color: "bg-green-600", link: "/tender-generator" },
+  { icon: FolderOpen, label: "Dokumen Proyek", description: "Kontrak, BA, Laporan", color: "bg-orange-600", link: "/projects" },
+];
 
 const modulesByStakeholder: Record<string, Array<{icon: any, label: string, description: string, color: string}>> = {
   kontraktor: [
-    { icon: FileText, label: "Tender", description: "Cari peluang tender", color: "bg-amber-500" },
-    { icon: Shield, label: "Perizinan", description: "Kelola legalitas", color: "bg-blue-500" },
-    { icon: LayoutDashboard, label: "Proyek", description: "Pantau proyek", color: "bg-green-500" },
-    { icon: ShoppingCart, label: "Marketplace", description: "Beli material", color: "bg-purple-500" },
-    { icon: Truck, label: "Alat", description: "Sewa peralatan", color: "bg-orange-500" },
-    { icon: DollarSign, label: "Financial", description: "Keuangan & modal", color: "bg-emerald-500" },
-    { icon: HardHat, label: "Safety", description: "K3 & keselamatan", color: "bg-red-500" },
-    { icon: Recycle, label: "Sirkular", description: "Ekonomi sirkular", color: "bg-teal-500" },
+    { icon: Building2, label: "Legalitas", description: "PT/CV & NIB usaha", color: "bg-slate-600" },
+    { icon: ShieldCheck, label: "Perizinan", description: "SIUJK & izin operasional", color: "bg-blue-600" },
+    { icon: Award, label: "SBU", description: "Sertifikasi badan usaha", color: "bg-amber-500" },
+    { icon: FileText, label: "Tender", description: "Generate dok. penawaran", color: "bg-green-600" },
+    { icon: FolderOpen, label: "Proyek", description: "Kontrak & berita acara", color: "bg-orange-600" },
+    { icon: Cpu, label: "AI Hub", description: "OpenClaw multi-agent", color: "bg-indigo-600" },
   ],
   konsultan: [
-    { icon: FileText, label: "Tender", description: "Peluang konsultasi", color: "bg-amber-500" },
-    { icon: Shield, label: "Perizinan", description: "Sertifikasi profesi", color: "bg-blue-500" },
-    { icon: LayoutDashboard, label: "Pengawasan", description: "Monitor proyek", color: "bg-green-500" },
-    { icon: Users, label: "Klien", description: "Kelola klien", color: "bg-purple-500" },
-    { icon: DollarSign, label: "Financial", description: "Invoice & payment", color: "bg-emerald-500" },
-    { icon: HardHat, label: "Safety", description: "Audit K3", color: "bg-red-500" },
+    { icon: Building2, label: "Legalitas", description: "PT/CV & NIB usaha", color: "bg-slate-600" },
+    { icon: Award, label: "SBU Konsultan", description: "SBU Perencana & Pengawas", color: "bg-amber-500" },
+    { icon: GraduationCap, label: "SKK", description: "Sertifikat tenaga ahli", color: "bg-purple-600" },
+    { icon: FileText, label: "Dok. Tender", description: "KAK & penawaran konsultan", color: "bg-green-600" },
+    { icon: FolderOpen, label: "Dok. Proyek", description: "Laporan & berita acara", color: "bg-orange-600" },
+    { icon: Cpu, label: "AI Hub", description: "OpenClaw multi-agent", color: "bg-indigo-600" },
   ],
   vendor: [
-    { icon: ShoppingCart, label: "Produk", description: "Kelola katalog", color: "bg-purple-500" },
-    { icon: Truck, label: "Alat Sewa", description: "Sewakan peralatan", color: "bg-orange-500" },
-    { icon: Briefcase, label: "Order", description: "Kelola pesanan", color: "bg-blue-500" },
-    { icon: DollarSign, label: "Pendapatan", description: "Tracking income", color: "bg-emerald-500" },
-    { icon: Shield, label: "Legalitas", description: "Izin usaha", color: "bg-amber-500" },
-    { icon: Users, label: "Pelanggan", description: "Data pelanggan", color: "bg-teal-500" },
+    { icon: Building2, label: "Legalitas", description: "Legalitas badan usaha", color: "bg-slate-600" },
+    { icon: ShieldCheck, label: "Perizinan", description: "Izin usaha & operasional", color: "bg-blue-600" },
+    { icon: FileText, label: "Dok. Penawaran", description: "Dokumen penawaran harga", color: "bg-green-600" },
+    { icon: FolderOpen, label: "Dok. Kontrak", description: "Kontrak & perjanjian", color: "bg-orange-600" },
+    { icon: Cpu, label: "AI Hub", description: "Bantuan AI untuk dokumen", color: "bg-indigo-600" },
+    { icon: ClipboardList, label: "Riwayat Dokumen", description: "Semua dokumen Anda", color: "bg-teal-600" },
   ],
   supplier: [
-    { icon: ShoppingCart, label: "Marketplace", description: "Jual material", color: "bg-purple-500" },
-    { icon: Truck, label: "Pengiriman", description: "Track delivery", color: "bg-orange-500" },
-    { icon: Briefcase, label: "Order", description: "Kelola pesanan", color: "bg-blue-500" },
-    { icon: DollarSign, label: "Financial", description: "Invoice & escrow", color: "bg-emerald-500" },
-    { icon: Shield, label: "Legalitas", description: "Izin usaha", color: "bg-amber-500" },
-    { icon: Recycle, label: "Sirkular", description: "Material daur ulang", color: "bg-teal-500" },
+    { icon: Building2, label: "Legalitas", description: "Legalitas badan usaha", color: "bg-slate-600" },
+    { icon: ShieldCheck, label: "Perizinan", description: "Izin usaha & distribusi", color: "bg-blue-600" },
+    { icon: FileText, label: "Dok. Penawaran", description: "Penawaran supply material", color: "bg-green-600" },
+    { icon: FolderOpen, label: "Dok. Kontrak", description: "Perjanjian supply & MoU", color: "bg-orange-600" },
+    { icon: Cpu, label: "AI Hub", description: "Bantuan AI untuk dokumen", color: "bg-indigo-600" },
+    { icon: ClipboardList, label: "Riwayat Dokumen", description: "Semua dokumen Anda", color: "bg-teal-600" },
   ],
   tenaga_kerja: [
-    { icon: Briefcase, label: "Lowongan", description: "Cari pekerjaan", color: "bg-amber-500" },
-    { icon: HardHat, label: "Safety", description: "Sertifikasi K3", color: "bg-red-500" },
-    { icon: Users, label: "Profil", description: "Keahlian & CV", color: "bg-blue-500" },
-    { icon: LayoutDashboard, label: "Riwayat", description: "History proyek", color: "bg-green-500" },
-    { icon: DollarSign, label: "Gaji", description: "Tracking upah", color: "bg-emerald-500" },
-    { icon: Shield, label: "Sertifikat", description: "SKK & SKA", color: "bg-purple-500" },
+    { icon: GraduationCap, label: "Sertifikasi SKK", description: "SKA & SKT tenaga ahli", color: "bg-purple-600" },
+    { icon: BadgeCheck, label: "Portofolio", description: "Sertifikat & pengalaman", color: "bg-blue-600" },
+    { icon: FileText, label: "Dok. Kontrak", description: "Kontrak kerja & BAST", color: "bg-green-600" },
+    { icon: Cpu, label: "AI Hub", description: "Bantuan AI & konsultasi", color: "bg-indigo-600" },
+    { icon: ClipboardList, label: "Riwayat", description: "History proyek & dokumen", color: "bg-teal-600" },
+    { icon: UserCheck, label: "Profil Ahli", description: "Update CV & keahlian", color: "bg-amber-500" },
   ],
   masyarakat: [
-    { icon: Building2, label: "Kontraktor", description: "Cari kontraktor", color: "bg-amber-500" },
-    { icon: FileText, label: "Request", description: "Buat permintaan", color: "bg-blue-500" },
-    { icon: LayoutDashboard, label: "Proyek", description: "Pantau progres", color: "bg-green-500" },
-    { icon: Users, label: "Review", description: "Ulasan & rating", color: "bg-purple-500" },
-    { icon: DollarSign, label: "Pembayaran", description: "Status payment", color: "bg-emerald-500" },
-    { icon: ShoppingCart, label: "Material", description: "Beli langsung", color: "bg-orange-500" },
+    { icon: Building2, label: "Cari Kontraktor", description: "BUJK terverifikasi", color: "bg-slate-600" },
+    { icon: FileText, label: "Dok. Kontrak", description: "Kontrak konstruksi", color: "bg-green-600" },
+    { icon: Award, label: "Verifikasi SBU", description: "Cek legalitas kontraktor", color: "bg-amber-500" },
+    { icon: FolderOpen, label: "Dok. Proyek", description: "Pantau progress proyek", color: "bg-orange-600" },
+    { icon: Cpu, label: "AI Hub", description: "Konsultasi via AI", color: "bg-indigo-600" },
+    { icon: ShieldCheck, label: "Izin Bangunan", description: "Panduan perizinan", color: "bg-blue-600" },
   ],
 };
 
-const defaultModules = [
-  { icon: FileText, label: "Tender", description: "Cari peluang tender", color: "bg-amber-500" },
-  { icon: Shield, label: "Perizinan", description: "Kelola legalitas", color: "bg-blue-500" },
-  { icon: LayoutDashboard, label: "Proyek", description: "Pantau proyek", color: "bg-green-500" },
-  { icon: ShoppingCart, label: "Marketplace", description: "Beli & jual material", color: "bg-purple-500" },
-  { icon: Truck, label: "Alat", description: "Sewa peralatan", color: "bg-orange-500" },
-  { icon: DollarSign, label: "Financial", description: "Keuangan & modal", color: "bg-emerald-500" },
-  { icon: HardHat, label: "Safety", description: "K3 & keselamatan", color: "bg-red-500" },
-  { icon: Recycle, label: "Sirkular", description: "Ekonomi sirkular", color: "bg-teal-500" },
-];
+const defaultModules = coreServices;
 
 const welcomeMessages: Record<string, string> = {
-  kontraktor: "Kelola tender, proyek, dan tim Anda dalam satu platform terintegrasi",
-  konsultan: "Kelola klien dan proyek konsultasi Anda dengan mudah",
-  vendor: "Kelola katalog produk dan pesanan pelanggan Anda",
-  supplier: "Jual material dan kelola pengiriman dengan efisien",
-  tenaga_kerja: "Temukan peluang kerja sesuai keahlian Anda",
-  masyarakat: "Temukan kontraktor terpercaya untuk proyek Anda",
+  kontraktor: "Kelola dokumen legalitas, SBU, tender, dan proyek Anda dalam satu platform",
+  konsultan: "Urus SBU konsultan, SKK tenaga ahli, dan dokumen pengawasan proyek Anda",
+  vendor: "Kelola legalitas usaha dan dokumen penawaran Anda dengan mudah",
+  supplier: "Siapkan dokumen legalitas dan kontrak supply material Anda",
+  tenaga_kerja: "Urus SKK, portofolio, dan dokumen kerja profesional Anda",
+  masyarakat: "Temukan kontraktor terverifikasi dan konsultasi dokumen proyek Anda",
 };
 
 const quickActionsByStakeholder: Record<string, Array<{icon: any, label: string, testId: string}>> = {
   kontraktor: [
-    { icon: FileText, label: "Ikuti Tender Baru", testId: "button-join-tender" },
-    { icon: ShoppingCart, label: "Beli Material", testId: "button-buy-material" },
-    { icon: Truck, label: "Sewa Alat", testId: "button-rent-equipment" },
-    { icon: Users, label: "Cari Tenaga Kerja", testId: "button-find-labor" },
+    { icon: Award, label: "Urus SBU Baru", testId: "button-apply-sbu" },
+    { icon: FileText, label: "Buat Dokumen Tender", testId: "button-create-tender-doc" },
+    { icon: Building2, label: "Update Legalitas", testId: "button-update-legal" },
+    { icon: Cpu, label: "Tanya OpenClaw AI", testId: "button-ask-ai" },
   ],
   konsultan: [
-    { icon: FileText, label: "Ikuti Tender Konsultasi", testId: "button-join-consultation" },
-    { icon: LayoutDashboard, label: "Buat Laporan Proyek", testId: "button-create-report" },
-    { icon: Users, label: "Kelola Klien", testId: "button-manage-clients" },
-    { icon: Shield, label: "Perbarui Sertifikasi", testId: "button-update-cert" },
+    { icon: Award, label: "Urus SBU Konsultan", testId: "button-apply-sbu-consultant" },
+    { icon: GraduationCap, label: "Daftarkan SKK Ahli", testId: "button-apply-skk" },
+    { icon: FileText, label: "Buat Dok. Penawaran", testId: "button-create-offer-doc" },
+    { icon: Cpu, label: "Tanya OpenClaw AI", testId: "button-ask-ai" },
   ],
   vendor: [
-    { icon: ShoppingCart, label: "Tambah Produk", testId: "button-add-product" },
-    { icon: Truck, label: "Sewakan Alat", testId: "button-rent-equipment" },
-    { icon: Briefcase, label: "Kelola Order", testId: "button-manage-orders" },
-    { icon: DollarSign, label: "Tarik Dana", testId: "button-withdraw" },
+    { icon: Building2, label: "Urus Legalitas Usaha", testId: "button-apply-legal" },
+    { icon: FileText, label: "Buat Dok. Penawaran", testId: "button-create-offer-doc" },
+    { icon: FolderOpen, label: "Siapkan Kontrak", testId: "button-create-contract" },
+    { icon: Cpu, label: "Tanya OpenClaw AI", testId: "button-ask-ai" },
   ],
   supplier: [
-    { icon: ShoppingCart, label: "Jual Material Baru", testId: "button-sell-material" },
-    { icon: Truck, label: "Update Stok", testId: "button-update-stock" },
-    { icon: Briefcase, label: "Kelola Order", testId: "button-manage-orders" },
-    { icon: DollarSign, label: "Tarik Dana", testId: "button-withdraw" },
+    { icon: Building2, label: "Urus Legalitas Usaha", testId: "button-apply-legal" },
+    { icon: FileText, label: "Buat Dok. Penawaran", testId: "button-create-offer-doc" },
+    { icon: FolderOpen, label: "Siapkan MoU Supply", testId: "button-create-mou" },
+    { icon: Cpu, label: "Tanya OpenClaw AI", testId: "button-ask-ai" },
   ],
   tenaga_kerja: [
-    { icon: Briefcase, label: "Cari Lowongan", testId: "button-find-jobs" },
-    { icon: HardHat, label: "Ikuti Pelatihan K3", testId: "button-k3-training" },
-    { icon: Users, label: "Update Profil", testId: "button-update-profile" },
-    { icon: Shield, label: "Upload Sertifikat", testId: "button-upload-cert" },
+    { icon: GraduationCap, label: "Daftar Uji SKK", testId: "button-apply-skk" },
+    { icon: BadgeCheck, label: "Upload Sertifikat", testId: "button-upload-cert" },
+    { icon: FileText, label: "Buat Dok. Kontrak", testId: "button-create-contract" },
+    { icon: Cpu, label: "Tanya OpenClaw AI", testId: "button-ask-ai" },
   ],
   masyarakat: [
-    { icon: Building2, label: "Cari Kontraktor", testId: "button-find-contractor" },
-    { icon: FileText, label: "Buat Permintaan Proyek", testId: "button-create-request" },
-    { icon: Users, label: "Lihat Review", testId: "button-view-reviews" },
-    { icon: ShoppingCart, label: "Beli Material", testId: "button-buy-material" },
+    { icon: Award, label: "Verifikasi Kontraktor", testId: "button-verify-contractor" },
+    { icon: FileText, label: "Cek Dok. Tender", testId: "button-check-tender-doc" },
+    { icon: ShieldCheck, label: "Info Perizinan", testId: "button-info-permit" },
+    { icon: Cpu, label: "Tanya OpenClaw AI", testId: "button-ask-ai" },
   ],
 };
 
 const defaultQuickActions = [
-  { icon: FileText, label: "Post Peluang Tender", testId: "button-post-tender" },
-  { icon: ShoppingCart, label: "Jual di Marketplace", testId: "button-sell-product" },
-  { icon: Truck, label: "Sewakan Alat", testId: "button-rent-equipment" },
-  { icon: Users, label: "Cari Tenaga Kerja", testId: "button-find-labor" },
+  { icon: Award, label: "Urus SBU Konstruksi", testId: "button-apply-sbu" },
+  { icon: FileText, label: "Generate Dok. Tender", testId: "button-create-tender-doc" },
+  { icon: Building2, label: "Urus Legalitas Usaha", testId: "button-apply-legal" },
+  { icon: Cpu, label: "Tanya OpenClaw AI", testId: "button-ask-ai" },
 ];
 
 const stakeholderLabels: Record<string, string> = {
-  kontraktor: "Kontraktor",
-  konsultan: "Konsultan",
+  kontraktor: "Kontraktor / BUJK",
+  konsultan: "Konsultan & Perencana",
   vendor: "Vendor",
   supplier: "Supplier",
-  tenaga_kerja: "Tenaga Kerja",
+  tenaga_kerja: "Tenaga Ahli",
   masyarakat: "Pengguna Jasa",
 };
 
@@ -324,7 +328,7 @@ export default function Dashboard() {
               </div>
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
-              {["Agen Legalitas & SBU", "Agen Tender & Dokumen", "Agen Monitor Proyek", "Agen RAB & Pajak"].map((tag) => (
+              {["Agen Legalitas & Perizinan", "Agen Sertifikasi SBU & SKK", "Agen Dokumen Tender", "Agen Dokumen Proyek"].map((tag) => (
                 <Badge key={tag} variant="secondary" className="bg-white/5 text-slate-400 border-slate-700/50 text-xs">
                   {tag}
                 </Badge>
@@ -366,7 +370,7 @@ export default function Dashboard() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-8">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-8">
           {quickAccessModules.map((mod) => {
             const link = moduleLinks[mod.label];
             const cardContent = (
@@ -397,25 +401,33 @@ export default function Dashboard() {
             <Card>
               <CardHeader className="flex flex-row items-center justify-between gap-4 pb-4">
                 <CardTitle className="flex items-center gap-2">
-                  <Briefcase className="w-5 h-5 text-primary" />
-                  Peluang Terbaru
+                  <FileText className="w-5 h-5 text-primary" />
+                  Permintaan Layanan Terbaru
                 </CardTitle>
-                <Link href="/opportunities">
+                <Link href="/tender-generator">
                   <Button variant="ghost" size="sm" data-testid="button-view-all-opportunities">
-                    Lihat Semua <ChevronRight className="w-4 h-4 ml-1" />
+                    Buat Dokumen <ChevronRight className="w-4 h-4 ml-1" />
                   </Button>
                 </Link>
               </CardHeader>
               <CardContent>
                 {opportunities.length === 0 ? (
                   <div className="text-center py-8 text-muted-foreground">
-                    <Briefcase className="w-12 h-12 mx-auto mb-3 opacity-50" />
-                    <p>Belum ada peluang tersedia</p>
-                    <Link href="/opportunities">
-                      <Button variant="outline" className="mt-4" data-testid="button-add-opportunity">
-                        <Plus className="w-4 h-4 mr-2" /> Tambah Peluang
-                      </Button>
-                    </Link>
+                    <FileText className="w-12 h-12 mx-auto mb-3 opacity-50" />
+                    <p className="font-medium mb-1">Belum ada dokumen dibuat</p>
+                    <p className="text-sm mb-4">Mulai buat dokumen pertama Anda dengan bantuan AI</p>
+                    <div className="flex flex-col sm:flex-row gap-2 justify-center">
+                      <Link href="/tender-generator">
+                        <Button variant="outline" className="gap-2" data-testid="button-add-opportunity">
+                          <FileText className="w-4 h-4" /> Buat Dok. Tender
+                        </Button>
+                      </Link>
+                      <Link href="/agent-hub">
+                        <Button className="gap-2" data-testid="button-ask-ai-doc">
+                          <Cpu className="w-4 h-4" /> Tanya OpenClaw AI
+                        </Button>
+                      </Link>
+                    </div>
                   </div>
                 ) : (
                   <div className="space-y-4">
@@ -457,21 +469,26 @@ export default function Dashboard() {
             <Card>
               <CardHeader className="flex flex-row items-center justify-between gap-4 pb-4">
                 <CardTitle className="flex items-center gap-2">
-                  <ShoppingCart className="w-5 h-5 text-primary" />
-                  Marketplace
+                  <FolderOpen className="w-5 h-5 text-primary" />
+                  Riwayat Dokumen Saya
                 </CardTitle>
-                <Button variant="ghost" size="sm" data-testid="button-view-all-products">
-                  Lihat Semua <ChevronRight className="w-4 h-4 ml-1" />
-                </Button>
+                <Link href="/tender-generator">
+                  <Button variant="ghost" size="sm" data-testid="button-view-all-products">
+                    Buat Baru <ChevronRight className="w-4 h-4 ml-1" />
+                  </Button>
+                </Link>
               </CardHeader>
               <CardContent>
                 {products.length === 0 ? (
                   <div className="text-center py-8 text-muted-foreground">
-                    <ShoppingCart className="w-12 h-12 mx-auto mb-3 opacity-50" />
-                    <p>Belum ada produk di marketplace</p>
-                    <Button variant="outline" className="mt-4" data-testid="button-add-product">
-                      <Plus className="w-4 h-4 mr-2" /> Jual Produk
-                    </Button>
+                    <FolderOpen className="w-12 h-12 mx-auto mb-3 opacity-50" />
+                    <p className="font-medium mb-1">Belum ada dokumen tersimpan</p>
+                    <p className="text-sm mb-4">Dokumen yang Anda buat akan muncul di sini</p>
+                    <Link href="/tender-generator">
+                      <Button variant="outline" className="gap-2" data-testid="button-add-product">
+                        <Plus className="w-4 h-4" /> Buat Dokumen Baru
+                      </Button>
+                    </Link>
                   </div>
                 ) : (
                   <div className="grid sm:grid-cols-2 gap-4">
@@ -532,21 +549,25 @@ export default function Dashboard() {
             <Card>
               <CardHeader className="pb-3">
                 <CardTitle className="flex items-center gap-2 text-lg">
-                  <Users className="w-5 h-5 text-primary" />
+                  <Cpu className="w-5 h-5 text-primary" />
                   Aksi Cepat
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
-                {quickActions.map((action) => (
-                  <Button 
-                    key={action.testId}
-                    variant="outline" 
-                    className="w-full justify-start" 
-                    data-testid={action.testId}
-                  >
-                    <action.icon className="w-4 h-4 mr-2" /> {action.label}
-                  </Button>
-                ))}
+                {quickActions.map((action) => {
+                  const link = action.testId === "button-ask-ai" ? "/agent-hub" : "/tender-generator";
+                  return (
+                    <Link key={action.testId} href={link}>
+                      <Button 
+                        variant="outline" 
+                        className="w-full justify-start" 
+                        data-testid={action.testId}
+                      >
+                        <action.icon className="w-4 h-4 mr-2" /> {action.label}
+                      </Button>
+                    </Link>
+                  );
+                })}
               </CardContent>
             </Card>
           </div>

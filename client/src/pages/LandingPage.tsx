@@ -2,7 +2,8 @@ import {
   FileText, Shield, LayoutDashboard, HardHat, DollarSign, Recycle,
   BookOpen, Users, Building, Building2, ShoppingBasket, ShieldCheck, PieChart,
   UserCheck, Truck, Wallet, Leaf, CheckCircle, Mail, Phone, MapPin,
-  ChevronRight, ArrowRight, LucideIcon, Cpu, Network, Bot, Sparkles, Zap
+  ChevronRight, ArrowRight, LucideIcon, Cpu, Network, Bot, Sparkles, Zap,
+  Award, GraduationCap, FolderOpen, Landmark, Briefcase
 } from "lucide-react";
 import { Link as ScrollLink } from "react-scroll";
 import { Link } from "wouter";
@@ -19,7 +20,8 @@ import type { Module, UserRole, Benefit, HeroContent, CtaContent } from "@shared
 const iconMap: Record<string, LucideIcon> = {
   FileText, Shield, LayoutDashboard, HardHat, DollarSign, Recycle,
   BookOpen, Users, Building, Building2, ShoppingBasket, ShieldCheck, PieChart,
-  UserCheck, Truck, Wallet, Leaf, CheckCircle, Mail, Phone, MapPin
+  UserCheck, Truck, Wallet, Leaf, CheckCircle, Mail, Phone, MapPin,
+  Award, GraduationCap, FolderOpen, Landmark, Briefcase
 };
 
 function getIcon(iconName: string, className: string = "w-6 h-6") {
@@ -44,12 +46,12 @@ export default function LandingPage() {
   });
 
   const quickAccessItems = [
+    { icon: <Building2 className="w-6 h-6" />, label: "Legalitas", to: "mod-legalitas" },
+    { icon: <ShieldCheck className="w-6 h-6" />, label: "Perizinan", to: "mod-perizinan" },
+    { icon: <Award className="w-6 h-6" />, label: "SBU", to: "mod-sbu" },
+    { icon: <GraduationCap className="w-6 h-6" />, label: "SKK", to: "mod-skk" },
     { icon: <FileText className="w-6 h-6" />, label: "Tender", to: "mod-tender" },
-    { icon: <Shield className="w-6 h-6" />, label: "Perizinan", to: "mod-legalitas" },
-    { icon: <LayoutDashboard className="w-6 h-6" />, label: "Kendali", to: "mod-kendali" },
-    { icon: <HardHat className="w-6 h-6" />, label: "Safety", to: "mod-safety" },
-    { icon: <DollarSign className="w-6 h-6" />, label: "Financial", to: "mod-financial" },
-    { icon: <Recycle className="w-6 h-6" />, label: "Sirkular", to: "mod-circular" },
+    { icon: <FolderOpen className="w-6 h-6" />, label: "Proyek", to: "mod-proyek" },
   ];
 
   const hero = data?.hero;
@@ -298,10 +300,10 @@ export default function LandingPage() {
       <section id="ekosistem" className="section bg-slate-50">
         <div className="container">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-accent font-bold tracking-wide uppercase text-sm">Layanan Terpadu</span>
-            <h2 className="mt-2 mb-6">Ekosistem Digital Dokumentender.com</h2>
+            <span className="text-accent font-bold tracking-wide uppercase text-sm">6 Layanan Inti</span>
+            <h2 className="mt-2 mb-6">Jasa & Konsultasi Dokumen Usaha Konstruksi</h2>
             <p className="text-lg text-muted-foreground">
-              Platform terpadu pengembangan usaha berkelanjutan jasa konstruksi dengan {modules.length || 12} modul unggulan yang saling terintegrasi untuk efisiensi maksimal.
+              Kami melayani seluruh kebutuhan dokumen badan usaha jasa konstruksi — dari legalitas perusahaan, perizinan, sertifikasi SBU & SKK, hingga dokumen tender dan proyek.
             </p>
           </div>
 
@@ -312,7 +314,7 @@ export default function LandingPage() {
               ))}
             </div>
           ) : (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {modules.map((mod) => (
                 <div key={mod.id} id={mod.anchorId || undefined}>
                   <FeatureCard 
@@ -334,7 +336,7 @@ export default function LandingPage() {
       {/* Users Section */}
       <section id="pengguna" className="section bg-white border-y border-slate-100">
         <div className="container">
-          <h2 className="text-center mb-12">Siapa yang Bisa Menggunakan Platform Ini?</h2>
+          <h2 className="text-center mb-12">Siapa yang Kami Layani?</h2>
           
           {isLoading ? (
             <div className="flex flex-wrap justify-center gap-6">
@@ -366,9 +368,9 @@ export default function LandingPage() {
         <div className="container relative z-10">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
-              <h2 className="mb-6">Kenapa Memilih <br/><span className="text-accent">DokumenTender.com</span>?</h2>
+              <h2 className="mb-6">Kenapa Percayakan Dokumen Usaha ke <br/><span className="text-accent">DokumenTender.com</span>?</h2>
               <p className="text-lg text-muted-foreground mb-8">
-                Kami memahami kompleksitas industri konstruksi. Platform kami dirancang untuk menyederhanakan proses, meningkatkan kepatuhan, dan mendorong keberlanjutan.
+                Kami memahami kompleksitas regulasi jasa konstruksi Indonesia. Layanan kami memastikan setiap dokumen yang kami proses legal, tepat, dan sesuai regulasi terbaru.
               </p>
               
               {isLoading ? (
@@ -390,28 +392,28 @@ export default function LandingPage() {
             </div>
 
             <div className="space-y-6">
-              {/* Safety Box */}
-              <div className="bg-white rounded-2xl p-8 border-l-4 border-l-red-500 shadow-lg hover:shadow-xl transition-shadow flex gap-6 items-start">
-                <div className="bg-red-100 p-4 rounded-xl text-red-600">
-                  <HardHat className="w-8 h-8" />
+              {/* AI-Powered Box */}
+              <div className="bg-white rounded-2xl p-8 border-l-4 border-l-amber-500 shadow-lg hover:shadow-xl transition-shadow flex gap-6 items-start">
+                <div className="bg-amber-100 p-4 rounded-xl text-amber-600">
+                  <Cpu className="w-8 h-8" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-red-600 mb-2">Safety Ready</h3>
+                  <h3 className="text-xl font-bold text-amber-600 mb-2">AI-Powered dengan OpenClaw</h3>
                   <p className="text-slate-600">
-                    Memastikan setiap proyek berjalan dengan standar K3 tertinggi, zero accident, dan perlindungan menyeluruh bagi tenaga kerja.
+                    Engine multi-agent kami (OpenClaw) mempercepat penyusunan draft dokumen tender, legalitas, dan proyek — akurat, cepat, dan sesuai regulasi.
                   </p>
                 </div>
               </div>
 
-              {/* Circular Box */}
-              <div className="bg-white rounded-2xl p-8 border-l-4 border-l-emerald-500 shadow-lg hover:shadow-xl transition-shadow flex gap-6 items-start">
-                <div className="bg-emerald-100 p-4 rounded-xl text-emerald-600">
-                  <Leaf className="w-8 h-8" />
+              {/* Compliance Box */}
+              <div className="bg-white rounded-2xl p-8 border-l-4 border-l-blue-500 shadow-lg hover:shadow-xl transition-shadow flex gap-6 items-start">
+                <div className="bg-blue-100 p-4 rounded-xl text-blue-600">
+                  <Award className="w-8 h-8" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-emerald-600 mb-2">Ekonomi Sirkular</h3>
+                  <h3 className="text-xl font-bold text-blue-600 mb-2">Sesuai Regulasi Terkini</h3>
                   <p className="text-slate-600">
-                    Mendorong efisiensi penggunaan material, pengelolaan limbah konstruksi yang bertanggung jawab, dan praktek ramah lingkungan.
+                    Semua dokumen yang kami proses mengacu pada UUJK No.2/2017, Perpres 16/2018, dan Permen PUPR terbaru — termasuk standar LPJK dan BNSP.
                   </p>
                 </div>
               </div>
@@ -484,22 +486,22 @@ export default function LandingPage() {
 
             {/* Links Columns */}
             <div>
-              <h4 className="text-white font-bold mb-6">Layanan Utama</h4>
+              <h4 className="text-white font-bold mb-6">Layanan Dokumen</h4>
               <ul className="space-y-3 text-sm">
-                <li><a href="#" className="hover:text-accent transition-colors">Tender Generator</a></li>
-                <li><a href="#" className="hover:text-accent transition-colors">Kendali Proyek</a></li>
-                <li><a href="#" className="hover:text-accent transition-colors">Perizinan & Legalitas</a></li>
-                <li><a href="#" className="hover:text-accent transition-colors">Safety Ready</a></li>
+                <li><ScrollLink to="mod-legalitas" smooth={true} offset={-100} className="hover:text-accent transition-colors cursor-pointer">Legalitas Usaha</ScrollLink></li>
+                <li><ScrollLink to="mod-perizinan" smooth={true} offset={-100} className="hover:text-accent transition-colors cursor-pointer">Perizinan Usaha</ScrollLink></li>
+                <li><ScrollLink to="mod-sbu" smooth={true} offset={-100} className="hover:text-accent transition-colors cursor-pointer">Sertifikasi SBU</ScrollLink></li>
+                <li><ScrollLink to="mod-skk" smooth={true} offset={-100} className="hover:text-accent transition-colors cursor-pointer">Sertifikasi SKK</ScrollLink></li>
               </ul>
             </div>
 
             <div>
-              <h4 className="text-white font-bold mb-6">Layanan Pendukung</h4>
+              <h4 className="text-white font-bold mb-6">Layanan Lainnya</h4>
               <ul className="space-y-3 text-sm">
-                <li><a href="#" className="hover:text-accent transition-colors">Marketplace Pasok</a></li>
-                <li><a href="#" className="hover:text-accent transition-colors">Ekonomi Sirkular</a></li>
-                <li><a href="#" className="hover:text-accent transition-colors">Financial Dashboard</a></li>
-                <li><a href="#" className="hover:text-accent transition-colors">Konsultasi Ahli</a></li>
+                <li><ScrollLink to="mod-tender" smooth={true} offset={-100} className="hover:text-accent transition-colors cursor-pointer">Dokumen Tender</ScrollLink></li>
+                <li><ScrollLink to="mod-proyek" smooth={true} offset={-100} className="hover:text-accent transition-colors cursor-pointer">Dokumen Proyek</ScrollLink></li>
+                <li><Link href="/agent-hub" className="hover:text-accent transition-colors">OpenClaw AI Hub</Link></li>
+                <li><Link href="/verify" className="hover:text-accent transition-colors">Verifikasi Dokumen</Link></li>
               </ul>
             </div>
 

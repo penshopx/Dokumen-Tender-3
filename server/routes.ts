@@ -11,47 +11,93 @@ async function seedDatabase() {
   const existingHero = await storage.getHeroContent();
   if (!existingHero) {
     await storage.createHeroContent({
-      badge: "Platform Konstruksi Terpadu #1 di Indonesia",
-      title: "Satu Platform Digital untuk Legalitas, Tender, & Proyek",
-      subtitle: "Mendukung badan usaha jasa konstruksi dari perizinan, tender, pelaksanaan proyek, keselamatan kerja, hingga praktik ekonomi sirkular dalam satu ekosistem terintegrasi.",
-      primaryButtonText: "Jelajahi Ekosistem",
-      secondaryButtonText: "Pelajari Lebih Lanjut",
-      backgroundImage: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070&auto=format&fit=crop",
+      badge: "Platform Layanan Dokumen & Konsultasi Usaha #1",
+      title: "Jasa & Konsultasi Dokumen Legalitas, Perizinan, Sertifikasi & Tender",
+      subtitle: "Kami membantu badan usaha dan tenaga ahli dalam pengurusan dokumen legalitas usaha, perizinan, sertifikasi SBU & SKK, dokumen tender, hingga dokumen proyek — cepat, tepat, dan terverifikasi.",
+      primaryButtonText: "Lihat Layanan Kami",
+      secondaryButtonText: "Konsultasi Gratis",
+      backgroundImage: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=2070&auto=format&fit=crop",
       isActive: true,
     });
   }
 
-  // Seed Modules
+  // Seed Modules — 6 Layanan Inti
   const existingModules = await storage.getModules();
   if (existingModules.length === 0) {
     const modulesData = [
-      { icon: "BookOpen", title: "Kompeten & Latih", description: "Pengembangan kompetensi usaha & tenaga kerja profesional.", features: ["Chatbot konsultasi kompetensi", "Generator dokumen usaha", "Mini apps & E-course digital"], type: "default", sortOrder: 1 },
-      { icon: "Users", title: "Tuman (Tenaga Kerja)", description: "Platform temu cepat tukang, mandor, dan pengguna jasa.", features: ["Pekerjaan konstruksi khusus", "Pekerjaan spesialis", "Infrastruktur skala masyarakat"], type: "default", sortOrder: 2 },
-      { icon: "Building", title: "RancangBangun", description: "Fasilitasi badan usaha dengan pengguna jasa untuk proyek bangunan.", features: ["Pekerjaan bangunan hunian", "Bagian dari bangunan", "Pekerjaan infrastruktur"], type: "default", sortOrder: 3 },
-      { icon: "ShoppingBasket", title: "Pasok (Marketplace)", description: "Marketplace pengadaan material & tenaga kerja terverifikasi.", features: ["Penyedia terverifikasi & aman", "Harga kompetitif pasar", "Sistem pembayaran escrow"], type: "default", sortOrder: 4 },
-      { icon: "FileText", title: "Tender", description: "Informasi proyek & Generator dokumen tender otomatis.", features: ["Informasi peluang proyek terkini", "Generator dokumen tender otomatis", "Template administrasi & teknis", "Checklist kepatuhan regulasi"], type: "featured", featuredLabel: "UNGGULAN", anchorId: "mod-tender", sortOrder: 5 },
-      { icon: "ShieldCheck", title: "Perizinan & Legalitas", description: "Layanan terpadu legalitas usaha dan sertifikasi konstruksi.", features: ["Jasa pengurusan SBU & SKK", "Legalitas perusahaan (NIB, NPWP)", "Izin lingkungan & operasional", "Reminder otomatis kadaluarsa"], type: "featured", featuredLabel: "WAJIB", anchorId: "mod-legalitas", sortOrder: 6 },
-      { icon: "PieChart", title: "Kendali Proyek", description: "Monitoring & kinerja proyek secara real-time dashboard.", features: ["Dashboard real-time progress", "Tracking progress proyek harian", "Reporting otomatis", "Monitoring biaya & deviasi waktu"], type: "featured", featuredLabel: "POPULER", anchorId: "mod-kendali", sortOrder: 7 },
-      { icon: "UserCheck", title: "Penilai Ahli", description: "Akses konsultasi teknis, administratif, hukum konstruksi.", features: ["Konsultasi ahli berpengalaman", "Review dokumen teknis", "Opini profesional & hukum"], type: "default", sortOrder: 8 },
-      { icon: "Truck", title: "Alat", description: "Sewa & manajemen peralatan konstruksi.", features: ["Marketplace sewa alat", "Sewa harian / mingguan fleksibel", "Manajemen inventaris", "Solusi hukum penggunaan alat"], type: "default", sortOrder: 9 },
-      { icon: "Wallet", title: "Financial", description: "Laporan keuangan, perpajakan, dan permodalan.", features: ["Laporan keuangan otomatis", "Kalkulator pajak konstruksi", "Konsultasi perpajakan", "Konsultasi permodalan (KUR/KJK)"], type: "default", anchorId: "mod-financial", sortOrder: 10 },
-      { icon: "HardHat", title: "Safety Ready", description: "Integrasi K3 dan keselamatan kerja di setiap tahapan proyek.", features: ["Rencana & Sistem Manajemen K3", "Checklist APD & Risk Assessment", "Training & Sertifikasi Safety", "Laporan insiden digital"], type: "safety", featuredLabel: "SAFETY FIRST", anchorId: "mod-safety", sortOrder: 11 },
-      { icon: "Leaf", title: "Ekonomi Sirkular", description: "Praktik konstruksi berkelanjutan dan pengelolaan limbah.", features: ["Manajemen limbah konstruksi (B3)", "Penggunaan material daur ulang", "Green Procurement & Sertifikasi", "Laporan keberlanjutan proyek"], type: "circular", featuredLabel: "SUSTAINABILITY", anchorId: "mod-circular", sortOrder: 12 },
+      {
+        icon: "Building2",
+        title: "Legalitas Usaha",
+        description: "Pengurusan dokumen pendirian dan legalitas badan usaha secara lengkap dan terverifikasi.",
+        features: ["Pendirian PT, CV, & Firma", "Pengurusan NIB melalui OSS", "NPWP Badan Usaha", "Akta notaris & pengesahan Kemenkumham", "Perubahan anggaran dasar"],
+        type: "featured",
+        featuredLabel: "WAJIB",
+        anchorId: "mod-legalitas",
+        sortOrder: 1,
+      },
+      {
+        icon: "ShieldCheck",
+        title: "Perizinan Usaha",
+        description: "Pengurusan izin operasional, izin lingkungan, dan perizinan sektor khusus jasa konstruksi.",
+        features: ["SIUJK & IUJK Konstruksi", "Izin lingkungan & AMDAL", "Izin operasional daerah", "OSS — sistem perizinan online", "Pembaruan & perpanjangan izin"],
+        type: "featured",
+        featuredLabel: "PRIORITAS",
+        anchorId: "mod-perizinan",
+        sortOrder: 2,
+      },
+      {
+        icon: "Award",
+        title: "Sertifikasi Badan Usaha (SBU)",
+        description: "Pengurusan SBU konstruksi di LPJK untuk kontraktor, konsultan, dan spesialis.",
+        features: ["SBU Kontraktor (Sipil, Arsitektur, ME)", "SBU Konsultan Perencana & Pengawas", "Grading & klasifikasi kualifikasi", "Renewal & upgrade SBU", "Integrasi data SIKI LPJK"],
+        type: "featured",
+        featuredLabel: "UNGGULAN",
+        anchorId: "mod-sbu",
+        sortOrder: 3,
+      },
+      {
+        icon: "GraduationCap",
+        title: "Sertifikasi Kompetensi (SKK)",
+        description: "Pengurusan Sertifikat Kompetensi Kerja (SKK) untuk tenaga ahli dan tenaga terampil konstruksi.",
+        features: ["SKK Tenaga Ahli (SKA)", "SKK Tenaga Terampil (SKT)", "Uji kompetensi LSP", "Perpanjangan & upgrade SKK", "Integrasi SIKI & portal LPJK"],
+        type: "default",
+        anchorId: "mod-skk",
+        sortOrder: 4,
+      },
+      {
+        icon: "FileText",
+        title: "Dokumen Tender",
+        description: "Generate dan review dokumen penawaran tender secara otomatis sesuai regulasi pengadaan.",
+        features: ["Dokumen administrasi penawaran", "Spesifikasi teknis & metodologi", "Daftar kuantitas & harga (BOQ)", "RAB & analisis harga satuan", "Checklist kepatuhan Perpres 16/2018"],
+        type: "featured",
+        featuredLabel: "AI-POWERED",
+        anchorId: "mod-tender",
+        sortOrder: 5,
+      },
+      {
+        icon: "FolderOpen",
+        title: "Dokumen Proyek",
+        description: "Penyiapan dan pengelolaan dokumen proyek dari kontrak hingga laporan akhir.",
+        features: ["Kontrak kerja & addendum", "Berita acara kemajuan pekerjaan", "Laporan harian, mingguan, & bulanan", "As-built drawing & dokumen serah terima", "Klaim dan dokumen sengketa proyek"],
+        type: "default",
+        anchorId: "mod-proyek",
+        sortOrder: 6,
+      },
     ];
     for (const mod of modulesData) {
       await storage.createModule({ ...mod, isActive: true });
     }
   }
 
-  // Seed User Roles
+  // Seed User Roles — klien yang dilayani
   const existingRoles = await storage.getUserRoles();
   if (existingRoles.length === 0) {
     const rolesData = [
-      { icon: "Building", title: "Badan Usaha", subtitle: "Kontraktor & Pengadaan", sortOrder: 1 },
-      { icon: "Users", title: "Anggota", subtitle: "Member Ekosistem", sortOrder: 2 },
-      { icon: "HardHat", title: "Tenaga Kerja", subtitle: "Tukang & Mandor", sortOrder: 3 },
-      { icon: "Users", title: "Masyarakat", subtitle: "Pengguna Jasa", sortOrder: 4 },
-      { icon: "Truck", title: "Mitra", subtitle: "Vendor Material & Alat", sortOrder: 5 },
+      { icon: "Building2", title: "BUJK / Kontraktor", subtitle: "Badan Usaha Jasa Konstruksi", sortOrder: 1 },
+      { icon: "UserCheck", title: "Konsultan & Perencana", subtitle: "Pengawas & Perencana Proyek", sortOrder: 2 },
+      { icon: "GraduationCap", title: "Tenaga Ahli", subtitle: "Profesional Bersertifikat", sortOrder: 3 },
+      { icon: "Landmark", title: "Instansi Pemerintah", subtitle: "Owner & Pemberi Tugas", sortOrder: 4 },
+      { icon: "Briefcase", title: "Developer / Swasta", subtitle: "Pengembang & Investor", sortOrder: 5 },
     ];
     for (const role of rolesData) {
       await storage.createUserRole({ ...role, isActive: true });
@@ -62,11 +108,12 @@ async function seedDatabase() {
   const existingBenefits = await storage.getBenefits();
   if (existingBenefits.length === 0) {
     const benefitsData = [
-      { text: "Dikembangkan oleh ekosistem konstruksi profesional berpengalaman.", sortOrder: 1 },
-      { text: "Fokus pada kepatuhan & keberlanjutan usaha (SMAP).", sortOrder: 2 },
-      { text: "Terintegrasi penuh dari hulu ke hilir (End-to-End).", sortOrder: 3 },
-      { text: "Digital, praktis, dan data terverifikasi otomatis.", sortOrder: 4 },
-      { text: "Mendukung kewajiban pasca-sertifikasi badan usaha.", sortOrder: 5 },
+      { text: "Tim konsultan berpengalaman di bidang hukum konstruksi & perizinan.", sortOrder: 1 },
+      { text: "Proses terdigitalisasi — pantau status dokumen secara real-time.", sortOrder: 2 },
+      { text: "Jaminan dokumen sesuai regulasi terbaru (UUJK, Perpres, Permen PUPR).", sortOrder: 3 },
+      { text: "AI-powered: generate draft dokumen lebih cepat dengan OpenClaw.", sortOrder: 4 },
+      { text: "Layanan end-to-end: dari pengumpulan data hingga dokumen jadi & terverifikasi.", sortOrder: 5 },
+      { text: "Reminder otomatis masa berlaku sertifikat dan izin usaha.", sortOrder: 6 },
     ];
     for (const benefit of benefitsData) {
       await storage.createBenefit({ ...benefit, isActive: true });
@@ -77,10 +124,10 @@ async function seedDatabase() {
   const existingCta = await storage.getCtaContent();
   if (!existingCta) {
     await storage.createCtaContent({
-      title: "Siap Mengembangkan Usaha Konstruksi Anda?",
-      subtitle: "Gabung dalam ekosistem digital dokumentender.com. Dari legalitas, tender, proyek, safety, hingga keberlanjutan dalam satu platform terintegrasi.",
-      primaryButtonText: "Daftar Anggota Sekarang",
-      secondaryButtonText: "Konsultasi dengan Tim",
+      title: "Butuh Bantuan Dokumen Usaha Konstruksi?",
+      subtitle: "Kami siap membantu dari legalitas, perizinan, SBU, SKK, hingga dokumen tender dan proyek. Konsultasi awal gratis.",
+      primaryButtonText: "Mulai Konsultasi Gratis",
+      secondaryButtonText: "Lihat Semua Layanan",
       isActive: true,
     });
   }
