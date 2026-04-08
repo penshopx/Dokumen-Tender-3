@@ -1,13 +1,19 @@
 # DokumenTender.com - Platform Konstruksi Terintegrasi
 
 ## Overview
-DokumenTender.com adalah platform digital terpadu untuk industri konstruksi Indonesia. Platform ini menyediakan solusi end-to-end untuk berbagai stakeholder konstruksi termasuk kontraktor, konsultan, vendor, supplier, tenaga kerja, dan masyarakat pengguna jasa.
+DokumenTender.com adalah platform digital terpadu untuk industri konstruksi Indonesia. Platform menyediakan jasa pengurusan dokumen usaha konstruksi (legalitas, perizinan, SBU, SKK, ISO/SMK3, tender, proyek) yang ditenagai oleh **OpenClaw AI** (GPT-4o + OpenAI Agents SDK + RAG) dengan 8 agen spesialis.
 
 ## Project Goals
-- Menyediakan ekosistem terintegrasi untuk semua stakeholder konstruksi
-- Membantu kontraktor mendapatkan peluang usaha dan diversifikasi pendapatan
-- Menyederhanakan proses legalitas, tender, dan pelaksanaan proyek
-- Menghindari potensi kebangkrutan melalui multiple revenue streams
+- Platform jasa dokumen & konsultasi usaha konstruksi #1 Indonesia
+- Model keagenan Hub & Spoke: Pusat (command center) + Fasilitator Lapangan (service extension)
+- OpenClaw multi-agent AI: Orchestrator + 8 Specialist Agents + RAG regulasi Indonesia
+- Ekosistem terintegrasi: jasa dokumen + edukasi kompetensi (flywheel growth)
+
+## Business Model
+- **Layanan Inti**: Legalitas, Perizinan, SBU, SKK, ISO/SMK3, Tender, Proyek
+- **Model Keagenan**: Pusat (processing resmi) + Fasilitator Lapangan (akuisisi & pendampingan lokal)
+- **Ekosistem Kompetensi**: produk digital edukasi sebagai upsell & retention engine
+- **OpenClaw AI**: diferensiator kompetitif berbasis AI generatif terdepan
 
 ## Current State
 - Landing page dengan informasi lengkap tentang modul platform

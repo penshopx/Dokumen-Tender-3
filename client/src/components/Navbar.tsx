@@ -20,8 +20,8 @@ export function Navbar() {
 
   const navLinks = [
     { name: "Layanan", to: "ekosistem" },
+    { name: "Model Keagenan", to: "keagenan" },
     { name: "Tentang Kami", to: "tentang" },
-    { name: "Pengguna", to: "pengguna" },
     { name: "Kontak", to: "footer" },
   ];
 

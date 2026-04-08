@@ -1126,6 +1126,468 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* ─── MODEL KEAGENAN / FASILITATOR ─── */}
+      <section id="keagenan" className="py-24 bg-white">
+        <div className="container">
+
+          {/* Header */}
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-sm font-semibold mb-4">
+              <Network className="w-4 h-4" />
+              Model Bisnis Keagenan — Bergabunglah sebagai Fasilitator
+            </div>
+            <h2 className="mt-1 mb-4">Hub & Spoke — Kendali Terpusat, Pelayanan Menjangkau Seluruh Indonesia</h2>
+            <p className="text-muted-foreground text-base leading-relaxed">
+              Kami membangun jaringan nasional melalui model <strong>dua lapis</strong>: Pusat sebagai <em>command center & processing hub</em>, dan Fasilitator Lapangan sebagai <em>service extension layer</em> yang menjangkau klien di seluruh wilayah Indonesia — tanpa kehilangan standar mutu dan compliance.
+            </p>
+          </div>
+
+          {/* Overview Model */}
+          <div className="grid lg:grid-cols-2 gap-5 mb-14">
+
+            {/* Pusat / Central */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+              className="bg-slate-900 rounded-2xl p-7 text-white"
+            >
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-700 flex items-center justify-center shadow-lg">
+                  <Building2 className="w-6 h-6 text-white" />
+                </div>
+                <div>
+                  <Badge className="bg-blue-500 text-white border-0 text-xs mb-1">LAPIS 1</Badge>
+                  <h3 className="text-white font-bold text-xl leading-tight">Pusat — Command & Processing Center</h3>
+                </div>
+              </div>
+
+              <div className="space-y-3 mb-6">
+                {[
+                  { icon: ShieldCheck, title: "Client & Case Governance", desc: "Menerima lead, menetapkan scope, SLA, prioritas, dan penugasan fasilitator" },
+                  { icon: FileCheck, title: "Document & Compliance Control", desc: "Review dokumen, gap analysis, approval resmi sebelum pengajuan ke lembaga" },
+                  { icon: Landmark, title: "Official Processing Desk", desc: "Pengurusan resmi ke LPJK, BNSP, BSN, OSS, Kemenaker, dan instansi lainnya" },
+                  { icon: Brain, title: "Technology & AI Control", desc: "Mengelola OpenClaw Orchestrator, 8 Agen Spesialis, dan knowledge base regulasi" },
+                  { icon: BarChart3, title: "Quality Assurance & Billing", desc: "Standar mutu nasional, audit fasilitator, invoice, komisi, dan profitabilitas" },
+                ].map((item, i) => {
+                  const Icon = item.icon;
+                  return (
+                    <div key={i} className="flex items-start gap-3 p-3 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-colors">
+                      <div className="p-1.5 bg-blue-500/20 rounded-lg flex-shrink-0">
+                        <Icon className="w-4 h-4 text-blue-400" />
+                      </div>
+                      <div>
+                        <p className="text-white font-semibold text-sm">{item.title}</p>
+                        <p className="text-slate-400 text-xs leading-relaxed">{item.desc}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="bg-blue-500/10 border border-blue-400/20 rounded-xl p-4">
+                <p className="text-blue-300 text-xs font-bold mb-1.5">Roles di Pusat:</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {["Super Admin", "Operations Director", "Case Manager", "Compliance Reviewer", "Certification Officer", "Tender Officer", "Billing Officer", "QA Manager"].map((role, i) => (
+                    <span key={i} className="text-[10px] bg-blue-900/50 text-blue-300 border border-blue-700/40 px-2 py-0.5 rounded-full">{role}</span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Fasilitator Lapangan */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              viewport={{ once: true }}
+              className="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-7"
+            >
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg">
+                  <Users className="w-6 h-6 text-white" />
+                </div>
+                <div>
+                  <Badge className="bg-amber-500 text-white border-0 text-xs mb-1">LAPIS 2</Badge>
+                  <h3 className="text-slate-800 font-bold text-xl leading-tight">Fasilitator Lapangan — Service Extension Layer</h3>
+                </div>
+              </div>
+
+              <div className="space-y-3 mb-6">
+                {[
+                  { icon: Search, title: "Local User Acquisition", desc: "Menjangkau calon klien di wilayah, edukasi awal, konsultasi tatap muka" },
+                  { icon: ClipboardList, title: "Local Intake & Assistance", desc: "Bantu pengumpulan dokumen, verifikasi identitas, profil usaha, dan data lapangan" },
+                  { icon: Activity, title: "Case Follow-up & Evidence", desc: "Ingatkan kekurangan, foto bukti lapangan, jadwalkan kunjungan & asesmen" },
+                  { icon: RefreshCw, title: "Relationship & Retention", desc: "Jaga hubungan klien lokal, bantu cross-sell, dan renewal sertifikat" },
+                  { icon: Wallet, title: "Komisi Transparan", desc: "Komisi akuisisi + pendampingan + case selesai + bonus performa berbasis KPI" },
+                ].map((item, i) => {
+                  const Icon = item.icon;
+                  return (
+                    <div key={i} className="flex items-start gap-3 p-3 bg-white/80 border border-amber-200 rounded-xl hover:bg-white transition-colors">
+                      <div className="p-1.5 bg-amber-100 rounded-lg flex-shrink-0">
+                        <Icon className="w-4 h-4 text-amber-600" />
+                      </div>
+                      <div>
+                        <p className="text-slate-800 font-semibold text-sm">{item.title}</p>
+                        <p className="text-slate-500 text-xs leading-relaxed">{item.desc}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="bg-amber-100 border border-amber-200 rounded-xl p-4">
+                <p className="text-amber-800 text-xs font-bold mb-1.5">Roles di Lapangan:</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {["Regional Coordinator", "Senior Facilitator", "Facilitator", "Field Verifier"].map((role, i) => (
+                    <span key={i} className="text-[10px] bg-white text-amber-700 border border-amber-300 px-2 py-0.5 rounded-full">{role}</span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Prinsip Dasar */}
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-8 mb-14">
+            <h3 className="text-slate-800 font-bold text-lg text-center mb-7">4 Prinsip Dasar Model Operasi</h3>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {[
+                {
+                  icon: Globe, color: "text-blue-600 bg-blue-50 border-blue-100",
+                  title: "Sentralisasi Kendali, Desentralisasi Pelayanan",
+                  desc: "Klien dilayani dekat secara geografis oleh fasilitator, tetapi keputusan, validasi dokumen, dan pengurusan resmi tetap dikendalikan pusat secara ketat."
+                },
+                {
+                  icon: Database, color: "text-green-600 bg-green-50 border-green-100",
+                  title: "Semua Proses Tercatat di Sistem",
+                  desc: "Tidak ada jalur informal. Lead, dokumen, checklist, status, catatan, approval, dan hasil akhir — semuanya masuk ke platform secara real-time."
+                },
+                {
+                  icon: ShieldCheck, color: "text-purple-600 bg-purple-50 border-purple-100",
+                  title: "Pusat Pemegang Tanggung Jawab Akhir",
+                  desc: "Kualitas dokumen, ketepatan proses, dan compliance ke instansi berwenang adalah tanggung jawab pusat — bukan fasilitator secara mandiri."
+                },
+                {
+                  icon: Layers, color: "text-amber-600 bg-amber-50 border-amber-100",
+                  title: "Fasilitator = Front Operation, Bukan Sovereign",
+                  desc: "Fasilitator adalah mitra pelaksana lapangan dan kanal layanan lokal — bukan entitas independen. Scope, SOP, dan komitmen ditetapkan pusat."
+                },
+              ].map((item, idx) => {
+                const Icon = item.icon;
+                const [textC, bgC, borderC] = item.color.split(' ');
+                return (
+                  <motion.div
+                    key={idx}
+                    initial={{ opacity: 0, y: 15 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: idx * 0.08 }}
+                    viewport={{ once: true }}
+                    className={`p-5 rounded-xl border ${bgC} ${borderC}`}
+                  >
+                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-3 bg-white border ${borderC}`}>
+                      <Icon className={`w-5 h-5 ${textC}`} />
+                    </div>
+                    <h4 className={`font-bold text-sm mb-2 ${textC}`}>{item.title}</h4>
+                    <p className="text-slate-500 text-xs leading-relaxed">{item.desc}</p>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Alur Kerja 8 Tahap */}
+          <div className="mb-14">
+            <h3 className="text-slate-800 font-bold text-xl text-center mb-2">Alur Kerja Operasional End-to-End</h3>
+            <p className="text-center text-slate-500 text-sm mb-10">8 tahap dari lead masuk hingga klien menerima hasil dan dipantau renewalnya</p>
+            <div className="relative">
+              <div className="hidden lg:block absolute top-[44px] left-0 right-0 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent mx-16" />
+              <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-3">
+                {[
+                  { step: "01", icon: Search, title: "Lead Masuk", desc: "Website, WA, referral, atau fasilitator lapangan", who: "Sistem + Fasilitator", color: "bg-blue-500" },
+                  { step: "02", icon: UserCheck, title: "Penugasan Fasilitator", desc: "Auto-assign berdasarkan wilayah, sektor & beban kerja", who: "Pusat + AI", color: "bg-indigo-500" },
+                  { step: "03", icon: ClipboardList, title: "Intake & Pengumpulan Data", desc: "Fasilitator mendampingi klien, dokumen masuk ke sistem", who: "Fasilitator", color: "bg-violet-500" },
+                  { step: "04", icon: Brain, title: "Review Pusat & AI Gap Analysis", desc: "Pusat + AI cek kelengkapan & kepatuhan regulasi", who: "Pusat + OpenClaw", color: "bg-purple-600" },
+                  { step: "05", icon: RefreshCw, title: "Perbaikan & Validasi", desc: "Fasilitator bantu klien lengkapi kekurangan, pusat validasi ulang", who: "Fasilitator + Pusat", color: "bg-pink-500" },
+                  { step: "06", icon: Landmark, title: "Pengurusan Resmi", desc: "Pusat ajukan ke LPJK, BNSP, OSS, atau instansi terkait", who: "Pusat", color: "bg-rose-500" },
+                  { step: "07", icon: CheckSquare, title: "Terbit & Serah Terima", desc: "Final QA oleh pusat, hasil diserahkan via portal + fasilitator", who: "Pusat + Fasilitator", color: "bg-green-600" },
+                  { step: "08", icon: Bell, title: "Renewal & Retention", desc: "Radar aktif: reminder perpanjangan & layanan lanjutan", who: "Sistem + Fasilitator", color: "bg-teal-600" },
+                ].map((item, idx) => {
+                  const Icon = item.icon;
+                  return (
+                    <motion.div
+                      key={idx}
+                      initial={{ opacity: 0, y: 15 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.35, delay: idx * 0.06 }}
+                      viewport={{ once: true }}
+                      className="relative flex flex-col items-center text-center group"
+                    >
+                      <div className={`w-[48px] h-[48px] rounded-full ${item.color} flex items-center justify-center mb-2.5 shadow-lg z-10 group-hover:scale-110 transition-transform`}>
+                        <Icon className="w-5 h-5 text-white" />
+                      </div>
+                      <span className="text-[9px] font-bold text-slate-400 mb-1">{item.step}</span>
+                      <h5 className="font-bold text-slate-800 text-[11px] leading-tight mb-1">{item.title}</h5>
+                      <p className="text-[10px] text-slate-500 leading-tight mb-1.5">{item.desc}</p>
+                      <span className="text-[9px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded-full border border-slate-200">{item.who}</span>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* AI Coordination Layer */}
+          <div className="bg-slate-900 rounded-2xl p-8 mb-14 relative overflow-hidden">
+            <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "radial-gradient(#f59e0b 1px, transparent 1px)", backgroundSize: "20px 20px" }} />
+            <div className="relative z-10">
+              <div className="text-center mb-8">
+                <Badge className="bg-amber-500 text-slate-900 mb-3">OpenClaw Coordination Layer</Badge>
+                <h3 className="text-white text-xl font-bold">AI Bekerja untuk Pusat & Fasilitator</h3>
+                <p className="text-slate-400 text-sm mt-2 max-w-2xl mx-auto">
+                  Model keagenan ini dikuatkan oleh arsitektur multi-agent OpenClaw — setiap lapis operasi memiliki agen AI yang membantu secara spesifik, bukan generik.
+                </p>
+              </div>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {[
+                  {
+                    icon: Network, color: "border-blue-500/30 bg-blue-500/5",
+                    badgeColor: "bg-blue-500/20 text-blue-300",
+                    title: "Orchestrator Pusat",
+                    badge: "Central AI",
+                    items: ["Membaca tipe & prioritas case", "Assign fasilitator optimal (wilayah + beban)", "Pilih agen spesialis yang aktif", "Jaga semua proses sesuai policy & SOP"],
+                  },
+                  {
+                    icon: Users, color: "border-amber-500/30 bg-amber-500/5",
+                    badgeColor: "bg-amber-500/20 text-amber-300",
+                    title: "Agen Fasilitator Assistant",
+                    badge: "Lapangan AI",
+                    items: ["Panduan dokumen yang harus diminta klien", "Checklist wawancara & verifikasi lapangan", "Ringkasan case untuk fasilitator baru", "Reminder follow-up & status update ke klien"],
+                  },
+                  {
+                    icon: Brain, color: "border-green-500/30 bg-green-500/5",
+                    badgeColor: "bg-green-500/20 text-green-300",
+                    title: "Agen Central Processing",
+                    badge: "Review AI",
+                    items: ["Review kelengkapan & format dokumen", "Gap analysis & compliance checking", "Draft surat resmi / email ke instansi", "Rekomendasi next action untuk tim pusat"],
+                  },
+                  {
+                    icon: RefreshCw, color: "border-purple-500/30 bg-purple-500/5",
+                    badgeColor: "bg-purple-500/20 text-purple-300",
+                    title: "Agen Retention & Renewal",
+                    badge: "Retention AI",
+                    items: ["Monitor masa berlaku semua sertifikat klien", "Kampanye follow-up renewal otomatis", "Rekomendasi bundling & cross-sell", "Proposal layanan lanjutan ke fasilitator"],
+                  },
+                ].map((agent, idx) => {
+                  const Icon = agent.icon;
+                  return (
+                    <div key={idx} className={`border ${agent.color} rounded-xl p-5`}>
+                      <div className="flex items-start justify-between mb-3">
+                        <div className="p-2 bg-white/5 rounded-lg">
+                          <Icon className="w-5 h-5 text-slate-300" />
+                        </div>
+                        <Badge className={`${agent.badgeColor} border-0 text-[10px]`}>{agent.badge}</Badge>
+                      </div>
+                      <h4 className="text-white font-bold text-sm mb-3">{agent.title}</h4>
+                      <ul className="space-y-1.5">
+                        {agent.items.map((item, i) => (
+                          <li key={i} className="flex items-start gap-1.5 text-[11px] text-slate-400">
+                            <ChevronRight className="w-3 h-3 flex-shrink-0 mt-0.5 text-slate-600" />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Dashboard Per Role */}
+          <div className="mb-14">
+            <h3 className="text-slate-800 font-bold text-xl text-center mb-2">3 Dashboard — Disesuaikan per Peran</h3>
+            <p className="text-center text-slate-500 text-sm mb-8">Setiap peran mendapatkan tampilan dan informasi yang relevan dengan tanggung jawabnya</p>
+            <div className="grid md:grid-cols-3 gap-5">
+              {[
+                {
+                  icon: Building2, title: "Dashboard Pusat", gradient: "from-blue-600 to-indigo-700",
+                  items: ["Lead nasional & sebaran wilayah", "Performa fasilitator (KPI per orang)", "Case per sektor & status real-time", "Antrean review & compliance warnings", "Case yang diproses ke lembaga/instansi", "SLA risk tracker & eskalasi otomatis", "Omzet, insentif & profitabilitas"],
+                },
+                {
+                  icon: Users, title: "Dashboard Fasilitator", gradient: "from-amber-500 to-orange-600",
+                  items: ["Lead & case yang ditugaskan ke saya", "Tugas follow-up & reminder harian", "Dokumen kurang & status revisi", "Jadwal kunjungan & meeting lokal", "Catatan dari pusat & instruksi terbaru", "Status case klien saya", "Komisi & insentif performa saya"],
+                },
+                {
+                  icon: UserCheck, title: "Dashboard Klien", gradient: "from-green-500 to-emerald-700",
+                  items: ["Status layanan & timeline visual", "Checklist dokumen & progress upload", "Permintaan revisi & item kurang", "Jadwal meeting / asesmen / audit", "Hasil & download sertifikat / dokumen", "Invoice & riwayat pembayaran", "Notifikasi renewal & masa berlaku"],
+                },
+              ].map((dash, idx) => {
+                const Icon = dash.icon;
+                return (
+                  <motion.div
+                    key={idx}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: idx * 0.1 }}
+                    viewport={{ once: true }}
+                    className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all"
+                  >
+                    <div className={`bg-gradient-to-br ${dash.gradient} p-5`}>
+                      <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center mb-3">
+                        <Icon className="w-5 h-5 text-white" />
+                      </div>
+                      <h4 className="text-white font-bold text-base">{dash.title}</h4>
+                    </div>
+                    <div className="p-5">
+                      <ul className="space-y-2">
+                        {dash.items.map((item, i) => (
+                          <li key={i} className="flex items-start gap-2 text-xs text-slate-600">
+                            <CheckCircle className="w-3.5 h-3.5 text-accent flex-shrink-0 mt-0.5" />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* KPI Framework */}
+          <div className="grid md:grid-cols-2 gap-5 mb-14">
+            <div className="bg-blue-50 border border-blue-100 rounded-2xl p-6">
+              <div className="flex items-center gap-2 mb-5">
+                <BarChart3 className="w-5 h-5 text-blue-600" />
+                <h4 className="text-blue-800 font-bold">KPI Pusat</h4>
+              </div>
+              <div className="space-y-2.5">
+                {[
+                  { label: "TAT Review Dokumen", target: "< 24 jam", desc: "Waktu review dari dokumen masuk ke status" },
+                  { label: "TAT Pengurusan Resmi", target: "Sesuai SLA", desc: "Waktu dari submit ke instansi hingga terbit" },
+                  { label: "Error Rate Dokumen", target: "< 5%", desc: "Persentase dokumen yang dikembalikan" },
+                  { label: "SLA Compliance", target: "> 90%", desc: "Case selesai tepat waktu sesuai janji ke klien" },
+                  { label: "Conversion Lead → Case", target: "> 30%", desc: "Lead yang berhasil dikonversi menjadi case aktif" },
+                  { label: "Repeat Revenue", target: "Naik 20% YoY", desc: "Kontribusi klien lama terhadap total revenue" },
+                ].map((kpi, i) => (
+                  <div key={i} className="flex items-center justify-between bg-white rounded-lg px-3 py-2.5 border border-blue-100">
+                    <div>
+                      <p className="text-blue-800 text-xs font-semibold">{kpi.label}</p>
+                      <p className="text-slate-400 text-[10px]">{kpi.desc}</p>
+                    </div>
+                    <span className="text-blue-600 font-extrabold text-xs flex-shrink-0 ml-3">{kpi.target}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-amber-50 border border-amber-100 rounded-2xl p-6">
+              <div className="flex items-center gap-2 mb-5">
+                <Users className="w-5 h-5 text-amber-600" />
+                <h4 className="text-amber-800 font-bold">KPI Fasilitator</h4>
+              </div>
+              <div className="space-y-2.5">
+                {[
+                  { label: "Kecepatan Follow-up", target: "< 2 jam", desc: "Waktu respons ke lead atau permintaan pusat" },
+                  { label: "Kelengkapan Intake Awal", target: "> 80%", desc: "Dokumen lengkap pada pengumpulan pertama" },
+                  { label: "Conversion Lead Lokal", target: "> 25%", desc: "Lead di wilayah yang berhasil menjadi case" },
+                  { label: "Case Completion Support", target: "> 95%", desc: "Case yang didampingi hingga selesai" },
+                  { label: "Retention Wilayah", target: "> 60%", desc: "Klien yang kembali untuk layanan berikutnya" },
+                  { label: "Kepuasan Klien (NPS)", target: "> 8/10", desc: "Skor kepuasan klien di area fasilitator" },
+                ].map((kpi, i) => (
+                  <div key={i} className="flex items-center justify-between bg-white rounded-lg px-3 py-2.5 border border-amber-100">
+                    <div>
+                      <p className="text-amber-800 text-xs font-semibold">{kpi.label}</p>
+                      <p className="text-slate-400 text-[10px]">{kpi.desc}</p>
+                    </div>
+                    <span className="text-amber-600 font-extrabold text-xs flex-shrink-0 ml-3">{kpi.target}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Batasan Fasilitator */}
+          <div className="bg-red-50 border border-red-100 rounded-2xl p-7 mb-14">
+            <div className="flex items-start gap-3 mb-5">
+              <div className="p-2 bg-red-100 rounded-lg flex-shrink-0">
+                <Lock className="w-5 h-5 text-red-600" />
+              </div>
+              <div>
+                <h4 className="text-red-800 font-bold text-base">Batasan Wewenang Fasilitator — Untuk Menjaga Compliance & Reputasi</h4>
+                <p className="text-red-600 text-sm mt-0.5">Hal-hal berikut TIDAK BOLEH dilakukan fasilitator tanpa otorisasi eksplisit dari pusat:</p>
+              </div>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              {[
+                "Menjanjikan hasil yang belum disetujui pusat",
+                "Mengubah scope layanan tanpa approval tertulis",
+                "Mengajukan dokumen resmi ke lembaga di luar prosedur",
+                "Mengubah checklist atau format dokumen standar",
+                "Memberikan interpretasi regulasi final tanpa validasi pusat",
+                "Menerima pembayaran di luar mekanisme resmi perusahaan",
+                "Menyimpan dokumen penting di luar sistem platform",
+                "Menawarkan harga / diskon berbeda dari tarif resmi",
+                "Mengatasnamakan perusahaan tanpa surat kuasa yang sah",
+              ].map((item, i) => (
+                <div key={i} className="flex items-start gap-2 bg-white rounded-lg px-3 py-2.5 border border-red-100">
+                  <XCircle className="w-3.5 h-3.5 text-red-500 flex-shrink-0 mt-0.5" />
+                  <span className="text-xs text-slate-600">{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* CTA Bergabung */}
+          <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl p-10 text-center relative overflow-hidden">
+            <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: "radial-gradient(#f59e0b 1px, transparent 1px)", backgroundSize: "24px 24px" }} />
+            <div className="relative z-10">
+              <Badge className="bg-amber-500 text-slate-900 mb-4">Buka Peluang Bergabung</Badge>
+              <h3 className="text-white text-2xl md:text-3xl font-extrabold mb-3">
+                Jadilah Fasilitator Lapangan <br className="hidden md:block" />
+                <span className="text-amber-400">DokumenTender.com</span> di Wilayah Anda
+              </h3>
+              <p className="text-slate-400 text-base max-w-2xl mx-auto mb-8 leading-relaxed">
+                Bergabunglah sebagai mitra fasilitator lapangan — Anda bawa klien lokal dan bantu pendampingan, pusat kami yang urus pengurusan resmi, compliance, dan quality control. Komisi transparan, didukung penuh oleh sistem AI kami.
+              </p>
+              <div className="grid sm:grid-cols-3 gap-4 max-w-2xl mx-auto mb-8">
+                {[
+                  { icon: Wallet, value: "Komisi Bertingkat", desc: "Akuisisi + Pendampingan + Selesai + Bonus Performa" },
+                  { icon: Brain, value: "Didukung AI", desc: "Agen Fasilitator Assistant membantu kerja lapangan Anda" },
+                  { icon: Globe, value: "Jangkauan Nasional", desc: "Operasi di seluruh wilayah Indonesia tanpa batasan provinsi" },
+                ].map((item, i) => {
+                  const Icon = item.icon;
+                  return (
+                    <div key={i} className="bg-white/5 border border-white/10 rounded-xl p-4">
+                      <Icon className="w-6 h-6 text-amber-400 mx-auto mb-2" />
+                      <p className="text-white font-bold text-sm">{item.value}</p>
+                      <p className="text-slate-500 text-xs mt-1">{item.desc}</p>
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                <ScrollLink to="footer" smooth={true} offset={-80}>
+                  <Button className="bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold px-8 h-11 shadow-lg shadow-amber-900/30" data-testid="button-join-facilitator">
+                    <Users className="w-4 h-4 mr-2" />
+                    Daftar Menjadi Fasilitator
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </ScrollLink>
+                <ScrollLink to="footer" smooth={true} offset={-80}>
+                  <Button variant="outline" className="border-white/30 text-white hover:bg-white/10 h-11 gap-2 bg-transparent" data-testid="button-facilitator-info">
+                    <Mail className="w-4 h-4" />
+                    Minta Info Lebih Lanjut
+                  </Button>
+                </ScrollLink>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
       {/* ─── USERS / SEGMEN ─── */}
       <section id="pengguna" className="section bg-white border-y border-slate-100">
         <div className="container">
@@ -1373,7 +1835,7 @@ export default function LandingPage() {
             </div>
 
             <div>
-              <h4 className="text-white font-bold mb-5">Platform & Tools</h4>
+              <h4 className="text-white font-bold mb-5">Platform & Keagenan</h4>
               <ul className="space-y-2.5 text-sm">
                 {[
                   ["Dokumen Tender", "/tender-generator"],
@@ -1387,8 +1849,13 @@ export default function LandingPage() {
                     </Link>
                   </li>
                 ))}
+                <li className="pt-1">
+                  <ScrollLink to="keagenan" smooth={true} offset={-100} className="hover:text-amber-400 transition-colors text-amber-500/80 flex items-center gap-1.5 cursor-pointer font-semibold">
+                    <Users className="w-3.5 h-3.5" />Daftar Fasilitator Lapangan
+                  </ScrollLink>
+                </li>
               </ul>
-              <div className="mt-6 p-3 bg-amber-500/10 border border-amber-500/20 rounded-xl">
+              <div className="mt-5 p-3 bg-amber-500/10 border border-amber-500/20 rounded-xl">
                 <p className="text-amber-400 text-xs font-semibold mb-1">OpenClaw AI Engine</p>
                 <p className="text-slate-500 text-[10px] leading-tight">GPT-4o • Agents SDK • RAG Regulasi Indonesia • 8 Agen Spesialis</p>
               </div>
