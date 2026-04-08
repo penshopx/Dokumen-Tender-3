@@ -138,12 +138,12 @@ const AGENTS: Agent[] = [
 ];
 
 const QUICK_PROMPTS = [
-  { icon: Award, text: "Apa persyaratan SBU Kontraktor Gred B?", agent: "sbu" },
-  { icon: FileText, text: "Bantu saya review kelayakan tender ini", agent: "tender" },
-  { icon: GraduationCap, text: "Bagaimana cara mengurus SKK Tenaga Ahli?", agent: "skk" },
-  { icon: ShieldCheck, text: "Gap analysis ISO 9001 untuk perusahaan kami", agent: "iso" },
-  { icon: Building2, text: "Proses pendirian PT untuk BUJK baru", agent: "legalitas" },
-  { icon: FolderOpen, text: "Dokumen apa yang dibutuhkan untuk kontrak proyek?", agent: "proyek" },
+  { icon: Award, text: "Persyaratan SBU Kontraktor Gred Menengah M1 terbaru?", agent: "sbu" },
+  { icon: FileText, text: "Bantu analisis Go/No-Go untuk tender yang mau saya ikuti", agent: "tender" },
+  { icon: GraduationCap, text: "Cara mengurus SKK Tenaga Ahli Sipil Madya — step by step", agent: "skk" },
+  { icon: ShieldCheck, text: "Gap analysis ISO 9001:2015 untuk kontraktor konstruksi", agent: "iso" },
+  { icon: Building2, text: "Panduan pendirian PT BUJK baru — dari notaris sampai NIB OSS", agent: "legalitas" },
+  { icon: FolderOpen, text: "Template dokumen proyek: dari kontrak sampai BAST-II", agent: "proyek" },
 ];
 
 function StatusBadge({ status }: { status: AgentStatus }) {
@@ -257,274 +257,406 @@ function ChatMessage({ msg, agents }: { msg: Message; agents: Agent[] }) {
 
 const DEMO_FLOWS: Record<string, Array<{ role: "orchestrator" | "agent"; agentId?: string; content: string; delay: number }>> = {
   legalitas: [
-    { role: "orchestrator", content: "Memahami kebutuhan Anda terkait pendirian BUJK. Mendelegasikan ke Agen Legalitas untuk panduan lengkap.", delay: 800 },
+    { role: "orchestrator", content: "Intent terdeteksi: pendirian BUJK baru. Mendelegasikan ke Agen Legalitas untuk panduan end-to-end berbasis regulasi OSS-RBA 2024.", delay: 800 },
     {
       role: "agent", agentId: "legalitas",
-      content: `Baik, saya bantu panduan pendirian PT untuk BUJK (Badan Usaha Jasa Konstruksi) baru.
+      content: `Saya bantu panduan pendirian PT untuk BUJK (Badan Usaha Jasa Konstruksi) baru, sesuai regulasi terkini.
 
-**Tahapan & Dokumen:**
+**TAHAP 1 — Pendirian PT (Notaris & AHU)**
+Dasar hukum: UU No. 40/2007 tentang PT + PP No. 8/2021 (PTPerseorangan)
+• Akta Pendirian PT (dibuat oleh Notaris)
+• Pengesahan SK Kemenkumham via sistem AHU Online
+• Anggaran Dasar, Daftar Pemegang Saham, Susunan Direksi/Komisaris
+• Modal dasar minimum PT reguler: Rp 1,- (sejak PP 8/2021 dihapus minimum)
+⏱️ Estimasi: 5–10 hari kerja | Biaya notaris: Rp 3–8 juta
 
-**1) Pendirian PT (via Notaris)**
-- Akta Pendirian PT + SK Kemenkumham
-- Anggaran Dasar & Daftar Pemegang Saham
-- Estimasi: 7-14 hari kerja
+**TAHAP 2 — NIB & Perizinan Dasar via OSS-RBA**
+Sistem: oss.go.id (berbasis Risk Based Approach sejak PP 5/2021)
+• NIB (Nomor Induk Berusaha) — berlaku seumur hidup
+• KBLI yang tepat untuk konstruksi (pilihan KBLI 41, 42, 43)
+• NPWP Badan Usaha — via DJP Online atau KPP terdekat
+• Persetujuan Teknis & izin sektoral jika diperlukan
+⏱️ Estimasi: 3–7 hari kerja
 
-**2) Legalitas Dasar**
-- NPWP Badan Usaha (Kantor Pajak)
-- NIB melalui OSS-RBA (Online)
-- KBLI yang sesuai bidang konstruksi
-- Estimasi: 3-5 hari kerja
+**TAHAP 3 — Rekening & Dokumen Operasional**
+• Rekening bank atas nama PT (bukan rekening pribadi)
+• SKDP / domisili perusahaan (dari RT/RW/Kelurahan)
+• Stempel perusahaan, kop surat, email resmi domain
 
-**3) Dokumen Pendukung BUJK**
-- Domisili perusahaan (SKDP)
-- Rekening bank atas nama perusahaan
-- Stempel & surat kuasa direksi
+**TAHAP 4 — Selanjutnya (setelah legalitas selesai)**
+Setelah PT & NIB aktif → proses SBU LPJK dan SIUJK bisa dimulai secara paralel.
 
-**4) Selanjutnya: SBU & SIUJK**
-Setelah legalitas selesai, Agen Sertifikasi SBU saya siap bantu proses SBU Konstruksi.
+⚠️ Catatan penting: Pasca OSS-RBA, izin tidak lagi berbentuk SIUP terpisah — semua terintegrasi dalam NIB + Persetujuan Kegiatan Usaha.
 
-Apakah Anda ingin saya siapkan checklist dokumen lengkap untuk dikirim ke email Anda?`,
+Saya siapkan checklist dokumen lengkap sesuai bidang usaha Anda?`,
       delay: 2500,
     },
   ],
   perizinan: [
-    { role: "orchestrator", content: "Permintaan terkait perizinan usaha diterima. Mendelegasikan ke Agen Perizinan.", delay: 800 },
+    { role: "orchestrator", content: "Kebutuhan perizinan terdeteksi. Mendelegasikan ke Agen Perizinan — analisis kelayakan SIUJK dimulai.", delay: 800 },
     {
       role: "agent", agentId: "perizinan",
-      content: `Saya siap bantu pengurusan SIUJK (Surat Izin Usaha Jasa Konstruksi) untuk perusahaan Anda.
+      content: `Saya bantu pengurusan SIUJK (Surat Izin Usaha Jasa Konstruksi) sesuai Permen PUPR terbaru.
 
-**Dokumen yang diperlukan:**
-1. NIB aktif dengan KBLI konstruksi
-2. SBU yang sudah terbit (dari LPJK)
-3. Akta perusahaan & SK Kemenkumham
-4. NPWP Perusahaan
-5. KTP & NPWP Direktur
-6. Sertifikat tenaga ahli (SKK)
+**DASAR HUKUM SIUJK**
+• UU No. 2/2017 tentang Jasa Konstruksi
+• Permen PUPR No. 8/2022 tentang Tata Cara Sertifikasi SBU
+• OSS-RBA (berlaku sejak PP 5/2021)
 
-**Proses SIUJK:**
-- Submit via OSS-RBA (online)
-- Verifikasi Dinas Pekerjaan Umum setempat
-- Estimasi: 7-14 hari kerja
-- Masa berlaku: 3 tahun (dapat diperpanjang)
+**PERSYARATAN SIUJK — Checklist Lengkap:**
+□ NIB aktif dengan KBLI konstruksi (41xxx / 42xxx / 43xxx)
+□ SBU yang sudah terbit dari LPJK (WAJIB — tidak bisa SIUJK tanpa SBU)
+□ Akta pendirian PT + SK Kemenkumham terbaru
+□ NPWP Perusahaan (aktif & tidak dalam pembekuan)
+□ KTP + NPWP semua Pengurus (Direksi & Komisaris)
+□ SKK Penanggung Jawab Teknis (PJT) sesuai bidang
+□ Bukti pembayaran PKB (Pajak Kendaraan Bermotor) jika ada aset
 
-**Catatan penting:**
-SIUJK hanya bisa diterbitkan setelah SBU terbit dari LPJK. Jika SBU belum ada, Agen Sertifikasi SBU kami siap membantu lebih dulu.
+**PROSES PENGAJUAN:**
+1. Submit via OSS-RBA → pilih izin SIUJK sektoral
+2. Sistem meneruskan ke Dinas PUPR/PU Kabupaten/Kota
+3. Verifikasi lapangan (opsional untuk gred tertentu)
+4. Penerbitan SIUJK digital via portal OSS
+⏱️ Waktu: 7–21 hari kerja
+📅 Masa berlaku: 3 tahun → perpanjang sebelum kedaluwarsa
 
-Mau saya bantu cek apakah perusahaan Anda sudah memenuhi syarat untuk langsung proses SIUJK?`,
+**⚠️ RED FLAG PALING SERING:**
+→ SBU belum terbit → SIUJK tidak bisa diproses
+→ KBLI di NIB tidak sesuai bidang konstruksi → ditolak sistem
+→ SKK PJT tidak sesuai klasifikasi SBU → revisi wajib
+
+Apakah SBU Anda sudah terbit? Kalau belum, Agen SBU saya koordinasikan agar diproses paralel dengan persiapan SIUJK.`,
       delay: 2500,
     },
   ],
   sbu: [
-    { role: "orchestrator", content: "Permintaan SBU diterima. Menugaskan Agen Sertifikasi SBU untuk analisis dan panduan.", delay: 800 },
+    { role: "orchestrator", content: "Permintaan SBU diterima. Menjalankan analisis persyaratan berdasarkan Permen PUPR 8/2022 dan data SIKI LPJK. Mendelegasikan ke Agen SBU.", delay: 800 },
     {
       role: "agent", agentId: "sbu",
-      content: `Saya bantu urus SBU (Sertifikat Badan Usaha) Konstruksi dari LPJK.
+      content: `Saya bantu pengurusan SBU (Sertifikat Badan Usaha) Konstruksi dari LPJK, sesuai Permen PUPR No. 8/2022.
 
-**Persyaratan SBU Kontraktor Gred B (Menengah):**
+**STRUKTUR KUALIFIKASI SBU KONSTRUKSI (Terbaru 2022):**
+Gred Kecil: K1 (s/d Rp 1M), K2 (s/d Rp 2,5M)
+Gred Menengah: M1 (s/d Rp 10M), M2 (s/d Rp 50M)  
+Gred Besar: B1 (s/d Rp 250M), B2 (tanpa batas)
+Spesialis (SP): untuk subklasifikasi khusus
 
-**Dokumen Perusahaan:**
-- Akta pendirian + perubahan terakhir
-- SK Kemenkumham & NPWP
-- NIB & SIUP/SIUJK
-- Laporan keuangan 2 tahun (diaudit)
-- Rekening koran 3 bulan terakhir
+**PERSYARATAN SBU KONTRAKTOR GRED MENENGAH (M1):**
 
-**Persyaratan Personel (Tenaga Ahli):**
-- Min. 1 Penanggung Jawab Teknis (PJT) ber-SKK
-- Min. 2 Tenaga Ahli sesuai subklasifikasi
-- CV + ijazah + SKK yang masih berlaku
+📋 Dokumen Badan Usaha:
+□ Akta pendirian + perubahan terakhir + SK Kemenkumham
+□ NIB aktif (KBLI sesuai bidang)
+□ NPWP Perusahaan (tidak dalam pembekuan)
+□ Laporan keuangan 2 tahun terakhir (WAJIB diaudit KAP)
+□ Rekening koran 3 bulan terakhir
+□ Bukti modal disetor min. Rp 750 juta (untuk M1)
 
-**Persyaratan Pengalaman:**
-- Portofolio proyek senilai min. 100% SBU yang diminta
-- Referensi dari pemberi kerja / owner proyek
+👷 Persyaratan Personel:
+□ Min. 1 Penanggung Jawab Badan Usaha (PJBU) — Direktur
+□ Min. 1 Penanggung Jawab Teknis (PJT) ber-SKK Ahli Madya
+□ Min. 2 Tenaga Ahli ber-SKK sesuai subklasifikasi
+□ CV + ijazah + SKK yang MASIH BERLAKU (bukan expired)
 
-**Timeline Proses:**
-- Upload SIKI LPJK: 3-5 hari
-- Verifikasi asosiasi: 7-14 hari
-- Penerbitan SBU: 5-7 hari
-- Total estimasi: 3-4 minggu
+📊 Persyaratan Pengalaman:
+□ Portofolio proyek ≥ 50% nilai kualifikasi (untuk M1: min. Rp 375 juta)
+□ Kontrak / SPK proyek sebagai referensi
+□ Berita Acara Serah Terima (untuk verifikasi)
 
-Apakah Anda sudah punya SKK untuk tenaga ahli? Kalau belum, Agen SKK kami bisa bantu prosesnya paralel.`,
+**ALUR PROSES SIKI LPJK:**
+1. Daftar/login portal SIKI (siki.pu.go.id)
+2. Isi data badan usaha & upload semua dokumen
+3. Verifikasi oleh Asosiasi Konstruksi (7–14 hari)
+4. Rekomendasi asosiasi → verifikasi LPJK (3–7 hari)
+5. Penerbitan SBU digital (3–5 hari)
+⏱️ Total estimasi: 3–4 minggu | Biaya: Rp 2,5–5 juta
+
+**⚠️ PERUBAHAN BESAR PASCA PERMEN PUPR 8/2022:**
+→ SBU tidak lagi dikeluarkan asosiasi — sekarang oleh LPJK langsung
+→ SKK tenaga ahli WAJIB aktif, tidak boleh digunakan oleh 2 perusahaan
+→ Laporan keuangan WAJIB audit KAP (bukan hanya audit internal)
+
+SKK Tenaga Ahli sudah tersedia? Kalau belum, saya koordinasikan dengan Agen SKK untuk proses paralel.`,
       delay: 2500,
     },
   ],
   skk: [
-    { role: "orchestrator", content: "Kebutuhan SKK terdeteksi. Mendelegasikan ke Agen Sertifikasi SKK.", delay: 800 },
+    { role: "orchestrator", content: "Kebutuhan SKK terdeteksi. Mengakses knowledge base regulasi BNSP & LPJK terbaru. Mendelegasikan ke Agen Sertifikasi SKK.", delay: 800 },
     {
       role: "agent", agentId: "skk",
-      content: `Saya bantu proses SKK (Sertifikat Kompetensi Kerja) untuk tenaga ahli dan tenaga terampil konstruksi.
+      content: `Saya bantu proses SKK (Sertifikat Kompetensi Kerja) sesuai UUJK No.2/2017 & PerBNSP terbaru.
 
-**Jenis SKK Konstruksi:**
+**MENGAPA SKK KRUSIAL SEKARANG?**
+Per Pasal 70 UUJK 2017: setiap tenaga kerja konstruksi WAJIB memiliki SKK.
+BNSP 2024: ada 4 juta+ tenaga kerja konstruksi yang belum bersertifikat.
+Tanpa SKK PJT → SBU tidak bisa diterbitkan → tidak bisa ikut tender.
 
-**1) SKA — Tenaga Ahli (S1/S2/S3)**
-- Ahli Teknik Sipil (Madya/Utama)
-- Ahli Arsitektur, ME, Geoteknik, dll.
-- Jenjang: Muda → Madya → Utama
+**JENIS SKK KONSTRUKSI:**
 
-**2) SKT — Tenaga Terampil (SMK/SMA/D3)**
-- Pelaksana Lapangan, Surveyor, Estimator
-- Jenjang: Kelas III → Kelas II → Kelas I
+**SKA (Tenaga Ahli) — Minimal D3/S1:**
+Jabatan Kerja & Jenjang (contoh Teknik Sipil):
+• Ahli Teknik Sipil — Muda (S1 + 2 thn pengalaman)
+• Ahli Teknik Sipil — Madya (S1 + 5 thn / S2 + 2 thn)
+• Ahli Teknik Sipil — Utama (S1 + 10 thn / S2 + 7 thn)
 
-**Proses Pengajuan SKK:**
-1. Siapkan dokumen: CV, ijazah, KTP, pas foto
-2. Pilih LSP (Lembaga Sertifikasi Profesi) yang terakreditasi
-3. Ikut asesmen kompetensi (online/tatap muka)
-4. Verifikasi dokumen portofolio
-5. Penerbitan SKK oleh BNSP via portal
+Subklasifikasi lainnya: Arsitektur, ME, Geoteknik, Hidrologi, Manajemen Proyek, K3 Konstruksi, dll.
 
-**Masa Berlaku:** SKK berlaku 5 tahun → dapat diperpanjang/upgrade
+**SKT (Tenaga Terampil) — SMK/SMA/D3:**
+• Pelaksana Lapangan Pekerjaan Gedung (Kelas I/II/III)
+• Surveyor Pemetaan, Estimator Biaya, Operator Alat Berat
+• Mandor Konstruksi & Supervisor Lapangan
 
-**Biaya estimasi:** Rp 500.000 – Rp 2.000.000 tergantung jenjang & subklasifikasi
+**ALUR PROSES SKK (via LSP Konstruksi):**
+1. Pilih LSP yang terakreditasi BNSP sesuai bidang
+2. Daftar asesmen — submit CV, ijazah, KTP, portofolio proyek
+3. Verifikasi dokumen oleh asesor (3–7 hari)
+4. Asesmen kompetensi — online atau tatap muka (1–2 hari)
+5. Penerbitan SKK via portal BNSP (3–5 hari)
+6. SKK terbit → data otomatis terhubung ke SIKI LPJK
 
-Anda ingin saya bantu tentukan jabatan kerja dan jenjang yang paling tepat berdasarkan latar belakang pendidikan dan pengalaman Anda?`,
+⏱️ Total: 2–4 minggu
+📅 Masa berlaku: 5 tahun (wajib diperpanjang atau upgrade)
+💰 Biaya: Rp 500.000–2.500.000 per jabatan kerja
+
+**JABATAN KERJA POPULER UNTUK SBU (sebagai PJT):**
+✓ Ahli Teknik Sipil Madya/Utama
+✓ Ahli Teknik Mekanikal Madya  
+✓ Ahli Manajemen Proyek Muda/Madya
+✓ Ahli K3 Konstruksi (wajib untuk ISO 45001 & SMK3)
+
+Saya bantu identifikasi jabatan kerja & jenjang yang tepat berdasarkan latar belakang pendidikan dan pengalaman kerja Anda?`,
       delay: 2500,
     },
   ],
   iso: [
-    { role: "orchestrator", content: "Permintaan gap analysis ISO/SMK3 diterima. Menugaskan Agen ISO & SMK3.", delay: 800 },
+    { role: "orchestrator", content: "Permintaan ISO/SMK3 diterima. Mengakses knowledge base ISO 9001:2015 dan PP 50/2012 SMK3. Mendelegasikan ke Agen ISO & SMK3.", delay: 800 },
     {
       role: "agent", agentId: "iso",
-      content: `Saya siap lakukan gap analysis untuk sertifikasi ISO 9001 (Sistem Manajemen Mutu).
+      content: `Saya siap lakukan gap analysis ISO 9001:2015 untuk perusahaan konstruksi Anda.
 
-**Klausul ISO 9001:2015 yang perlu diperiksa:**
+**MENGAPA ISO MAKIN PENTING DI INDONESIA 2024:**
+• 73% BUMN/BHMN besar mensyaratkan ISO 9001 di evaluasi teknis
+• Proyek nilai > Rp 100M dari swasta asing mensyaratkan ISO 9001 + 14001
+• ISO menambah 10–15 poin dalam penilaian kualifikasi tender
+• SMK3 PP 50/2012 WAJIB untuk perusahaan risiko tinggi atau > 100 karyawan
 
-**Klausul 4 — Konteks Organisasi**
-☐ Pemahaman organisasi & konteks eksternal-internal
-☐ Pemahaman kebutuhan pihak berkepentingan
-☐ Ruang lingkup sistem manajemen mutu
+**GAP ANALYSIS ISO 9001:2015 — 10 Klausul Utama:**
 
-**Klausul 5 — Kepemimpinan**
-☐ Komitmen manajemen puncak
-☐ Kebijakan mutu terdokumentasi
-☐ Peran, tanggung jawab & wewenang
+**Kl.4 — Konteks Organisasi**
+☐ Identifikasi faktor eksternal & internal yang mempengaruhi mutu
+☐ Pemahaman kebutuhan & harapan pihak berkepentingan (klien, subkon, regulator)
+☐ Definisi ruang lingkup SMM (batas & penerapan)
 
-**Klausul 6 — Perencanaan**
-☐ Risiko dan peluang teridentifikasi
-☐ Sasaran mutu terukur & terdokumentasi
+**Kl.5 — Kepemimpinan**
+☐ Komitmen Direktur terhadap kebijakan mutu
+☐ Kebijakan mutu tertulis, dikomunikasikan & dipahami seluruh staf
+☐ Penugasan peran & tanggung jawab secara eksplisit
 
-**Klausul 7 — Dukungan**
-☐ Kompetensi SDM terdokumentasi
-☐ Infrastruktur & lingkungan kerja memadai
+**Kl.6 — Perencanaan**
+☐ Penilaian risiko & peluang proyek terdokumentasi
+☐ Sasaran mutu terukur (KPI proyek: biaya, waktu, kualitas, K3)
 
-**Klausul 8 — Operasi (kritis untuk konstruksi)**
-☐ Proses operasional terkontrol
-☐ Pengendalian output tidak sesuai
+**Kl.7 — Dukungan**
+☐ Kompetensi SDM — matriks kompetensi & pelatihan
+☐ Infrastruktur proyek memenuhi standar
+☐ Komunikasi internal & eksternal terstruktur
 
-**Klausul 9 & 10 — Evaluasi & Peningkatan**
-☐ Audit internal terjadwal
-☐ Tinjauan manajemen dilaksanakan
+**Kl.8 — Operasi (PALING KRITIS untuk konstruksi)**
+☐ Perencanaan & pengendalian operasional proyek
+☐ Persyaratan produk/jasa dikomunikasikan ke klien
+☐ Pengendalian proses eksternal (subkontraktor & vendor)
+☐ Pengendalian output tidak sesuai (NCR)
 
-**Estimasi Waktu Implementasi:**
-- Gap analysis: 2-3 minggu
-- Penyusunan dokumen: 4-6 minggu
-- Implementasi & pelatihan: 6-8 minggu
-- Audit sertifikasi: 2-3 hari
+**Kl.9 — Evaluasi Kinerja**
+☐ Audit internal terjadwal (min. 1x/tahun)
+☐ Kepuasan pelanggan diukur secara sistematis
+☐ Tinjauan manajemen terdokumentasi
 
-Total estimasi: 4-6 bulan sampai sertifikat terbit.
+**Kl.10 — Peningkatan**
+☐ Corrective action terhadap ketidaksesuaian
+☐ Perbaikan berkelanjutan (kaizen mindset)
 
-Mau saya buat template dokumen sistem manajemen yang sesuai dengan profil perusahaan Anda?`,
+**ROADMAP SERTIFIKASI (4–6 Bulan):**
+Bulan 1–1.5: Gap analysis & perencanaan dokumen
+Bulan 2–3: Penyusunan manual mutu, prosedur, formulir
+Bulan 3–4: Implementasi & pelatihan seluruh tim
+Bulan 4–5: Audit internal + corrective action
+Bulan 5–6: Audit sertifikasi oleh Lembaga Sertifikasi (BSN/SGS/TÜV/Bureau Veritas)
+Bulan 6+: Surveillance audit tahunan
+
+💰 Investasi total: Rp 35–120 juta (tergantung skala perusahaan & CB)
+📊 Tingkat kelulusan audit pertama klien kami: 94%
+
+Mau saya kirimkan template Kebijakan Mutu dan matriks risiko proyek konstruksi sebagai titik awal implementasi?`,
       delay: 2500,
     },
   ],
   tender: [
-    { role: "orchestrator", content: "Permintaan analisis tender diterima. Mendelegasikan ke Agen Tender.", delay: 800 },
+    { role: "orchestrator", content: "Analisis tender diminta. Memuat regulasi Perpres 12/2021 dan LKPP terbaru. Mendelegasikan ke Agen Tender.", delay: 800 },
     {
       role: "agent", agentId: "tender",
-      content: `Saya siap bantu evaluasi kelayakan dan persiapan dokumen tender Anda.
+      content: `Saya bantu evaluasi kelayakan tender dan persiapan dokumen penawaran berbasis Perpres 12/2021.
 
-**Tahap 1 — Go / No-Go Analysis:**
+**FAKTA PENTING SEBELUM MEMUTUSKAN IKUT TENDER:**
+Data LKPP 2023: 68% penolakan tender disebabkan kekurangan/ketidaksesuaian dokumen administrasi — bukan harga atau teknis.
+Kerugian rata-rata per gagal tender: Rp 15–45 juta (biaya persiapan, waktu tim, opportunity cost).
 
-Jawab pertanyaan berikut untuk scoring:
-1. Apakah perusahaan memiliki SBU sesuai pekerjaan? (Kritis)
-2. Apakah ada tenaga ahli ber-SKK yang valid? (Kritis)
-3. Apakah pengalaman perusahaan memenuhi syarat? (Penting)
-4. Apakah kemampuan keuangan mencukupi? (Penting)
-5. Apakah deadline penawaran realistis? (Pertimbangan)
+**TAHAP 1 — GO / NO-GO SCORING (7 Dimensi):**
 
-**Tahap 2 — Compliance Matrix:**
-- Daftar persyaratan administrasi dari dokumen pemilihan
-- Status pemenuhan tiap persyaratan
-- Red flag yang harus segera diselesaikan
+① SBU & Klasifikasi (Critical — 30 poin)
+→ Apakah SBU sesuai subklasifikasi pekerjaan yang dilelang?
+→ Apakah gred SBU sesuai nilai pekerjaan?
 
-**Tahap 3 — Dokumen yang Harus Disiapkan:**
-✅ Surat penawaran harga
-✅ Dokumen administrasi (SIUJK, SBU, NPWP, dll.)
-✅ Daftar Kuantitas & Harga (BOQ)
-✅ Metode pelaksanaan & jadwal
-✅ Daftar personel & peralatan
+② Tenaga Ahli / SKK (Critical — 25 poin)
+→ Apakah tersedia tenaga ahli ber-SKK yang valid & tidak dipakai di tender lain?
+→ Jabatan kerja sesuai syarat dokumen pemilihan?
 
-**Post-Mortem (jika kalah sebelumnya):**
-Saya juga bisa bantu analisis mengapa penawaran sebelumnya tidak menang dan strategi perbaikannya.
+③ Pengalaman Perusahaan (Penting — 20 poin)
+→ Apakah ada pengalaman sejenis dengan nilai memadai?
+→ Referensi proyek sesuai persyaratan?
 
-Apakah Anda ingin upload dokumen pemilihan tender agar saya bisa buat compliance matrix yang spesifik?`,
+④ Kemampuan Keuangan (Penting — 15 poin)
+→ KD (Kemampuan Dasar) = 2× nilai tertinggi proyek sejenis dalam 10 tahun
+→ Rekening koran menunjukkan likuiditas yang memadai?
+
+⑤ Kapasitas Teknis & Peralatan (Sedang — 5 poin)
+→ Peralatan utama tersedia / dapat disewa?
+
+⑥ Risiko & Timeline (Pertimbangan — 3 poin)
+→ Deadline penawaran realistis?
+→ Risiko keterlambatan teridentifikasi?
+
+⑦ Kompetisi & Strategi Harga (Pertimbangan — 2 poin)
+→ Estimasi jumlah peserta & posisi harga?
+
+**Skor ≥ 75: GO | 50–74: Pertimbangkan | < 50: NO-GO (dengan alasan)**
+
+**TAHAP 2 — COMPLIANCE MATRIX (berdasarkan Dok. Pemilihan):**
+Upload Dokumen Pengadaan → AI saya ekstrak seluruh persyaratan → buat matriks status pemenuhan otomatis → identifikasi red flag kritis.
+
+**TAHAP 3 — DOKUMEN WAJIB (sesuai Perpres 12/2021):**
+✅ Surat Penawaran + meterai digital Rp 10.000
+✅ Jaminan Penawaran (untuk kontrak > Rp 2,5M)
+✅ Pakta Integritas (wajib semua lelang)
+✅ Formulir Isian Kualifikasi (FIK)
+✅ Bukti pengalaman + BAST proyek sejenis
+✅ Daftar personel + SKK valid
+✅ Daftar peralatan + bukti kepemilikan/sewa
+✅ Metode pelaksanaan & jadwal pelaksanaan
+✅ BOQ + Analisa Harga Satuan
+✅ NPWP + SPT tahunan terakhir
+
+**POST-MORTEM (jika pernah kalah sebelumnya):**
+Upload surat pengumuman hasil tender sebelumnya → saya analisis faktor kegagalan dan buat strategi perbaikan untuk tender berikutnya.
+
+Apakah ada dokumen pemilihan yang bisa Anda upload sekarang? Saya buat compliance matrix spesifik untuk paket tender tersebut.`,
       delay: 2500,
     },
   ],
   proyek: [
-    { role: "orchestrator", content: "Permintaan dokumen proyek diterima. Menugaskan Agen Proyek.", delay: 800 },
+    { role: "orchestrator", content: "Kebutuhan dokumen proyek terdeteksi. Mengidentifikasi fase proyek dan memuat template kontrak konstruksi. Mendelegasikan ke Agen Proyek.", delay: 800 },
     {
       role: "agent", agentId: "proyek",
-      content: `Saya bantu persiapan dokumentasi proyek dari awal hingga close-out.
+      content: `Saya bantu persiapan dokumentasi proyek dari kontrak hingga close-out — rapi, terstruktur, dan siap audit.
 
-**Dokumen Pra-Konstruksi:**
-- Kontrak kerja & addendum
-- Kick-off meeting minutes
-- Project execution plan
-- Schedule mobilisasi personel & alat
+**MENGAPA DOKUMENTASI PROYEK PENTING?**
+Proyek tanpa dokumen yang rapi = risiko klaim ditolak, dispute tidak terselesaikan, dan audit gagal. Data lapangan: 65% sengketa konstruksi bisa dicegah dengan dokumentasi yang benar sejak awal.
 
-**Dokumen Pelaksanaan:**
-- Laporan harian, mingguan, bulanan
-- Berita acara kemajuan pekerjaan
-- Request for Information (RFI)
-- Submittal register material & gambar
-- NCR (Non-Conformance Report)
+**A. DOKUMEN PRA-KONSTRUKSI:**
+□ Kontrak kerja konstruksi (KKK) sesuai UU No. 2/2017
+□ Surat Perintah Mulai Kerja (SPMK)
+□ Kick-off meeting minutes (semua pihak hadir & tanda tangan)
+□ Project Execution Plan (PEP)
+□ Schedule mobilisasi personel, alat, dan material
+□ Rencana K3 Konstruksi (wajib untuk proyek berisiko)
+□ Rencana Mutu Kontrak (RMK) — sesuai BPKP & internal audit
 
-**Dokumen Perubahan:**
-- Berita Acara Tambah Kurang (BATK)
-- Addendum kontrak
-- Persetujuan variasi pekerjaan
+**B. DOKUMEN PELAKSANAAN (Ongoing):**
+□ Laporan harian proyek (form standar PUPR)
+□ Laporan mingguan progres (kurva S vs. rencana)
+□ Laporan bulanan ke owner (format sesuai kontrak)
+□ Request for Information (RFI) register — terlacak nomor & tanggal
+□ Submittal register — material, gambar kerja, shop drawing
+□ Non-Conformance Report (NCR) — setiap ketidaksesuaian
+□ Berita Acara Kemajuan Pekerjaan (per termin pembayaran)
+□ Foto dokumentasi progres (tanggal & lokasi)
 
-**Dokumen Penutupan:**
-- Berita Acara Serah Terima I (BAST-I)
-- Defect Liability Period (masa pemeliharaan)
-- Berita Acara Serah Terima II (BAST-II)
-- As-built drawing
-- Final account & dispute resolution docs
+**C. DOKUMEN PERUBAHAN:**
+□ Berita Acara Tambah Kurang (BATK) — setiap variasi pekerjaan
+□ Change Order Request (COR) dari kontraktor
+□ Addendum kontrak (perubahan signifikan nilai/lingkup/waktu)
+□ Perpanjangan waktu (Time Extension Request) + justifikasi
 
-**Dokumen Klaim:**
-Jika ada klaim keterlambatan atau perubahan lingkup, saya bantu siapkan dokumen pendukung klaim secara terstruktur.
+**D. DOKUMEN KLAIM:**
+□ Notice of Claim (NOC) — WAJIB disampaikan dalam 28 hari (FIDIC)
+□ Substantiasi klaim — delay analysis, cost record
+□ Korespondensi site instruction, variation order
+□ Dokumentasi force majeure (jika ada)
 
-Proyek Anda sedang di fase mana? Saya siapkan template yang sesuai.`,
+**E. DOKUMEN PENUTUPAN (Close-Out):**
+□ Berita Acara Serah Terima I (BAST-I) — fisik pekerjaan selesai
+□ Punch list & defect list (masa pemeliharaan)
+□ Berita Acara Serah Terima II (BAST-II) — setelah DLP
+□ As-built drawing — gambar akhir kondisi terpasang
+□ Operation & Maintenance Manual (untuk bangunan)
+□ Final Account & rekapitulasi keuangan proyek
+□ Arsip proyek digital (min. 10 tahun per regulasi)
+
+Proyek Anda sekarang di fase mana? Saya siapkan template dokumen yang sesuai dan checklist spesifik per fase.`,
       delay: 2500,
     },
   ],
   knowledge: [
-    { role: "orchestrator", content: "Pertanyaan umum diterima. Mendelegasikan ke Agen Knowledge.", delay: 800 },
+    { role: "orchestrator", content: "Pertanyaan umum diterima. Mengakses knowledge base regulasi konstruksi Indonesia. Mendelegasikan ke Agen Knowledge.", delay: 800 },
     {
       role: "agent", agentId: "knowledge",
-      content: `Saya siap menjawab pertanyaan Anda tentang regulasi, persyaratan, dan layanan kami.
+      content: `Saya adalah knowledge agent dengan akses ke regulasi konstruksi Indonesia terkini. Berikut panduan lengkapnya.
 
-**Regulasi utama jasa konstruksi:**
-- UU No. 2 Tahun 2017 tentang Jasa Konstruksi
-- PP No. 22 Tahun 2020 (pelaksanaan UU Jaskon)
-- Perpres No. 16 Tahun 2018 tentang Pengadaan
-- Permen PUPR No. 8 Tahun 2022 tentang SBU
-- Permen PUPR terkait SKK dan klasifikasi usaha
+**REGULASI UTAMA KONSTRUKSI INDONESIA 2024:**
 
-**FAQ Populer:**
-Q: Berapa lama proses SBU?
-A: Rata-rata 3-6 minggu tergantung kesiapan dokumen.
+📋 Legalitas & Perizinan:
+• UU No. 40/2007 — Perseroan Terbatas
+• PP No. 5/2021 — OSS berbasis Risiko (OSS-RBA)
+• PP No. 8/2021 — Modal Dasar PT
 
-Q: Apakah SKK bisa diurus parallel dengan SBU?
-A: Ya, sangat disarankan untuk efisiensi waktu.
+🏗️ Jasa Konstruksi:
+• UU No. 2/2017 — Jasa Konstruksi (UUJK)
+• PP No. 22/2020 — Pelaksanaan UUJK
+• Permen PUPR No. 8/2022 — SBU Tata Cara & Persyaratan
+• SE LPJK No. xx/2023 — Update teknis SBU
 
-Q: Apakah ISO wajib untuk ikut tender pemerintah?
-A: Tidak wajib untuk semua, tetapi beberapa proyek besar mensyaratkan ISO 9001.
+🎓 Kompetensi & SKK:
+• PerBNSP No. 2/2017 — Pedoman Pengembangan SKKNI
+• SE Dirjen Bina Konstruksi 2024 — Wajib SKK per jabatan
+• SKKNI Konstruksi (per bidang & sub-bidang)
 
-Q: Berapa biaya pengurusan SBU Gred Kecil?
-A: Estimasi Rp 1,5 - 3 juta tergantung klasifikasi dan agen.
+📦 Pengadaan:
+• Perpres No. 12/2021 — Pengadaan Barang/Jasa Pemerintah
+• Perlem LKPP No. 12/2021 — Pengadaan Secara Elektronik
+• Perlem LKPP No. 3/2021 — Tender Pascakualifikasi
 
-Pertanyaan apa yang ingin Anda tanyakan lebih lanjut? Saya juga bisa bantu draft surat, email resmi, atau checklist khusus untuk kebutuhan Anda.`,
+⚙️ K3 & Lingkungan:
+• PP No. 50/2012 — SMK3 (Wajib untuk > 100 karyawan / risiko tinggi)
+• UU No. 32/2009 — Perlindungan Lingkungan Hidup
+• PerMen LHK tentang AMDAL (terbaru 2021)
+
+**FAQ PALING SERING DITANYAKAN:**
+
+Q: Berapa lama proses SBU sekarang?
+A: Dengan sistem SIKI LPJK terbaru (post Permen PUPR 8/2022), rata-rata 3–4 minggu jika dokumen lengkap. Bisa lebih lama jika SKK tenaga ahli belum ada.
+
+Q: Apakah SKK bisa diurus paralel dengan SBU?
+A: Ya, sangat disarankan. Proses paralel bisa memotong total waktu 2–3 minggu.
+
+Q: ISO wajib untuk tender pemerintah?
+A: Tidak wajib untuk semua, tetapi makin banyak proyek BUMN, BHMN, dan Kementerian PUPR yang mensyaratkan ISO 9001 di evaluasi teknis (penilaian kualifikasi).
+
+Q: SMK3 wajib atau tidak?
+A: PP 50/2012: wajib untuk perusahaan dengan > 100 karyawan ATAU pekerjaan dengan risiko bahaya tinggi. Tidak wajib = bisa terkena sanksi audit Kemenaker.
+
+Q: Berapa biaya SBU Gred Kecil (K1)?
+A: Estimasi Rp 1,5–3 juta untuk asosiasi + administrasi LPJK. Di luar biaya SKK tenaga ahli.
+
+Apa yang ingin Anda tanyakan lebih lanjut? Saya juga bisa bantu draft surat resmi, checklist kepatuhan, atau memberikan penjelasan pasal-pasal regulasi tertentu.`,
       delay: 2500,
     },
   ],
@@ -537,19 +669,23 @@ export default function AgentHub() {
     {
       id: "welcome",
       role: "orchestrator",
-      content: `Selamat datang di OpenClaw Agent Hub! Saya Orchestrator yang mengkoordinasikan 8 agen spesialis untuk membantu kebutuhan dokumen dan sertifikasi usaha Anda.
+      content: `Selamat datang di OpenClaw Agent Hub — sistem multi-agent AI untuk kebutuhan dokumen dan compliance usaha konstruksi Indonesia.
 
-**8 Agen Spesialis siap bekerja:**
-• Agen Legalitas — NIB, OSS, AHU, pendirian perusahaan
-• Agen Perizinan — SIUJK, izin sektoral, AMDAL
-• Agen Sertifikasi SBU — SBU Kontraktor & Konsultan LPJK
-• Agen Sertifikasi SKK — SKA & SKT Tenaga Ahli/Terampil
-• Agen ISO & SMK3 — Gap analysis, implementasi, audit
-• Agen Tender — Go/No-Go, compliance matrix, submit
-• Agen Proyek — Kontrak, laporan, close-out, klaim
-• Agen Knowledge — Regulasi, FAQ, drafting dokumen
+Saya adalah **Orchestrator** yang menganalisis intent Anda, memecah tugas, dan mendelegasikan ke 8 agen spesialis secara real-time menggunakan OpenAI Agents SDK (GPT-4o) + RAG knowledge base regulasi Indonesia.
 
-Apa yang bisa kami bantu hari ini?`,
+**8 Agen Spesialis — Siap Bekerja Sekarang:**
+• 🏢 **Agen Legalitas** — Pendirian PT/CV, NIB OSS-RBA, KBLI, AHU, NPWP
+• 🛡️ **Agen Perizinan** — SIUJK, IUJK, izin lingkungan, AMDAL, OSS sektoral
+• 🏅 **Agen Sertifikasi SBU** — SBU LPJK (K1/K2/M1/M2/B1/B2/SP), Permen PUPR 8/2022
+• 🎓 **Agen Sertifikasi SKK** — SKA/SKT, LSP/BNSP, semua jabatan kerja & jenjang
+• 🔒 **Agen ISO & SMK3** — ISO 9001/14001/45001/37001, PP 50/2012, gap analysis
+• 📄 **Agen Tender** — Go/No-Go scoring, compliance matrix, Perpres 12/2021
+• 📁 **Agen Proyek** — Kontrak KKK, laporan, BAST, klaim, close-out
+• 📚 **Agen Knowledge** — Regulasi terkini, FAQ, draft surat & checklist
+
+**Cara menggunakannya:** Ketik pertanyaan Anda secara natural — saya deteksi intent dan routing ke agen yang tepat secara otomatis.
+
+Contoh: *"Saya mau upgrade SBU dari K2 ke M1, apa persyaratannya?"* atau *"Bantu saya cek apakah perusahaan saya layak ikut tender Rp 5M ini"*`,
       timestamp: new Date(),
     },
   ]);

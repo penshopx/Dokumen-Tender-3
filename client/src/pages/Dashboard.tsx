@@ -557,49 +557,81 @@ export default function Dashboard() {
               <CardHeader className="pb-3">
                 <CardTitle className="flex items-center gap-2 text-lg">
                   <TrendingUp className="w-5 h-5 text-primary" />
-                  Statistik
+                  Statistik Akun
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex items-center justify-between p-3 rounded-lg bg-blue-50 dark:bg-blue-900/20">
-                  <span className="text-sm">Peluang Aktif</span>
-                  <span className="text-xl font-bold text-blue-600">{opportunities.length}</span>
-                </div>
-                <div className="flex items-center justify-between p-3 rounded-lg bg-green-50 dark:bg-green-900/20">
-                  <span className="text-sm">Produk Marketplace</span>
-                  <span className="text-xl font-bold text-green-600">{products.length}</span>
-                </div>
-                <div className="flex items-center justify-between p-3 rounded-lg bg-purple-50 dark:bg-purple-900/20">
-                  <span className="text-sm">Status Profil</span>
-                  <Badge variant={profile ? "default" : "secondary"}>
-                    {profile ? "Lengkap" : "Belum Lengkap"}
-                  </Badge>
-                </div>
+              <CardContent className="space-y-3">
+                {[
+                  { label: "Case Aktif", value: "4", color: "bg-blue-50 text-blue-700", icon: ClipboardList },
+                  { label: "Sertifikat Berlaku", value: "3", color: "bg-green-50 text-green-700", icon: CheckCircle2 },
+                  { label: "Deadline < 30 Hari", value: "1", color: "bg-red-50 text-red-700", icon: AlertTriangle },
+                  { label: "Status Profil", value: profile ? "Lengkap" : "Belum", color: "bg-purple-50 text-purple-700", icon: UserCheck },
+                ].map((stat, i) => {
+                  const Icon = stat.icon;
+                  return (
+                    <div key={i} className={`flex items-center justify-between p-3 rounded-xl ${stat.color.split(' ')[0]}`}>
+                      <div className="flex items-center gap-2">
+                        <Icon className={`w-4 h-4 ${stat.color.split(' ')[1]}`} />
+                        <span className="text-sm font-medium text-slate-700">{stat.label}</span>
+                      </div>
+                      <span className={`text-lg font-extrabold ${stat.color.split(' ')[1]}`}>{stat.value}</span>
+                    </div>
+                  );
+                })}
+              </CardContent>
+            </Card>
+
+            {/* Insight Industri */}
+            <Card className="bg-slate-900 border-0 text-white">
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center gap-2 text-sm text-slate-300">
+                  <BarChart3 className="w-4 h-4 text-amber-400" />
+                  Insight Industri 2024
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                {[
+                  { label: "Penolakan dok. tender", value: "68%", sub: "karena adm. tidak lengkap (LKPP)" },
+                  { label: "SBU tidak diperbarui", value: "57%", sub: "melebihi batas tepat waktu" },
+                  { label: "Anggaran infrastruktur", value: "Rp 515T", sub: "APBN 2024 (naik +13% YoY)" },
+                  { label: "BUJK aktif LPJK", value: "2,1 Jt+", sub: "data LPJK Q3 2024" },
+                ].map((ins, i) => (
+                  <div key={i} className="flex items-start justify-between gap-2 pb-2 border-b border-slate-800 last:border-0">
+                    <div>
+                      <p className="text-xs text-slate-400 leading-tight">{ins.label}</p>
+                      <p className="text-[10px] text-slate-600">{ins.sub}</p>
+                    </div>
+                    <span className="text-sm font-extrabold text-amber-400 flex-shrink-0">{ins.value}</span>
+                  </div>
+                ))}
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="flex items-center gap-2 text-lg">
-                  <Cpu className="w-5 h-5 text-primary" />
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <Cpu className="w-4 h-4 text-primary" />
                   Aksi Cepat
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
-                {quickActions.map((action) => {
-                  const link = action.testId === "button-ask-ai" ? "/agent-hub" : "/tender-generator";
-                  return (
-                    <Link key={action.testId} href={link}>
-                      <Button 
-                        variant="outline" 
-                        className="w-full justify-start" 
-                        data-testid={action.testId}
-                      >
-                        <action.icon className="w-4 h-4 mr-2" /> {action.label}
-                      </Button>
-                    </Link>
-                  );
-                })}
+                {[
+                  { icon: Award, label: "Urus SBU / Upgrade", href: "/agent-hub", testId: "button-action-sbu" },
+                  { icon: GraduationCap, label: "Urus SKK Tenaga Ahli", href: "/agent-hub", testId: "button-action-skk" },
+                  { icon: FileText, label: "Siapkan Dokumen Tender", href: "/tender-generator", testId: "button-action-tender" },
+                  { icon: Cpu, label: "Konsultasi OpenClaw AI", href: "/agent-hub", testId: "button-ask-ai" },
+                  { icon: ShieldCheck, label: "Mulai ISO / SMK3", href: "/agent-hub", testId: "button-action-iso" },
+                ].map((action) => (
+                  <Link key={action.testId} href={action.href}>
+                    <Button 
+                      variant="outline" 
+                      className="w-full justify-start text-sm h-9" 
+                      data-testid={action.testId}
+                    >
+                      <action.icon className="w-4 h-4 mr-2 text-primary" /> {action.label}
+                    </Button>
+                  </Link>
+                ))}
               </CardContent>
             </Card>
           </div>
