@@ -22,10 +22,14 @@ DokumenTender.com adalah platform digital terpadu untuk layanan legalitas, periz
 - **OpenClaw AI**: diferensiator kompetitif — 11 agen spesialis termasuk Document Review, Sales & Intake, Document Generator
 
 ## Current State
-- Landing page dengan informasi lengkap tentang modul platform
+- Landing page dengan informasi lengkap tentang modul platform (multi-sektor, bundling, 3-pilar sertifikasi)
 - Sistem autentikasi terintegrasi (Replit Auth)
-- Dashboard untuk pengguna login dengan akses ke berbagai modul
-- Database PostgreSQL untuk penyimpanan data
+- Dashboard dinamis: case tracker real-time, statistik akun, modal "Ajukan Layanan Baru" (POST /api/projects)
+- **ProjectDashboard**: Milestone/history dialog (timeline icon per update-type), tombol "Riwayat" per kartu proyek, update dialog — terhubung ke `/api/projects` dan `/api/project-updates`
+- **FinancialModule**: Bar chart bulanan (Recharts) pemasukan vs pengeluaran, fallback sample data 6 bulan
+- **AgentHub**: 11 agent OpenClaw dengan chat flows dan contoh prompt per spesialisasi
+- **TenderDocument**: Generator 13 section dokumen tender (BOQ, AHSP, RENCANA K3, dll) dengan template profesional per tipe proyek
+- Database PostgreSQL untuk penyimpanan data (projects, projectUpdates, tenderDocuments, transactions, userProfiles)
 
 ## Tech Stack
 - **Frontend**: React, Vite, TailwindCSS, shadcn/ui, Framer Motion

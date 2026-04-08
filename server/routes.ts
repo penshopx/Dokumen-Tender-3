@@ -715,7 +715,7 @@ function generateTenderContent(doc: any): string {
     gedung: "Konstruksi Bangunan Gedung",
     infrastruktur: "Konstruksi Infrastruktur",
     sipil: "Pekerjaan Sipil",
-    mekanikal: "Pekerjaan Mekanikal",
+    mekanikal: "Pekerjaan Mekanikal Elektrikal Plumbing (MEP)",
     elektrikal: "Pekerjaan Elektrikal",
   };
 
@@ -733,6 +733,7 @@ function generateTenderContent(doc: any): string {
       "SPESIFIKASI TEKNIS",
       "DAFTAR PERSONIL",
       "DAFTAR PERALATAN",
+      "RENCANA K3 KONSTRUKSI",
     ],
     harga: [
       "RINCIAN HARGA PENAWARAN",
@@ -743,10 +744,15 @@ function generateTenderContent(doc: any): string {
       "SURAT PENAWARAN",
       "PAKTA INTEGRITAS",
       "FORMULIR ISIAN KUALIFIKASI",
+      "SURAT PERNYATAAN",
       "METODE PELAKSANAAN",
       "JADWAL PELAKSANAAN",
+      "DAFTAR PERSONIL",
+      "DAFTAR PERALATAN",
+      "RENCANA K3 KONSTRUKSI",
       "RINCIAN HARGA PENAWARAN",
       "ANALISA HARGA SATUAN",
+      "REKAPITULASI BIAYA",
     ],
   };
 
@@ -828,24 +834,298 @@ Atas perhatian dan kerjasamanya kami ucapkan terima kasih.
 }
 
 function generateSectionContent(section: string, doc: any): string {
+  const today = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+  const projectTypeMethods: Record<string, string> = {
+    gedung: `
+A. PEKERJAAN PERSIAPAN
+   1. Mobilisasi & Demobilisasi
+      - Mobilisasi peralatan berat dan kendaraan proyek ke lokasi
+      - Pembangunan barak kerja, kantor lapangan, dan gudang material
+      - Pemasangan papan nama proyek sesuai format PPK/owner
+      - Pemasangan pagar pengaman proyek (safety fence) sesuai perimeter
+      - Pengukuran dan pematokan ulang (setting out) berdasarkan gambar kerja
+      - Instalasi sementara listrik, air kerja, dan drainase lapangan
+   
+   2. K3 & Persiapan Keamanan Kerja
+      - Briefing K3 harian (toolbox meeting) sebelum mulai kerja
+      - Pemasangan safety sign, jalur evakuasi, APAR, dan P3K
+      - APD wajib: helm, rompi, sepatu safety, sarung tangan, kacamata
+
+B. PEKERJAAN SIPIL & STRUKTUR
+   1. Pekerjaan Tanah
+      - Galian tanah sesuai gambar rencana pondasi
+      - Lantai kerja (lean concrete) dengan mutu beton minimal K-100
+      - Urugan dan pemadatan tanah kembali sesuai spesifikasi (CBR)
+      - Disposal material galian ke lokasi yang disetujui PPK
+   
+   2. Pekerjaan Pondasi
+      - Pemasangan tiang pancang / bored pile sesuai data sondir/boring
+      - Pile cap dan tie beam sesuai gambar struktur
+      - Pengujian pile load test sesuai spesifikasi teknis
+   
+   3. Pekerjaan Beton Bertulang
+      - Bekisting (formwork) — menggunakan plywood 12mm + rangka besi
+      - Pembesian — sesuai gambar tulangan (bar bending schedule)
+      - Pengecoran beton readymix mutu K-300/K-350 sesuai spesifikasi
+      - Perawatan (curing) beton selama minimal 14 hari
+      - Uji kuat tekan silinder (compression test) per 50 m³ atau per lantai
+   
+   4. Pekerjaan Struktural Baja (jika ada)
+      - Fabrikasi sesuai shop drawing dan standar SNI 1729
+      - Sambungan las dan baut sesuai kelas kekuatan
+      - Uji NDT (Non-Destructive Test) pada sambungan kritis
+
+C. PEKERJAAN ARSITEKTUR
+   1. Pekerjaan Pasangan & Plesteran
+      - Pasangan bata merah / bata ringan sesuai spesifikasi
+      - Plesteran dan acian dengan campuran 1:4 atau sesuai spec
+      - Keramik lantai dan dinding sesuai spec dan gambar finishing
+   
+   2. Pekerjaan Kusen, Pintu & Jendela
+      - Frame aluminium/kayu sesuai spec dan gambar detail
+      - Kaca sesuai spesifikasi (kaca tempered, kaca film, dll)
+   
+   3. Pekerjaan Pengecatan
+      - Cat dasar (undercoat) 1 lapis + cat akhir 2 lapis
+      - Brand cat sesuai spec (Nippon Paint, Dulux, atau setara)
+      - Plamur sebelum pengecatan pada permukaan yang tidak rata
+
+D. PENGENDALIAN MUTU & QUALITY CONTROL
+   - Pengujian material sebelum digunakan (uji beton, besi, tanah)
+   - Form inspeksi setiap tahapan pekerjaan (ITP — Inspection & Test Plan)
+   - NCR (Non-Conformance Report) untuk setiap ketidaksesuaian
+   - Dokumentasi foto harian: awal, proses, dan akhir setiap pekerjaan`,
+
+    infrastruktur: `
+A. PEKERJAAN PERSIAPAN
+   1. Mobilisasi & Survei Lapangan
+      - Survei topografi existing + profil memanjang & melintang
+      - Pemetaan utilitas eksisting (pipa, kabel, saluran) sebelum galian
+      - Pembuatan direksi keet, gudang, dan base camp pekerja
+      - Koordinasi dengan instansi terkait (PLN, PDAM, Telkom, dll)
+   
+   2. Manajemen Lalu Lintas (Traffic Management)
+      - Penyusunan TTMD (Traffic Management and Detour Plan)
+      - Pemasangan rambu-rambu sementara dan lampu peringatan
+      - Pagar pengaman di tepi galian dengan ketinggian > 1,2 m
+
+B. PEKERJAAN TANAH & DRAINASE
+   1. Galian Tanah Jalan / Saluran
+      - Galian menggunakan excavator kapasitas 0.8–1.0 m³
+      - Klasifikasi tanah galian sesuai SSKPBJ atau Doktek
+      - Pembuangan material ke lokasi yang disetujui (disposal area)
+   
+   2. Timbunan & Pemadatan
+      - Material pilihan (selected fill) dengan CBR ≥ 10% sebelum dipadatkan
+      - Pemadatan dengan vibro roller atau stamper sesuai lebar
+      - Uji kepadatan lapangan (Sand Cone / DCP) setiap 200 m layer
+
+C. PEKERJAAN JALAN
+   1. Sub Base & Base Course
+      - Sub Base Granular kelas B — Agregat Material sesuai Spesifikasi Umum 2018
+      - Base Course (LPA) Kelas A — CBR ≥ 90% setelah pemadatan
+      - Pengujian CBR di laboratorium dan lapangan per 200 m
+   
+   2. Lapisan Perkerasan Aspal
+      - Lapis Resap Pengikat (Prime Coat) — CSS-1 atau sesuai spec
+      - AC-BC (Asphalt Concrete Binder Course) — sesuai JMF yang disetujui
+      - AC-WC (Asphalt Concrete Wearing Course) — suhu hamparan ≥ 140°C
+      - Core drill test untuk uji ketebalan dan density lapisan aspal
+   
+   3. Bangunan Pelengkap Jalan
+      - Box culvert / gorong-gorong di titik perpotongan saluran
+      - Kerb (kanstin) beton precast sesuai spesifikasi
+      - Marka jalan dan rambu tetap sesuai SRLL
+
+D. PENGENDALIAN MUTU (QA/QC JALAN)
+   - JMF (Job Mix Formula) disetujui lab & PPK sebelum produksi
+   - Uji Marshall test setiap pengiriman per 50 ton
+   - Core drill uji ketebalan aspal setiap 500 m² atau sesuai Dok. Teknis`,
+
+    sipil: `
+A. PEKERJAAN PERSIAPAN
+   - Mobilisasi peralatan dan personel ke lokasi proyek
+   - Pembersihan lahan (land clearing) dari vegetasi dan hambatan
+   - Pengukuran dan pemasangan bouwplank sesuai gambar kerja
+   - Pembuatan saluran drainase sementara di sekitar area kerja
+
+B. PEKERJAAN TANAH
+   1. Galian Struktur
+      - Galian tanah keras/lunak sesuai gambar rencana
+      - Dewatering jika elevasi muka air tanah tinggi
+      - Shore & bracing untuk galian dalam > 2 meter
+   
+   2. Urugan & Pemadatan
+      - Urugan sirtu atau tanah pilihan lapis per lapis (max 30 cm/lapisan)
+      - Pemadatan dengan vibro roller — density min 95% Proctor Modified
+      - Uji kepadatan lapangan (Sand Cone) setiap 250 m² atau sesuai spec
+
+C. PEKERJAAN BETON
+   1. Beton Cor Setempat
+      - Lantai kerja K-100, pondasi/struktur K-250/K-300 sesuai spec
+      - Perancah (scaffolding) standar — beban terdistribusi merata
+      - Readymix dari batching plant terdekat dengan surat jalan mutu
+      - Slump test setiap truck readymix (slump 10±2 cm)
+   
+   2. Beton Precast
+      - Fabrikasi di workshop tersetujui atau pabrik precast bersertifikat
+      - Dokumen uji kuat tekan setiap batch
+      - Pengangkutan dan pemasangan menggunakan mobile crane
+
+D. PEKERJAAN DRAINASE & UTILITAS
+   - Pemasangan pipa sesuai gambar dan spec material
+   - Uji kebocoran pipa (pressure test / leak test)
+   - Manhole dan struktur inlet/outlet sesuai gambar standar`,
+
+    mekanikal: `
+A. SCOPE PEKERJAAN MEKANIKAL, ELEKTRIKAL & PLUMBING (MEP)
+   Pekerjaan MEP mencakup seluruh sistem penunjang bangunan yang terdiri dari:
+   - Sistem Mekanikal: Plumbing, Fire Fighting, HVAC/Tata Udara
+   - Sistem Elektrikal: Panel utama, distribusi daya, penerangan, grounding
+   - Sistem Elektronik: Tata suara, CCTV, akses kontrol, BAS
+
+B. PEKERJAAN PLUMBING
+   1. Sistem Air Bersih
+      - Instalasi pipa dari sumber (PDAM/Sumur) ke ground water tank
+      - Sistem distribusi ke seluruh titik penggunaan (fixtures)
+      - Pompa transfer dan pompa booster dengan backup otomatis
+      - Uji tekan pipa air bersih: 15 kg/cm² selama 2 jam
+   
+   2. Sistem Air Kotor & Air Bekas
+      - Pipa PVC SNI untuk air kotor (diameter 100–150mm), air bekas (50–75mm)
+      - STP (Sewage Treatment Plant) sesuai kapasitas dan standar lingkungan
+      - Uji kebocoran dan uji aliran sebelum penutupan shaft
+   
+   3. Sistem Hidran & Sprinkler
+      - Hidran gedung dan hydrant box sesuai SNI 03-1745-2000
+      - Sprinkler kepala tegak/datar sesuai NFPA 13 atau SNI
+      - Pompa jockey, pompa utama, pompa darurat diesel
+
+C. PEKERJAAN TATA UDARA (HVAC)
+   - AC Central (Chilled Water) / AC Split / VRV sesuai spec
+   - Ducting GI sesuai SMACNA, insulasi polyurethane atau glasswool
+   - Balancing udara setelah komisioning — sesuai desain CFM
+   - Uji fungsi (commissioning) seluruh sistem sebelum serah terima
+
+D. PEKERJAAN ELEKTRIKAL
+   1. Panel Listrik
+      - MDP (Main Distribution Panel) — kapasitas sesuai perhitungan beban
+      - SDP (Sub Distribution Panel) per lantai / zona
+      - Panel penerangan & panel daya
+      - Pengujian: megger test, earth continuity test, load test
+   
+   2. Instalasi Kabel & Lighting
+      - Kabel sesuai spesifikasi (NYY, NYM, NYFGBY, dll)
+      - Instalasi dalam konduit PVC/EMT sesuai standar
+      - Lampu LED sesuai lux level yang disyaratkan per ruangan
+      - Grounding system — tahanan ≤ 2 Ohm`,
+
+    elektrikal: `
+A. LINGKUP PEKERJAAN ELEKTRIKAL
+   Pekerjaan meliputi seluruh instalasi sistem kelistrikan dari titik incoming PLN
+   hingga terminal akhir (outlet/fixture) di seluruh area proyek.
+
+B. PEKERJAAN PANEL TEGANGAN MENENGAH (TM)
+   - Gardu transformator sesuai kebutuhan daya (KVA)
+   - Kabel TM dari tiang PLN ke gardu — kabel N2XSY atau setara
+   - Panel HV (High Voltage) dengan proteksi relay yang memadai
+   - Komisioning dan pengujian bersama PLN (PLN Approval)
+
+C. PEKERJAAN PANEL TEGANGAN RENDAH (TR)
+   1. Panel Utama (LVMDP)
+      - Panel baja dengan degree proteksi IP-54 minimal
+      - MCB/MCCB, ELCB, busbar tembaga sesuai kapasitas
+      - Sistem pengukuran (ammeter, voltmeter, KWH meter)
+   
+   2. Sub Panel & Panel Akhir
+      - Distribusi daya ke setiap zona/lantai
+      - Proteksi arus lebih dan arus bocor (RCD/ELCB)
+      - Terminal grounding di setiap panel
+
+D. INSTALASI KABEL & CONDUIT
+   - Kabel NYY, NYM sesuai rating arus dan regulasi PUIL 2011
+   - Conduit PVC/EMT, tray kabel, atau duct sesuai jalur
+   - Sambungan kabel menggunakan konektor bersertifikat (bukan sambungan terbuka)
+   - Labeling kabel dan wiring diagram terpasang di setiap panel
+
+E. SISTEM PENERANGAN
+   - Lampu LED sesuai desain pencahayaan (lux level)
+   - Emergency lighting dengan baterai rechargeable min. 3 jam
+   - Exit sign di seluruh jalur evakuasi
+   - Kontrol penerangan (saklar/dimmer/timer) sesuai gambar
+
+F. SISTEM GROUNDING & PENANGKAL PETIR
+   - Grounding panel utama — elektroda bumi nilai ≤ 2 Ohm
+   - Sistem penangkal petir konvensional/radius sesuai analisis risiko
+   - Uji nilai tahanan grounding setelah instalasi selesai
+
+G. PENGUJIAN & KOMISIONING
+   - Megger test kabel setelah instalasi (resistansi insulasi ≥ 50 MΩ)
+   - Earth continuity test, polarity test, load test
+   - Uji trip ELCB/MCB, uji operasi panel
+   - Serah terima dokumen: as-built, manual operasi, garansi material`
+  };
+
   const templates: Record<string, string> = {
     "SURAT PENAWARAN": `
-Kepada Yth.
-${doc.clientName || "[Pemberi Kerja]"}
-di Tempat
+Nomor   : ${doc.companyName ? doc.companyName.substring(0, 4).toUpperCase() : "PT"}/SP/${new Date().getFullYear()}/${String(Math.floor(Math.random() * 900) + 100)}
+Lampiran: 1 (satu) berkas dokumen penawaran
+Perihal : Penawaran Harga Pekerjaan ${doc.projectName}
 
-Perihal: Penawaran Pekerjaan ${doc.projectName}
+${doc.projectLocation || "[Kota]"}, ${today}
+
+Kepada Yth.
+Pejabat Pembuat Komitmen / Panitia Pengadaan
+${doc.clientName || "[Pemberi Kerja/PPK]"}
+di Tempat
 
 Dengan hormat,
 
-Bersama surat ini kami sampaikan penawaran untuk pekerjaan ${doc.projectName} 
-dengan nilai penawaran sebesar ${doc.projectValue || "[Nilai Penawaran]"}.
+Menindaklanjuti Pengumuman Pelelangan / Permintaan Penawaran Pekerjaan 
+"${doc.projectName}", dengan ini kami:
 
-Penawaran ini berlaku selama 90 (sembilan puluh) hari kalender sejak tanggal 
-surat ini.
+   Nama Perusahaan  : ${doc.companyName || "[Nama Perusahaan]"}
+   Alamat           : ${doc.companyAddress || "[Alamat Perusahaan]"}
+   NPWP             : ${doc.npwp || "[Nomor NPWP]"}
+   Nomor SBU        : ${doc.sbuNumber || "[Nomor SBU]"}
+   Klasifikasi SBU  : ${doc.sbuClassification || "[Klasifikasi]"}
+   Direktur         : ${doc.directorName || "[Nama Direktur]"}
+
+menyatakan dengan sesungguhnya bahwa kami:
+
+1. Telah membaca, mempelajari, dan memahami seluruh isi Dokumen Pemilihan beserta 
+   Addendum (jika ada), Berita Acara Penjelasan Pekerjaan, dan spesifikasi teknis.
+
+2. Mengajukan Penawaran Harga untuk pekerjaan tersebut di atas sebesar:
+   
+   Rp ${doc.projectValue || "[NILAI PENAWARAN DALAM ANGKA]"}
+   (${doc.projectValue ? "Terbilang dalam huruf sesuai nilai penawaran" : "[Nilai penawaran dalam huruf]"})
+   
+   Termasuk PPN 11%
+
+3. Penawaran ini berlaku selama 90 (sembilan puluh) hari kalender terhitung sejak 
+   tanggal batas akhir pemasukan penawaran.
+
+4. Apabila penawaran kami diterima, kami sanggup menyelesaikan pekerjaan dalam 
+   jangka waktu yang ditetapkan dalam Dokumen Pemilihan.
+
+5. Penawaran ini mengikat kami dan kami tidak akan menarik diri dari penawaran 
+   ini dalam masa berlakunya.
+
+Bersama ini kami lampirkan dokumen penawaran yang terdiri dari dokumen administrasi, 
+teknis, dan harga sesuai ketentuan Dokumen Pemilihan.
+
+Atas perhatian dan kerjasamanya kami ucapkan terima kasih.
 
 Hormat kami,
 ${doc.companyName || "[Nama Perusahaan]"}
+
+
+Materai Rp 10.000,-
+
+
+${doc.directorName || "[Nama Direktur]"}
+Direktur
 `,
 
     "PAKTA INTEGRITAS": `
@@ -871,237 +1151,630 @@ sebagaimana mestinya.
 `,
 
     "FORMULIR ISIAN KUALIFIKASI": `
-FORMULIR ISIAN KUALIFIKASI
+FORMULIR ISIAN KUALIFIKASI (FIK)
+Pengadaan: ${doc.projectName}
+Dasar: Perpres No. 12 Tahun 2021 & Perlem LKPP No. 12 Tahun 2021
 
-A. DATA ADMINISTRASI
-   1. Nama Perusahaan    : ${doc.companyName || "[Nama Perusahaan]"}
-   2. Alamat             : ${doc.companyAddress || "[Alamat]"}
-   3. NPWP               : ${doc.npwp || "[NPWP]"}
-   4. Nomor SBU          : ${doc.sbuNumber || "[Nomor SBU]"}
-   5. Klasifikasi        : ${doc.sbuClassification || "[Klasifikasi]"}
+═══════════════════════════════════════════════════════════════
+A. DATA ADMINISTRASI UMUM
+═══════════════════════════════════════════════════════════════
+   1. Nama Perusahaan          : ${doc.companyName || "[Nama Perusahaan]"}
+   2. Status Perusahaan        : PT (Perseroan Terbatas)
+   3. Alamat Kantor Pusat      : ${doc.companyAddress || "[Alamat Lengkap]"}
+   4. Telepon/Faks/Email       : [No. Telp] / [Faks] / [Email Perusahaan]
+   5. NPWP                     : ${doc.npwp || "[Nomor NPWP 15 digit]"}
+   6. Nomor SBU                : ${doc.sbuNumber || "[Nomor Sertifikat SBU]"}
+   7. Klasifikasi/Subklasifikasi: ${doc.sbuClassification || "[Kode Klasifikasi — misal: BG001, SI001]"}
+   8. Kualifikasi              : [Kecil/Menengah/Besar — sesuai SBU]
+   9. Masa Berlaku SBU         : [Tanggal s.d. Tanggal]
+   10. NIB                     : [Nomor Induk Berusaha dari OSS]
 
-B. LANDASAN HUKUM
-   1. Akta Pendirian     : [Nomor Akta]
-   2. Akta Perubahan     : [Nomor Akta Perubahan]
-   3. NIB                : [Nomor NIB]
+═══════════════════════════════════════════════════════════════
+B. IZIN USAHA & LANDASAN HUKUM
+═══════════════════════════════════════════════════════════════
+   1. Akta Pendirian           : No. [Nomor Akta] Tgl [Tanggal] Notaris [Nama]
+   2. Akta Perubahan Terakhir  : No. [Nomor Akta] Tgl [Tanggal] Notaris [Nama]
+   3. SK Kemenkumham           : No. [Nomor SK] Tgl [Tanggal Pengesahan]
+   4. NIB dari OSS             : [Nomor NIB] — Status: Aktif
+   5. SIUJK / Izin Sektoral    : No. [Nomor SIUJK] Tgl [Tanggal] s.d. [Tanggal]
 
-C. PENGURUS PERUSAHAAN
-   1. Direktur Utama     : ${doc.directorName || "[Nama]"}
-   2. Komisaris          : [Nama Komisaris]
+═══════════════════════════════════════════════════════════════
+C. SUSUNAN PENGURUS PERUSAHAAN
+═══════════════════════════════════════════════════════════════
+   DIREKSI:
+   1. Direktur Utama/Direktur  : ${doc.directorName || "[Nama Direktur]"}
+      Kewarganegaraan          : WNI | No. KTP: [Nomor KTP]
+      NPWP Pribadi             : [Nomor NPWP Pribadi]
+   
+   KOMISARIS:
+   1. Komisaris Utama          : [Nama Komisaris]
+      Kewarganegaraan          : WNI | No. KTP: [Nomor KTP]
 
+═══════════════════════════════════════════════════════════════
 D. DATA KEUANGAN
-   1. Bank               : [Nama Bank]
-   2. Nomor Rekening     : [Nomor Rekening]
+═══════════════════════════════════════════════════════════════
+   1. Bank Rekening Perusahaan : [Nama Bank]
+   2. Nomor Rekening           : [Nomor Rekening]
+   3. PJBU (Penanggung Jawab Badan Usaha): ${doc.directorName || "[Nama Direktur]"}
+   4. Laporan Keuangan Audit   : Tersedia (2 tahun terakhir, diaudit KAP)
+
+═══════════════════════════════════════════════════════════════
+E. PENGALAMAN PERUSAHAAN (5 Proyek Sejenis Terakhir)
+═══════════════════════════════════════════════════════════════
+No | Nama Pekerjaan          | Pemberi Kerja       | Nilai (Rp)   | Thn
+---|-------------------------|---------------------|--------------|-----
+1  | [Nama Proyek 1]         | [Instansi/Perus.]   | [Nilai]      | [Thn]
+2  | [Nama Proyek 2]         | [Instansi/Perus.]   | [Nilai]      | [Thn]
+3  | [Nama Proyek 3]         | [Instansi/Perus.]   | [Nilai]      | [Thn]
+4  | [Nama Proyek 4]         | [Instansi/Perus.]   | [Nilai]      | [Thn]
+5  | [Nama Proyek 5]         | [Instansi/Perus.]   | [Nilai]      | [Thn]
+
+Catatan: Lengkapi dengan salinan kontrak dan BAST masing-masing proyek.
+
+═══════════════════════════════════════════════════════════════
+F. PERNYATAAN KUALIFIKASI
+═══════════════════════════════════════════════════════════════
+Dengan ini menyatakan bahwa data yang kami isi dalam formulir ini adalah 
+benar dan lengkap. Apabila dikemudian hari terdapat ketidaksesuaian, kami
+bersedia dikenai sanksi sesuai ketentuan yang berlaku.
+
+${doc.projectLocation || "[Kota]"}, ${today}
+
+${doc.companyName || "[Nama Perusahaan]"}
+
+
+Materai Rp 10.000,-
+
+
+${doc.directorName || "[Nama Direktur]"}
+Direktur
 `,
 
     "METODE PELAKSANAAN": `
 METODE PELAKSANAAN PEKERJAAN
+Nama Proyek : ${doc.projectName}
+Lokasi      : ${doc.projectLocation || "[Lokasi Proyek]"}
+Pemberi Kerja: ${doc.clientName || "[Nama PPK/Owner]"}
+Nilai Kontrak: ${doc.projectValue || "[Nilai Kontrak]"}
 
-1. PERSIAPAN
-   - Mobilisasi personil dan peralatan
-   - Pembuatan barak kerja dan gudang material
-   - Pengukuran dan pematokan
-   - Koordinasi dengan pihak terkait
+Dasar Referensi:
+- Spesifikasi Umum Bina Marga 2018 / SNI terkait sesuai jenis pekerjaan
+- Peraturan K3 Konstruksi — PP No. 50/2012 tentang SMK3
+- Dokumen Teknis (RKS, Gambar Rencana, dan BOQ Proyek)
+${projectTypeMethods[doc.projectType] || projectTypeMethods.gedung}
 
-2. PELAKSANAAN
-   - Pekerjaan sesuai dengan spesifikasi teknis
-   - Quality Control setiap tahapan
-   - Dokumentasi progress harian
-   - Koordinasi berkala dengan pengawas
+E. RENCANA MANAJEMEN PROYEK
+   1. Struktur Organisasi Proyek
+      - Project Manager (PM): Koordinasi seluruh tim proyek
+      - Site Manager: Pengawasan teknis lapangan harian
+      - Quality Control: Pengujian dan dokumentasi mutu
+      - K3 Officer: Safety briefing, inspeksi K3, laporan insiden
+      - Surveyor: Pengukuran dan as-built data
 
-3. PENYELESAIAN
-   - Pembersihan lokasi
-   - Serah terima pekerjaan
-   - Demobilisasi peralatan
-   - Pembuatan as-built drawing
+   2. Jadwal Pelaporan
+      - Laporan Harian: Dilaporkan ke owner/PPK setiap hari
+      - Laporan Mingguan: Progress kurva S, foto, kendala
+      - Laporan Bulanan: Termin pembayaran, deviasi jadwal
+
+   3. Rencana Pengendalian Risiko
+      - Identifikasi risiko sebelum mulai pekerjaan
+      - Mitigasi untuk cuaca ekstrem, ketersediaan material, dan tenaga kerja
+      - Contingency plan untuk pekerjaan pada jalur kritis
 `,
 
     "JADWAL PELAKSANAAN": `
-JADWAL PELAKSANAAN PEKERJAAN
+JADWAL PELAKSANAAN PEKERJAAN (KURVA S)
+Nama Proyek  : ${doc.projectName}
+Lokasi       : ${doc.projectLocation || "[Lokasi]"}
+Pemberi Kerja: ${doc.clientName || "[PPK/Owner]"}
 
-Durasi Pelaksanaan: [Durasi] Hari Kalender
+─────────────────────────────────────────────────────────────────────
+RINGKASAN JADWAL PELAKSANAAN
+─────────────────────────────────────────────────────────────────────
+No | Uraian Pekerjaan                  | Durasi  | Minggu ke-
+---|-----------------------------------|---------|-----------
+1  | PERSIAPAN                         |         |
+   | - Mobilisasi & Setting Out        | 2 minggu| 1-2
+   | - Pembangunan direksi keet & gudang| 1 minggu| 1
+   | - Pengukuran dan pematokan        | 1 minggu| 2
+2  | PEKERJAAN TANAH & PONDASI        |         |
+   | - Galian tanah                    | 2 minggu| 3-4
+   | - Lantai kerja & pondasi          | 3 minggu| 4-6
+   | - Pengujian (pile load test, dsb) | 1 minggu| 6
+3  | PEKERJAAN STRUKTUR UTAMA         |         |
+   | - Kolom lantai 1                  | 2 minggu| 7-8
+   | - Balok & plat lantai 1           | 2 minggu| 8-9
+   | - Kolom & struktur lanjutan       | 4 minggu| 10-13
+4  | PEKERJAAN FINISHING              |         |
+   | - Arsitektur & MEP               | 4 minggu| 14-17
+   | - Pengecatan & finishing akhir    | 2 minggu| 17-18
+5  | PENUTUPAN                        |         |
+   | - Uji fungsi & commissioning      | 1 minggu| 19
+   | - Pembersihan akhir & demobilisasi| 1 minggu| 19-20
+   | - Serah terima pekerjaan (BAST-I) | 1 minggu| 20
 
-Minggu 1-2  : Persiapan dan Mobilisasi
-Minggu 3-8  : Pekerjaan Utama Tahap 1
-Minggu 9-14 : Pekerjaan Utama Tahap 2
-Minggu 15-18: Finishing dan Quality Check
-Minggu 19-20: Pembersihan dan Serah Terima
+─────────────────────────────────────────────────────────────────────
+TOTAL DURASI PELAKSANAAN: 20 Minggu (140 Hari Kalender)
+─────────────────────────────────────────────────────────────────────
+Keterangan:
+• Kurva S rencana (%) akan dilampirkan dalam format visual di dokumen resmi
+• Jadwal ini dapat disesuaikan setelah SPMK diterima
+• Lintasan kritis (Critical Path): Galian → Pondasi → Kolom → Atap → Finishing
+• Setiap deviasi jadwal > 5% akan dibahas dalam rapat koordinasi mingguan
 
-Catatan:
-- Jadwal dapat disesuaikan dengan kondisi lapangan
-- Progress mingguan akan dilaporkan kepada pengawas
+Monitoring & Kontrol:
+• Nilai progres mingguan dilaporkan via form standar PPK/owner
+• Earned Value Management (EVM) digunakan untuk deteksi deviasi dini
 `,
 
     "SPESIFIKASI TEKNIS": `
-SPESIFIKASI TEKNIS
+SPESIFIKASI TEKNIS PEKERJAAN
+Nama Proyek : ${doc.projectName}
+Jenis       : ${doc.projectType ? ({"gedung":"Konstruksi Bangunan Gedung","infrastruktur":"Konstruksi Infrastruktur","sipil":"Pekerjaan Sipil","mekanikal":"MEP","elektrikal":"Elektrikal"}[doc.projectType] || doc.projectType) : "Konstruksi"}
 
-1. LINGKUP PEKERJAAN
-   Sesuai dengan dokumen tender dan RKS (Rencana Kerja dan Syarat)
+A. STANDAR REFERENSI TEKNIS
+   - SNI (Standar Nasional Indonesia) yang berlaku untuk setiap jenis pekerjaan
+   - Spesifikasi Umum Bina Marga 2018 (untuk pekerjaan jalan & jembatan)
+   - PBI 1971 / SNI 2847:2019 (untuk pekerjaan beton bertulang)
+   - SNI 1729:2020 (untuk konstruksi baja)
+   - PUIL 2011 (untuk instalasi listrik)
+   - SMACNA (untuk instalasi ducting HVAC)
 
-2. MUTU MATERIAL
-   - Material sesuai standar SNI
-   - Material import sesuai spesifikasi
-   - Dilengkapi sertifikat dan test report
+B. MUTU MATERIAL UTAMA
+   Material Beton:
+   - Semen   : Tipe I / OPC — SNI 15-2049-2004 (Semen Portland)
+   - Pasir   : Pasir beton bersih, gradasi sesuai SNI, FM 2.3–3.1
+   - Agregat : Split / koral 2/3 atau 1/2 cm — SNI 03-1750-1990
+   - Air     : Air bersih bebas bahan kimia berbahaya
+   - Beton readymix: sertifikat dari batching plant + slump test tiap truck
+   
+   Material Besi:
+   - Besi beton ulir (BJTD-40) — SNI 2052:2017
+   - Besi beton polos (BJTP-24) — SNI 2052:2017
+   - Weld mesh: SNI yang berlaku
+   
+   Material Lainnya:
+   - Cat: Nippon Paint, Dulux, atau setara (cat tembok, besi, kayu)
+   - Keramik: Produk ber-SNI dengan toleransi dimensi ≤ 0,1%
+   - Pintu/Jendela: Aluminium 3 inch ekstrusi 6063-T5 atau setara
 
-3. STANDAR MUTU PELAKSANAAN
-   - Mengacu pada SNI yang berlaku
-   - Quality Control berkala
-   - Dokumentasi lengkap
+C. PENGENDALIAN MUTU (QA/QC)
+   Pengujian Rutin:
+   - Compression test beton: per 50 m³ atau per tahapan struktur
+   - Slump test: setiap kedatangan truck readymix
+   - Uji tarik besi: per 10 ton atau setiap penggantian batch
+   - Sand cone / DCP: setiap 250 m² untuk pekerjaan timbunan
+   
+   Dokumen Mutu:
+   - ITP (Inspection & Test Plan) disepakati sebelum mulai kerja
+   - NCR (Non-Conformance Report) setiap ketidaksesuaian ditemukan
+   - MIR (Material Inspection Request) sebelum material digunakan
 `,
 
     "DAFTAR PERSONIL": `
-DAFTAR PERSONIL INTI
+DAFTAR PERSONIL INTI PROYEK
+Nama Proyek : ${doc.projectName}
+Lokasi      : ${doc.projectLocation || "[Lokasi]"}
 
-No. | Nama           | Jabatan              | Kualifikasi
-----|----------------|----------------------|------------------
-1   | [Nama]         | Project Manager      | SKA Madya/Utama
-2   | [Nama]         | Site Manager         | SKA Madya
-3   | [Nama]         | Quality Control      | SKA Madya
-4   | [Nama]         | K3 Officer           | AK3 Umum
-5   | [Nama]         | Surveyor             | SKA Muda
-6   | [Nama]         | Pelaksana Lapangan   | SKT
+═══════════════════════════════════════════════════════════════════════════════
+No | Nama               | Jabatan               | Pendidikan | SKK/Sertifikasi
+===|====================|=======================|============|=================
+1  | [Nama PM]          | Project Manager       | S1 Sipil   | SKK Ahli Manpro Madya
+2  | [Nama SM]          | Site Manager          | S1 Sipil   | SKK Ahli Sipil Madya
+3  | [Nama QC]          | Quality Control Mgr   | S1 Teknik  | SKK Ahli Mutu Konstruksi
+4  | [Nama K3]          | K3 / Safety Officer   | S1/D3      | AK3 Umum / SKK K3 Konstruksi
+5  | [Nama Surveyor]    | Surveyor              | D3/S1      | SKK Ahli Geodesi Muda
+6  | [Nama Pelaksana 1] | Pelaksana Lapangan    | D3/SMK     | SKT Pelaksana Gedung/Sipil
+7  | [Nama Pelaksana 2] | Pelaksana Lapangan    | D3/SMK     | SKT Pelaksana Gedung/Sipil
+8  | [Nama Logistik]    | Logistik & Pengadaan  | D3/S1      | [Sertifikat Logistik]
+9  | [Nama Admin]       | Administrasi Proyek   | D3/S1      | [Sertifikat Administrasi]
+10 | [Nama Mandor]      | Mandor Lapangan       | SMK/SMA    | SKT Mandor Konstruksi
+═══════════════════════════════════════════════════════════════════════════════
 
-Catatan: Personil sesuai dengan persyaratan tender
+Keterangan Khusus PJT (Penanggung Jawab Teknis):
+- PJT yang ditunjuk: [Nama] | SKK: [Nomor SKK] | Berlaku s.d: [Tanggal]
+- PJT TIDAK merangkap di perusahaan/proyek lain selama masa kontrak
+- Perubahan personel inti WAJIB mendapat persetujuan PPK/Owner terlebih dahulu
+
+Catatan: CV lengkap, scan KTP, ijazah, dan SKK dilampirkan sebagai dokumen terpisah
 `,
 
     "DAFTAR PERALATAN": `
 DAFTAR PERALATAN UTAMA
+Nama Proyek : ${doc.projectName}
+Lokasi      : ${doc.projectLocation || "[Lokasi]"}
 
-No. | Jenis Peralatan    | Kapasitas    | Jumlah | Status
-----|--------------------|--------------| -------|--------
-1   | Excavator          | 0.8 - 1 m3   | [Unit] | Milik/Sewa
-2   | Dump Truck         | 6 - 8 ton    | [Unit] | Milik/Sewa
-3   | Concrete Mixer     | 0.5 m3       | [Unit] | Milik/Sewa
-4   | Crane              | 25 ton       | [Unit] | Milik/Sewa
-5   | Generator Set      | 50 KVA       | [Unit] | Milik/Sewa
+═══════════════════════════════════════════════════════════════════════════════════
+No | Jenis Peralatan        | Merk/Type         | Kapasitas    | Jml | Kondisi | Status
+===|========================|===================|==============|=====|=========|========
+1  | Excavator              | Komatsu PC 200    | 0.9 m³       | 2   | Baik    | Milik
+2  | Dump Truck             | Mitsubishi / Hino | 8 ton        | 4   | Baik    | Milik/Sewa
+3  | Vibro Roller           | Sakai             | 8 ton        | 1   | Baik    | Sewa
+4  | Concrete Pump          | Putzmeister       | 60 m³/jam    | 1   | Baik    | Sewa
+5  | Concrete Mixer Truck   | Imer 3 m³         | 3 m³         | 2   | Baik    | Sewa
+6  | Mobile Crane           | Tadano            | 25 ton       | 1   | Baik    | Sewa
+7  | Tower Crane (jika ada) | Liebherr / XCMG   | [Kapasitas]  | 1   | Baik    | Sewa
+8  | Vibrator Beton         | Wacker            | 50mm & 70mm  | 4   | Baik    | Milik
+9  | Generator Set          | Caterpillar/Perkins| 80 KVA      | 1   | Baik    | Milik
+10 | Welding Machine        | Lincoln/Miller    | 300 Amp      | 2   | Baik    | Milik
+11 | Water Pump             | Submersible       | 50 m³/jam    | 2   | Baik    | Milik
+12 | Cutting Machine        | Makita/Bosch      | [Ukuran]     | 2   | Baik    | Milik
+13 | Theodolite/Total Station| Leica/Topcon     | [Presisi]    | 1   | Baik    | Milik/Sewa
+═══════════════════════════════════════════════════════════════════════════════════
 
-Catatan: Peralatan sesuai kebutuhan proyek
+Catatan:
+• Bukti kepemilikan (BPKB/Nota) atau kontrak sewa dilampirkan untuk peralatan utama
+• Kondisi peralatan: wajib operasional saat diperlukan (tidak boleh dalam perbaikan)
+• Operator bersertifikat SIO (Surat Izin Operator) untuk alat berat kategori I & II
+`,
+
+    "RENCANA K3 KONSTRUKSI": `
+RENCANA KESELAMATAN KONSTRUKSI (RKK)
+Nama Proyek : ${doc.projectName}
+Pemberi Kerja: ${doc.clientName || "[PPK/Owner]"}
+Kontraktor  : ${doc.companyName || "[Nama Perusahaan]"}
+
+Dasar Hukum:
+• UU No. 1/1970 tentang Keselamatan Kerja
+• PP No. 50/2012 tentang SMK3 (Sistem Manajemen K3)
+• Peraturan Menteri PUPR tentang K3 Konstruksi
+• SNI ISO 45001:2018 — Sistem Manajemen K3
+
+A. KEPEMIMPINAN & PARTISIPASI
+   - Penanggung Jawab K3 Proyek: [Nama K3 Officer]
+   - Sertifikasi: AK3 Umum / SKK K3 Konstruksi
+   - Komitmen manajemen: Kebijakan K3 ditandatangani direktur & dipasang di proyek
+
+B. IDENTIFIKASI BAHAYA & PENILAIAN RISIKO
+   Bahaya Prioritas Tinggi Proyek Ini:
+   □ Pekerjaan di ketinggian (fall from height) — Gunakan harness dan safety net
+   □ Pengoperasian alat berat — operator bersertifikat, designated lane
+   □ Galian dalam — shoring/bracing, rambu peringatan, barrier
+   □ Pengecoran beton — koordinasi pompa, PPE lengkap operator
+   □ Bahaya listrik — grounding, ELCB, kabel insulasi baik
+   □ Cuaca buruk — prosedur penghentian pekerjaan pada kondisi hujan deras/petir
+
+C. PROGRAM K3 KONSTRUKSI
+   - Toolbox Meeting K3: Setiap hari sebelum mulai kerja
+   - Safety Patrol: Minimal 2x seminggu oleh K3 Officer
+   - APD Standar Wajib: Helm, rompi, sepatu safety, sarung tangan, kacamata
+   - APAR: 1 unit per 200 m² atau per lantai
+   - P3K: 1 kotak per 25 pekerja, lokasi mudah diakses
+   - Simcard darurat & nomor ambulans terpasang di direksi keet
+
+D. PENANGANAN DARURAT
+   - Prosedur evakuasi terpasang di semua titik strategis
+   - Jalur evakuasi diberi tanda yang jelas
+   - Nomor darurat: PLN (123), Pemadam (113), Ambulans (119), Polisi (110)
+   - Laporan kecelakaan ke BPJS dan instansi K3 dalam 2×24 jam
+
+E. PELAPORAN K3
+   - Form JSA (Job Safety Analysis) sebelum pekerjaan berisiko tinggi
+   - Laporan insiden (nearmiss, injury, fatal) — dilaporkan segera ke PPK
+   - Statistik K3 bulanan: LTIR, TRIR, DART Rate
 `,
 
     "RINCIAN HARGA PENAWARAN": `
-RINCIAN HARGA PENAWARAN
+RINCIAN HARGA PENAWARAN (BOQ)
+Nama Pekerjaan : ${doc.projectName}
+Lokasi         : ${doc.projectLocation || "[Lokasi]"}
+Pemberi Kerja  : ${doc.clientName || "[PPK/Owner]"}
+Nomor SBU      : ${doc.sbuNumber || "[Nomor SBU]"}
 
-Nama Pekerjaan: ${doc.projectName}
-Lokasi: ${doc.projectLocation || "[Lokasi]"}
+═══════════════════════════════════════════════════════════════════════════════════════
+No  | Uraian Pekerjaan                          | Vol  | Sat  | H.Sat (Rp) | Jumlah (Rp)
+====|===========================================|======|======|============|============
+I.  PEKERJAAN PERSIAPAN
+1   | Mobilisasi & Demobilisasi                 | 1    | Ls   | [Nominal]  | [Nominal]
+2   | Papan nama proyek                         | 1    | Bh   | [Nominal]  | [Nominal]
+3   | Barak kerja, gudang, direksi keet         | 1    | Ls   | [Nominal]  | [Nominal]
+4   | Pengukuran & bowplank                     | 1    | Ls   | [Nominal]  | [Nominal]
+    | SUB-TOTAL I                               |      |      |            | [Sub-Total]
 
-No. | Uraian Pekerjaan              | Jumlah Harga
-----|-------------------------------|-------------------
-1   | Pekerjaan Persiapan          | Rp [Nominal]
-2   | Pekerjaan Tanah              | Rp [Nominal]
-3   | Pekerjaan Struktur           | Rp [Nominal]
-4   | Pekerjaan Arsitektur         | Rp [Nominal]
-5   | Pekerjaan MEP                | Rp [Nominal]
-----|-------------------------------|-------------------
-    | SUB TOTAL                    | Rp [Nominal]
-    | PPN 11%                      | Rp [Nominal]
-----|-------------------------------|-------------------
-    | TOTAL PENAWARAN              | ${doc.projectValue || "Rp [Nominal]"}
+II. PEKERJAAN TANAH
+5   | Galian tanah biasa (sedalam [X] m)        | [Vol]| m³   | [Nominal]  | [Nominal]
+6   | Galian tanah keras (sedalam [X] m)        | [Vol]| m³   | [Nominal]  | [Nominal]
+7   | Urugan sirtu padat                        | [Vol]| m³   | [Nominal]  | [Nominal]
+8   | Buangan tanah galian                      | [Vol]| m³   | [Nominal]  | [Nominal]
+    | SUB-TOTAL II                              |      |      |            | [Sub-Total]
 
-Terbilang: [Nominal dalam huruf]
+III. PEKERJAAN PONDASI & STRUKTUR
+9   | Beton lantai kerja K-100 t=5cm            | [Vol]| m³   | [Nominal]  | [Nominal]
+10  | Beton pondasi K-250 / K-300               | [Vol]| m³   | [Nominal]  | [Nominal]
+11  | Besi tulangan ulir D-19 / D-22            | [Vol]| kg   | [Nominal]  | [Nominal]
+12  | Bekisting pondasi (plywood 9mm)           | [Vol]| m²   | [Nominal]  | [Nominal]
+13  | Beton kolom K-300 sesuai dimensi          | [Vol]| m³   | [Nominal]  | [Nominal]
+14  | Beton balok & plat lantai K-300           | [Vol]| m³   | [Nominal]  | [Nominal]
+    | SUB-TOTAL III                             |      |      |            | [Sub-Total]
+
+IV. PEKERJAAN ARSITEKTUR (jika pekerjaan gedung)
+15  | Pasangan bata ringan t=10cm               | [Vol]| m²   | [Nominal]  | [Nominal]
+16  | Plesteran + Acian dinding                 | [Vol]| m²   | [Nominal]  | [Nominal]
+17  | Pemasangan keramik lantai 60x60cm         | [Vol]| m²   | [Nominal]  | [Nominal]
+18  | Pemasangan keramik dinding KM/WC          | [Vol]| m²   | [Nominal]  | [Nominal]
+19  | Pengecatan dinding dalam & luar           | [Vol]| m²   | [Nominal]  | [Nominal]
+20  | Pintu & jendela aluminium                 | [Vol]| m²   | [Nominal]  | [Nominal]
+    | SUB-TOTAL IV                              |      |      |            | [Sub-Total]
+
+V.  PEKERJAAN MEP (Mekanikal, Elektrikal, Plumbing)
+21  | Instalasi listrik lengkap                 | 1    | Ls   | [Nominal]  | [Nominal]
+22  | Instalasi air bersih & air kotor          | 1    | Ls   | [Nominal]  | [Nominal]
+23  | Instalasi fire fighting (hydrant/sprinkler)| 1   | Ls   | [Nominal]  | [Nominal]
+24  | Tata udara (AC / HVAC)                    | 1    | Ls   | [Nominal]  | [Nominal]
+    | SUB-TOTAL V                               |      |      |            | [Sub-Total]
+
+═══════════════════════════════════════════════════════════════════════════════════════
+    | JUMLAH TOTAL SEBELUM PPN                  |      |      |            | [Nominal]
+    | PPN 11%                                   |      |      |            | [Nominal]
+    | JUMLAH TOTAL TERMASUK PPN                 |      |      |            | ${doc.projectValue || "[TOTAL PENAWARAN]"}
+═══════════════════════════════════════════════════════════════════════════════════════
+
+Terbilang: ${doc.projectValue ? "[Terbilang dalam huruf sesuai nilai penawaran]" : "[Nilai total dalam huruf]"}
+
+Catatan:
+- Analisa harga satuan terlampir mengacu pada AHSP (Analisa Harga Satuan Pekerjaan) Kementerian PUPR Terbaru
+- Harga satuan sudah termasuk biaya tenaga kerja, material, peralatan, overhead, dan profit
+- Volume pekerjaan berdasarkan gambar rencana yang tersedia; kontraktor bertanggung jawab untuk verifikasi lapangan
 `,
 
     "ANALISA HARGA SATUAN": `
-ANALISA HARGA SATUAN
+ANALISA HARGA SATUAN PEKERJAAN (AHSP)
+Referensi: AHSP Bidang Cipta Karya & Binamarga Kementerian PUPR (Terbaru)
+Proyek: ${doc.projectName}
 
-Contoh: Pekerjaan Beton K-300 per m3
-
+════════════════════════════════════════════════════════════════════
+ANALISA 1 — BETON MUTU K-300 PER M³ (Campuran Readymix)
+════════════════════════════════════════════════════════════════════
 A. BAHAN
-   - Semen PC 50 kg     : 9.00 zak x Rp [Harga] = Rp [Jumlah]
-   - Pasir Beton        : 0.52 m3 x Rp [Harga] = Rp [Jumlah]
-   - Kerikil/Split      : 0.78 m3 x Rp [Harga] = Rp [Jumlah]
-   - Air                : 215 ltr x Rp [Harga] = Rp [Jumlah]
-   
-   TOTAL BAHAN                               = Rp [Jumlah]
+   No | Uraian              | Koef. | Sat | H.Satuan (Rp) | Jumlah (Rp)
+   ---|---------------------|-------|-----|---------------|------------
+   1  | Beton readymix K-300 | 1.05 | m³  | [Rp/m³]      | [Nominal]
+   2  | Besi beton ulir D-13 | 150  | kg  | [Rp/kg]      | [Nominal]
+   3  | Kawat beton 1,6mm   | 2.25  | kg  | [Rp/kg]      | [Nominal]
+   4  | Bekisting plywood   | 2.00  | m²  | [Rp/m²]      | [Nominal]
+      |                     |       |     | TOTAL BAHAN   | [Nominal]
 
 B. UPAH
-   - Pekerja            : 1.65 OH x Rp [Harga] = Rp [Jumlah]
-   - Tukang             : 0.28 OH x Rp [Harga] = Rp [Jumlah]
-   - Mandor             : 0.08 OH x Rp [Harga] = Rp [Jumlah]
-   
-   TOTAL UPAH                                = Rp [Jumlah]
+   No | Jabatan             | Koef. | Sat | Upah (Rp)    | Jumlah (Rp)
+   ---|---------------------|-------|-----|---------------|------------
+   1  | Pekerja (Kelas A)   | 1.65  | OH  | [Rp/OH]      | [Nominal]
+   2  | Tukang Beton        | 0.28  | OH  | [Rp/OH]      | [Nominal]
+   3  | Kepala Tukang Beton | 0.028 | OH  | [Rp/OH]      | [Nominal]
+   4  | Mandor              | 0.083 | OH  | [Rp/OH]      | [Nominal]
+      |                     |       |     | TOTAL UPAH   | [Nominal]
 
-   TOTAL A + B                               = Rp [Jumlah]
-   OVERHEAD & PROFIT (15%)                   = Rp [Jumlah]
-   ─────────────────────────────────────────────────────────
-   HARGA SATUAN PEKERJAAN                    = Rp [Jumlah]/m3
+C. PERALATAN
+   No | Peralatan           | Koef. | Sat | Sewa (Rp)    | Jumlah (Rp)
+   ---|---------------------|-------|-----|---------------|------------
+   1  | Vibrator beton      | 0.33  | jam | [Rp/jam]     | [Nominal]
+   2  | Water pump          | 0.08  | jam | [Rp/jam]     | [Nominal]
+      |                     |       |     | TOTAL ALAT   | [Nominal]
+
+   TOTAL A + B + C          =                              [Nominal]
+   OVERHEAD (10%)           =                              [Nominal]
+   PROFIT (10%)             =                              [Nominal]
+   ════════════════════════════════════════════════════════════════════
+   HARGA SATUAN PEKERJAAN   =                              [Rp/m³]
+
+════════════════════════════════════════════════════════════════════
+ANALISA 2 — PASANGAN BATA RINGAN (AAC) PER M²
+════════════════════════════════════════════════════════════════════
+A. BAHAN
+   1 | Bata ringan AAC 60x20x10cm | 8.33 | bh  | [Rp/bh]  | [Nominal]
+   2 | Mortar semen instan        | 11.5 | kg  | [Rp/kg]  | [Nominal]
+     |                            |      |     | SUB-BAHAN | [Nominal]
+
+B. UPAH
+   1 | Pekerja             | 0.25  | OH  | [Rp/OH]   | [Nominal]
+   2 | Tukang Batu         | 0.10  | OH  | [Rp/OH]   | [Nominal]
+   3 | Mandor              | 0.01  | OH  | [Rp/OH]   | [Nominal]
+     |                     |       |     | SUB-UPAH  | [Nominal]
+
+   TOTAL (Bahan + Upah)    =                         [Nominal]
+   Overhead + Profit (20%) =                         [Nominal]
+   ════════════════════════════════════════════════════════════════════
+   HARGA SATUAN PASANGAN   =                         [Rp/m²]
+
+════════════════════════════════════════════════════════════════════
+ANALISA 3 — PENGECATAN DINDING DALAM PER M²
+════════════════════════════════════════════════════════════════════
+A. BAHAN (3 lapis: 1 plamur + 1 undercoat + 2 topcoat)
+   1 | Cat plamur           | 0.10  | kg  | [Rp/kg]  | [Nominal]
+   2 | Cat dasar (undercoat)| 0.10  | L   | [Rp/L]   | [Nominal]
+   3 | Cat akhir (topcoat)  | 0.20  | L   | [Rp/L]   | [Nominal]
+     |                      |       |     | SUB-BAHAN | [Nominal]
+
+B. UPAH
+   1 | Pekerja             | 0.05  | OH  | [Rp/OH]   | [Nominal]
+   2 | Tukang Cat          | 0.06  | OH  | [Rp/OH]   | [Nominal]
+   3 | Mandor              | 0.006 | OH  | [Rp/OH]   | [Nominal]
+     |                     |       |     | SUB-UPAH  | [Nominal]
+
+   TOTAL (Bahan + Upah)    =                         [Nominal]
+   Overhead + Profit (15%) =                         [Nominal]
+   ════════════════════════════════════════════════════════════════════
+   HARGA SATUAN PENGECATAN =                         [Rp/m²]
 `,
 
     "REKAPITULASI BIAYA": `
 REKAPITULASI BIAYA PENAWARAN
+Nama Pekerjaan : ${doc.projectName}
+Lokasi         : ${doc.projectLocation || "[Lokasi]"}
+Pemberi Kerja  : ${doc.clientName || "[PPK/Owner]"}
+Kontraktor     : ${doc.companyName || "[Nama Perusahaan]"}
+NPWP           : ${doc.npwp || "[Nomor NPWP]"}
+Nomor SBU      : ${doc.sbuNumber || "[Nomor SBU]"}
 
-Proyek: ${doc.projectName}
+════════════════════════════════════════════════════════════════════
+No  | Uraian                                          | Jumlah (Rp)
+====|=================================================|=============
+I   | PEKERJAAN PERSIAPAN                             | [Nominal]
+II  | PEKERJAAN TANAH                                 | [Nominal]
+III | PEKERJAAN PONDASI & STRUKTUR                    | [Nominal]
+IV  | PEKERJAAN ARSITEKTUR                            | [Nominal]
+V   | PEKERJAAN MEP (ME & Plumbing)                   | [Nominal]
+VI  | PEKERJAAN JALAN & SARANA LUAR (jika ada)        | [Nominal]
+VII | PEKERJAAN K3 KONSTRUKSI                         | [Nominal]
+    |─────────────────────────────────────────────────|─────────────
+    | TOTAL BIAYA LANGSUNG (Direct Cost)              | [Nominal]
+════════════════════════════════════════════════════════════════════
 
-1. Biaya Langsung (Direct Cost)
-   - Material                     : Rp [Nominal]
-   - Upah Tenaga Kerja           : Rp [Nominal]
-   - Peralatan                   : Rp [Nominal]
-   ────────────────────────────────────────────
-   Sub Total Biaya Langsung      : Rp [Nominal]
+RINCIAN KOMPONEN BIAYA:
+1. Biaya Material                  :  [X]%  = Rp [Nominal]
+2. Biaya Tenaga Kerja Langsung     :  [X]%  = Rp [Nominal]
+3. Biaya Peralatan & Sewa          :  [X]%  = Rp [Nominal]
+   ─────────────────────────────────────────────────────────────
+   SUB-TOTAL BIAYA LANGSUNG        :         = Rp [Nominal]
 
-2. Biaya Tidak Langsung (Indirect Cost)
-   - Overhead Kantor              : Rp [Nominal]
-   - Biaya Mobilisasi            : Rp [Nominal]
-   - Jaminan Bank                : Rp [Nominal]
-   - Asuransi                    : Rp [Nominal]
-   ────────────────────────────────────────────
-   Sub Total Biaya Tidak Langsung: Rp [Nominal]
+4. Overhead Kantor (5%)            :          = Rp [Nominal]
+5. Overhead Lapangan (5%)          :          = Rp [Nominal]
+6. Biaya Administrasi & Jaminan    :          = Rp [Nominal]
+7. Asuransi (CAR + JAMSOSTEK)      :          = Rp [Nominal]
+   ─────────────────────────────────────────────────────────────
+   SUB-TOTAL BIAYA TAK LANGSUNG    :          = Rp [Nominal]
 
-3. Keuntungan (Profit)           : Rp [Nominal]
+8. Keuntungan / Profit (10%)       :          = Rp [Nominal]
 
-   ════════════════════════════════════════════
-   TOTAL SEBELUM PPN             : Rp [Nominal]
-   PPN 11%                       : Rp [Nominal]
-   ════════════════════════════════════════════
-   TOTAL PENAWARAN               : ${doc.projectValue || "Rp [Nominal]"}
+════════════════════════════════════════════════════════════════════
+   TOTAL SEBELUM PPN               :          = Rp [Nominal]
+   PPN 11%                         :          = Rp [Nominal]
+════════════════════════════════════════════════════════════════════
+   NILAI PENAWARAN (TOTAL)         :          = Rp ${doc.projectValue || "[TOTAL PENAWARAN]"}
+════════════════════════════════════════════════════════════════════
+
+Terbilang: ${doc.projectValue ? "[Nilai terbilang dalam huruf]" : "[Nilai total penawaran dalam huruf]"}
+
+Catatan:
+• Nilai penawaran ini sudah final dan mengikat sesuai ketentuan dokumen pemilihan
+• Rincian analisa harga satuan terlampir dalam dokumen terpisah
+• Jaminan Penawaran (Bid Bond): [Nominal] — diterbitkan oleh [Bank/Surety]
+• Masa jaminan: 90 hari kalender dari tanggal pemasukan penawaran
+
+${doc.projectLocation || "[Kota]"}, ${today}
+
+${doc.companyName || "[Nama Perusahaan]"}
+
+
+Materai Rp 10.000,-
+
+
+${doc.directorName || "[Nama Direktur]"}
+Direktur
 `,
 
     "SURAT KUASA": `
 SURAT KUASA
+Nomor: ${doc.companyName ? doc.companyName.substring(0, 3).toUpperCase() : "PT"}/SK/${new Date().getFullYear()}/${String(Math.floor(Math.random() * 900) + 100)}
+
+${doc.projectLocation || "[Kota]"}, ${today}
 
 Yang bertanda tangan di bawah ini:
 
 Nama           : ${doc.directorName || "[Nama Direktur]"}
-Jabatan        : Direktur
-Perusahaan     : ${doc.companyName || "[Nama Perusahaan]"}
-Alamat         : ${doc.companyAddress || "[Alamat]"}
+Jabatan        : Direktur ${doc.companyName || "[Nama Perusahaan]"}
+Alamat Kantor  : ${doc.companyAddress || "[Alamat Perusahaan]"}
+No. KTP        : [Nomor KTP Direktur]
 
-Dengan ini memberikan kuasa kepada:
+Yang selanjutnya disebut sebagai PEMBERI KUASA, dengan ini memberikan KUASA kepada:
 
 Nama           : [Nama Penerima Kuasa]
-Jabatan        : [Jabatan]
-No. KTP        : [Nomor KTP]
+Jabatan        : [Jabatan Resmi di Perusahaan]
+No. KTP        : [Nomor KTP Penerima Kuasa]
+NPWP Pribadi   : [Nomor NPWP Penerima Kuasa]
 
-Untuk menghadiri dan menandatangani dokumen yang diperlukan sehubungan 
-dengan proses pengadaan ${doc.projectName}.
+Yang selanjutnya disebut sebagai PENERIMA KUASA
 
-Kuasa ini diberikan untuk digunakan sebagaimana mestinya.
+Untuk dan atas nama PEMBERI KUASA, PENERIMA KUASA diberi kuasa penuh untuk:
+1. Menghadiri seluruh proses pengadaan pekerjaan "${doc.projectName}"
+   yang diselenggarakan oleh ${doc.clientName || "[PPK/Panitia Pengadaan]"}
+2. Menandatangani dokumen-dokumen administrasi dan teknis yang diperlukan
+3. Mengajukan dan mengambil dokumen pengadaan
+4. Melakukan klarifikasi teknis jika diperlukan
+5. Mewakili perusahaan dalam seluruh tahapan proses lelang
+
+Surat kuasa ini berlaku sejak ditandatangani hingga proses pengadaan selesai.
+Segala sesuatu yang dilakukan oleh PENERIMA KUASA dalam batas wewenang di atas 
+menjadi tanggung jawab penuh PEMBERI KUASA.
+
+Demikian Surat Kuasa ini dibuat dengan sebenarnya untuk dipergunakan 
+sebagaimana mestinya.
+
+PEMBERI KUASA                            PENERIMA KUASA
+
+
+Materai Rp 10.000,-
+
+
+${doc.directorName || "[Nama Direktur]"}               [Nama Penerima Kuasa]
+Direktur                                  [Jabatan]
 `,
 
     "SURAT PERNYATAAN": `
-SURAT PERNYATAAN
+SURAT PERNYATAAN BADAN USAHA
+Nomor: ${doc.companyName ? doc.companyName.substring(0, 3).toUpperCase() : "PT"}/SP/${new Date().getFullYear()}/${String(Math.floor(Math.random() * 900) + 100)}
 
 Yang bertanda tangan di bawah ini:
 
 Nama           : ${doc.directorName || "[Nama Direktur]"}
 Jabatan        : Direktur
 Perusahaan     : ${doc.companyName || "[Nama Perusahaan]"}
-Alamat         : ${doc.companyAddress || "[Alamat]"}
-NPWP           : ${doc.npwp || "[NPWP]"}
+Alamat         : ${doc.companyAddress || "[Alamat Perusahaan]"}
+NPWP Perusahaan: ${doc.npwp || "[Nomor NPWP]"}
+Nomor SBU      : ${doc.sbuNumber || "[Nomor SBU]"}
+Klasifikasi    : ${doc.sbuClassification || "[Klasifikasi SBU]"}
+
+Dalam rangka mengikuti pengadaan pekerjaan:
+"${doc.projectName}"
+Yang diselenggarakan oleh: ${doc.clientName || "[PPK/Panitia Pengadaan]"}
 
 Dengan ini menyatakan bahwa:
 
-1. Badan usaha yang kami wakili tidak dalam pengawasan pengadilan
-2. Kegiatan usaha badan usaha tidak sedang dihentikan
-3. Badan usaha tidak sedang menjalani sanksi pidana
-4. Badan usaha dan pengurus tidak dalam daftar hitam
-5. Data-data yang disampaikan adalah benar dan dapat dipertanggungjawabkan
+1. Badan usaha yang saya wakili TIDAK SEDANG dalam proses pengawasan pengadilan 
+   atas permohonan pailit atau kebangkrutan.
 
-Apabila dikemudian hari ditemui bahwa pernyataan ini tidak benar, kami 
-bersedia dituntut sesuai peraturan yang berlaku.
+2. Kegiatan usaha badan usaha TIDAK SEDANG dihentikan, dibekukan, atau dicabut 
+   izin usahanya oleh pihak berwenang.
 
-Demikian surat pernyataan ini dibuat dengan sebenarnya.
+3. Badan usaha dan jajaran direksi/pengurus TIDAK SEDANG menjalani sanksi 
+   pidana berupa hukuman penjara yang memengaruhi operasional perusahaan.
+
+4. Badan usaha dan seluruh pengurus TIDAK MASUK dalam Daftar Hitam (Blacklist) 
+   yang dikelola oleh LKPP (Lembaga Kebijakan Pengadaan Barang/Jasa Pemerintah).
+
+5. Badan usaha TIDAK SEDANG memiliki pertentangan kepentingan (conflict of interest) 
+   dalam paket pekerjaan yang diikuti ini.
+
+6. Data, dokumen, dan informasi yang kami sampaikan dalam dokumen penawaran 
+   adalah BENAR, LENGKAP, dan DAPAT DIPERTANGGUNGJAWABKAN.
+
+7. Apabila dikemudian hari ditemukan bahwa pernyataan ini TIDAK BENAR, kami 
+   bersedia:
+   a. Dikenai sanksi sesuai peraturan yang berlaku
+   b. Didaftar-hitamkan selama 2 (dua) tahun dalam pengadaan pemerintah
+   c. Dituntut secara hukum atas pemalsuan dokumen
+
+Demikian surat pernyataan ini dibuat dengan sebenarnya, di atas materai, 
+untuk digunakan sebagaimana mestinya.
+
+${doc.projectLocation || "[Kota]"}, ${today}
+
+Yang membuat pernyataan,
+${doc.companyName || "[Nama Perusahaan]"}
+
+
+Materai Rp 10.000,-
+
+
+${doc.directorName || "[Nama Direktur]"}
+Direktur
+
+Mengetahui & Menyetujui,
+[Jabatan yang berwenang]
+
+_______________________
+[Nama & Jabatan]
 `,
   };
 
-  return templates[section] || `\n[Isi dokumen ${section} akan dilengkapi sesuai kebutuhan proyek]\n`;
+  return templates[section] || `\n[Isi dokumen ${section} akan dilengkapi sesuai kebutuhan proyek — hubungi tim DokumenTender.com untuk pendampingan]\n`;
 }

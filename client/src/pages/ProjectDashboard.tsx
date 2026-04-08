@@ -24,7 +24,12 @@ import {
   TrendingUp,
   LayoutDashboard,
   Activity,
-  FileText
+  FileText,
+  History,
+  Flag,
+  Wrench,
+  AlertTriangle,
+  ArrowRight
 } from "lucide-react";
 import type { Project, ProjectUpdate, UserProfile } from "@shared/schema";
 
@@ -47,6 +52,7 @@ export default function ProjectDashboard() {
   const { toast } = useToast();
   const [showCreateDialog, setShowCreateDialog] = useState(false);
   const [showUpdateDialog, setShowUpdateDialog] = useState(false);
+  const [showHistoryDialog, setShowHistoryDialog] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   
   const [newProject, setNewProject] = useState({
@@ -413,6 +419,18 @@ export default function ProjectDashboard() {
                       className="flex-1"
                       onClick={() => {
                         setSelectedProject(project);
+                        setShowHistoryDialog(true);
+                      }}
+                      data-testid={`button-history-${project.id}`}
+                    >
+                      <History className="w-4 h-4 mr-1" /> Riwayat
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="flex-1"
+                      onClick={() => {
+                        setSelectedProject(project);
                         setShowUpdateDialog(true);
                       }}
                       data-testid={`button-update-${project.id}`}
@@ -422,7 +440,6 @@ export default function ProjectDashboard() {
                     {project.status === "planning" && (
                       <Button
                         size="sm"
-                        className="flex-1"
                         onClick={() => updateProjectMutation.mutate({ id: project.id, data: { status: "ongoing" } })}
                         data-testid={`button-start-${project.id}`}
                       >
@@ -432,7 +449,6 @@ export default function ProjectDashboard() {
                     {project.status === "ongoing" && project.progress === 100 && (
                       <Button
                         size="sm"
-                        className="flex-1"
                         onClick={() => updateProjectMutation.mutate({ id: project.id, data: { status: "completed" } })}
                         data-testid={`button-complete-${project.id}`}
                       >
@@ -446,6 +462,115 @@ export default function ProjectDashboard() {
           </div>
         )}
       </main>
+
+      {/* History / Milestone Dialog */}
+      <Dialog open={showHistoryDialog} onOpenChange={setShowHistoryDialog}>
+        <DialogContent className="sm:max-w-[520px]">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <History className="w-5 h-5 text-primary" />
+              Riwayat & Milestone — {selectedProject?.name}
+            </DialogTitle>
+          </DialogHeader>
+          <div className="py-2">
+            {/* Project Info */}
+            {selectedProject && (
+              <div className="mb-4 p-3 rounded-xl bg-slate-50 border space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-muted-foreground">Progress</span>
+                  <span className="text-sm font-bold">{selectedProject.progress || 0}%</span>
+                </div>
+                <Progress value={selectedProject.progress || 0} className="h-2" />
+                <div className="flex gap-4 text-xs text-muted-foreground">
+                  {selectedProject.clientName && <span>👤 {selectedProject.clientName}</span>}
+                  {selectedProject.location && <span>📍 {selectedProject.location}</span>}
+                  {selectedProject.contractValue && <span>💰 {selectedProject.contractValue}</span>}
+                </div>
+              </div>
+            )}
+
+            {/* Updates Timeline */}
+            {projectUpdates.length === 0 ? (
+              <div className="text-center py-8">
+                <History className="w-10 h-10 mx-auto mb-2 text-muted-foreground opacity-40" />
+                <p className="text-sm text-muted-foreground">Belum ada update/riwayat untuk proyek ini.</p>
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  className="mt-3"
+                  onClick={() => { setShowHistoryDialog(false); setShowUpdateDialog(true); }}
+                >
+                  <Plus className="w-4 h-4 mr-1" /> Tambah Update Pertama
+                </Button>
+              </div>
+            ) : (
+              <div className="space-y-3 max-h-80 overflow-y-auto pr-1">
+                {projectUpdates
+                  .slice()
+                  .sort((a, b) => new Date(b.createdAt || "").getTime() - new Date(a.createdAt || "").getTime())
+                  .map((update, idx) => {
+                    const typeConfig: Record<string, { icon: any; color: string; label: string }> = {
+                      milestone: { icon: Flag, color: "text-amber-500 bg-amber-50", label: "Milestone" },
+                      issue: { icon: AlertTriangle, color: "text-red-500 bg-red-50", label: "Issue" },
+                      progress: { icon: Activity, color: "text-blue-500 bg-blue-50", label: "Progress" },
+                      expense: { icon: DollarSign, color: "text-green-500 bg-green-50", label: "Biaya" },
+                    };
+                    const tc = typeConfig[update.updateType || "progress"] || typeConfig.progress;
+                    const Icon = tc.icon;
+                    return (
+                      <div key={update.id} className="flex gap-3">
+                        <div className="flex flex-col items-center">
+                          <div className={`p-1.5 rounded-full ${tc.color} flex-shrink-0`}>
+                            <Icon className="w-3.5 h-3.5" />
+                          </div>
+                          {idx < projectUpdates.length - 1 && (
+                            <div className="w-0.5 flex-1 bg-slate-200 mt-1 min-h-[24px]" />
+                          )}
+                        </div>
+                        <div className="pb-3 flex-1 min-w-0">
+                          <div className="flex items-start justify-between gap-2">
+                            <div>
+                              <p className="text-sm font-semibold leading-tight">{update.title}</p>
+                              <Badge variant="secondary" className="text-[10px] h-4 px-1 mt-0.5">{tc.label}</Badge>
+                            </div>
+                            <span className="text-[10px] text-muted-foreground flex-shrink-0">
+                              {update.createdAt ? new Date(update.createdAt).toLocaleDateString('id-ID') : "-"}
+                            </span>
+                          </div>
+                          {update.description && (
+                            <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{update.description}</p>
+                          )}
+                          {update.progressDelta && update.progressDelta > 0 && (
+                            <p className="text-xs text-blue-600 mt-1 flex items-center gap-1">
+                              <TrendingUp className="w-3 h-3" /> +{update.progressDelta}% progress
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+              </div>
+            )}
+          </div>
+          <DialogFooter>
+            <Button 
+              variant="outline" 
+              size="sm"
+              onClick={() => { setShowHistoryDialog(false); setShowUpdateDialog(true); }}
+              data-testid="button-add-update-from-history"
+            >
+              <Plus className="w-4 h-4 mr-1" /> Tambah Update
+            </Button>
+            <Button 
+              size="sm"
+              onClick={() => setShowHistoryDialog(false)}
+              data-testid="button-close-history"
+            >
+              Tutup
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       <Dialog open={showUpdateDialog} onOpenChange={setShowUpdateDialog}>
         <DialogContent>

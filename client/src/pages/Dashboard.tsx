@@ -1,12 +1,20 @@
+import { useState } from "react";
 import { useAuth } from "@/hooks/use-auth";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 import { NotificationCenter } from "@/components/NotificationCenter";
 import { SmartSearch } from "@/components/SmartSearch";
 import { ActivityTimeline } from "@/components/ActivityTimeline";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import { 
   FileText, 
   Shield, 
@@ -44,10 +52,12 @@ import {
   Clock,
   Search,
   Loader2,
-  BookMarked
+  BookMarked,
+  Zap,
+  Activity
 } from "lucide-react";
 import { Link, useLocation } from "wouter";
-import type { Opportunity, Product, UserProfile } from "@shared/schema";
+import type { Opportunity, Product, UserProfile, Project, TenderDocument } from "@shared/schema";
 
 const moduleLinks: Record<string, string> = {
   "Legalitas": "/tender-generator",
@@ -189,6 +199,15 @@ const stakeholderLabels: Record<string, string> = {
 
 export default function Dashboard() {
   const { user, logout, isLoading: authLoading } = useAuth();
+  const { toast } = useToast();
+  const [ajukanOpen, setAjukanOpen] = useState(false);
+  const [ajukanForm, setAjukanForm] = useState({
+    layanan: "",
+    name: "",
+    description: "",
+    location: "",
+    budget: "",
+  });
 
   const { data: profile } = useQuery<UserProfile | null>({
     queryKey: ["/api/profile"],
@@ -202,6 +221,43 @@ export default function Dashboard() {
   const { data: products = [] } = useQuery<Product[]>({
     queryKey: ["/api/products"],
   });
+
+  const { data: projects = [] } = useQuery<Project[]>({
+    queryKey: ["/api/projects"],
+  });
+
+  const { data: tenderDocs = [] } = useQuery<TenderDocument[]>({
+    queryKey: ["/api/tender-documents"],
+  });
+
+  const createProjectMutation = useMutation({
+    mutationFn: async (data: { name: string; description: string; location: string; budget: string; status: string }) => {
+      return apiRequest("POST", "/api/projects", data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/projects"] });
+      toast({ title: "Berhasil!", description: "Layanan berhasil diajukan. Tim kami akan segera menghubungi Anda." });
+      setAjukanOpen(false);
+      setAjukanForm({ layanan: "", name: "", description: "", location: "", budget: "" });
+    },
+    onError: () => {
+      toast({ title: "Gagal", description: "Terjadi kesalahan. Silakan coba lagi.", variant: "destructive" });
+    },
+  });
+
+  const handleAjukanSubmit = () => {
+    if (!ajukanForm.layanan || !ajukanForm.name) {
+      toast({ title: "Mohon lengkapi form", description: "Jenis layanan dan nama wajib diisi.", variant: "destructive" });
+      return;
+    }
+    createProjectMutation.mutate({
+      name: `[${ajukanForm.layanan}] ${ajukanForm.name}`,
+      description: ajukanForm.description || `Pengajuan layanan ${ajukanForm.layanan}`,
+      location: ajukanForm.location || "",
+      budget: ajukanForm.budget || "",
+      status: "planning",
+    });
+  };
 
   if (authLoading) {
     return (
@@ -217,6 +273,9 @@ export default function Dashboard() {
   const quickAccessModules = modulesByStakeholder[stakeholderType] || defaultModules;
   const welcomeMessage = welcomeMessages[stakeholderType] || "Kelola bisnis konstruksi Anda dalam satu platform terintegrasi";
   const quickActions = quickActionsByStakeholder[stakeholderType] || defaultQuickActions;
+
+  const ongoingProjects = projects.filter((p: Project) => p.status === "ongoing");
+  const activeDeadlines = projects.filter((p: Project) => p.status === "planning" || p.status === "ongoing").length;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900">
@@ -410,6 +469,9 @@ export default function Dashboard() {
                 <CardTitle className="flex items-center gap-2">
                   <ClipboardList className="w-5 h-5 text-primary" />
                   Case Tracker — Status Pengurusan
+                  {projects.length > 0 && (
+                    <Badge className="bg-primary/10 text-primary border-0 text-xs ml-1">{projects.length} Aktif</Badge>
+                  )}
                 </CardTitle>
                 <Link href="/agent-hub">
                   <Button variant="ghost" size="sm" data-testid="button-view-all-opportunities">
@@ -418,67 +480,143 @@ export default function Dashboard() {
                 </Link>
               </CardHeader>
               <CardContent>
-                <div className="space-y-3">
-                  {[
-                    { 
-                      id: "SBU-2025-001", label: "SBU Kontraktor Gred B", service: "Sertifikasi SBU",
-                      status: "Proses LPJK", statusColor: "bg-blue-100 text-blue-700", 
-                      icon: Award, iconColor: "text-amber-500", progress: 65,
-                      note: "Sedang verifikasi asosiasi, estimasi selesai 7 hari"
-                    },
-                    { 
-                      id: "ISO-2025-002", label: "ISO 9001:2015 Sertifikasi", service: "ISO & SMK3",
-                      status: "Review Dokumen", statusColor: "bg-amber-100 text-amber-700", 
-                      icon: Shield, iconColor: "text-indigo-500", progress: 40,
-                      note: "14 klausul diverifikasi, 3 klausul perlu revisi"
-                    },
-                    { 
-                      id: "TDR-2025-003", label: "Tender Jalan Tol Ruas B", service: "Dokumen Tender",
-                      status: "Siap Submit", statusColor: "bg-green-100 text-green-700", 
-                      icon: FileText, iconColor: "text-green-600", progress: 90,
-                      note: "Checklist 98% lengkap, deadline submit 3 hari lagi"
-                    },
-                    { 
-                      id: "SKK-2025-004", label: "SKK Tenaga Ahli Sipil Madya", service: "Sertifikasi SKK",
-                      status: "Menunggu Asesmen", statusColor: "bg-purple-100 text-purple-700", 
-                      icon: GraduationCap, iconColor: "text-purple-600", progress: 75,
-                      note: "Jadwal uji kompetensi: 15 Jan 2026"
-                    },
-                  ].map((c) => {
-                    const Icon = c.icon;
-                    return (
-                      <div key={c.id} className="p-4 rounded-xl border bg-white hover:shadow-md transition-shadow" data-testid={`card-case-${c.id}`}>
+                {projects.length === 0 && tenderDocs.length === 0 ? (
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-2 p-2.5 rounded-lg bg-amber-50 border border-amber-200 mb-3">
+                      <Zap className="w-4 h-4 text-amber-500 flex-shrink-0" />
+                      <p className="text-xs text-amber-700">Data contoh — Ajukan layanan pertama Anda untuk mulai tracking</p>
+                    </div>
+                    {[
+                      { 
+                        id: "SBU-2025-001", label: "SBU Kontraktor Gred B", service: "Sertifikasi SBU",
+                        status: "Proses LPJK", statusColor: "bg-blue-100 text-blue-700", 
+                        icon: Award, iconColor: "text-amber-500", progress: 65,
+                        note: "Sedang verifikasi asosiasi, estimasi selesai 7 hari"
+                      },
+                      { 
+                        id: "ISO-2025-002", label: "ISO 9001:2015 Sertifikasi", service: "ISO & SMK3",
+                        status: "Review Dokumen", statusColor: "bg-amber-100 text-amber-700", 
+                        icon: Shield, iconColor: "text-indigo-500", progress: 40,
+                        note: "14 klausul diverifikasi, 3 klausul perlu revisi"
+                      },
+                      { 
+                        id: "TDR-2025-003", label: "Tender Jalan Tol Ruas B", service: "Dokumen Tender",
+                        status: "Siap Submit", statusColor: "bg-green-100 text-green-700", 
+                        icon: FileText, iconColor: "text-green-600", progress: 90,
+                        note: "Checklist 98% lengkap, deadline submit 3 hari lagi"
+                      },
+                      { 
+                        id: "SKK-2025-004", label: "SKK Tenaga Ahli Sipil Madya", service: "Sertifikasi SKK",
+                        status: "Menunggu Asesmen", statusColor: "bg-purple-100 text-purple-700", 
+                        icon: GraduationCap, iconColor: "text-purple-600", progress: 75,
+                        note: "Jadwal uji kompetensi: 15 Jan 2026"
+                      },
+                    ].map((c) => {
+                      const Icon = c.icon;
+                      return (
+                        <div key={c.id} className="p-4 rounded-xl border bg-white hover:shadow-md transition-shadow opacity-70" data-testid={`card-case-${c.id}`}>
+                          <div className="flex items-start gap-3">
+                            <div className={`p-2 rounded-lg bg-slate-50 flex-shrink-0 ${c.iconColor}`}>
+                              <Icon className="w-5 h-5" />
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center justify-between gap-2 mb-1">
+                                <div className="flex items-center gap-2 min-w-0">
+                                  <span className="text-xs text-slate-400 font-mono">{c.id}</span>
+                                  <h4 className="font-semibold text-sm truncate">{c.label}</h4>
+                                </div>
+                                <Badge className={`text-xs flex-shrink-0 ${c.statusColor} border-0`}>{c.status}</Badge>
+                              </div>
+                              <p className="text-xs text-muted-foreground mb-2">{c.note}</p>
+                              <div className="flex items-center gap-2">
+                                <div className="flex-1 bg-slate-100 rounded-full h-1.5">
+                                  <div className="bg-primary rounded-full h-1.5 transition-all" style={{ width: `${c.progress}%` }} />
+                                </div>
+                                <span className="text-xs text-slate-500 flex-shrink-0">{c.progress}%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {projects.slice(0, 3).map((proj: Project) => {
+                      const statusMap: Record<string, { label: string; color: string }> = {
+                        planning: { label: "Perencanaan", color: "bg-amber-100 text-amber-700" },
+                        ongoing: { label: "Berjalan", color: "bg-blue-100 text-blue-700" },
+                        completed: { label: "Selesai", color: "bg-green-100 text-green-700" },
+                        cancelled: { label: "Dibatalkan", color: "bg-red-100 text-red-700" },
+                      };
+                      const statusInfo = statusMap[proj.status] || { label: proj.status, color: "bg-slate-100 text-slate-700" };
+                      const progress = proj.progress ?? (proj.status === "completed" ? 100 : proj.status === "ongoing" ? 50 : 10);
+                      return (
+                        <div key={proj.id} className="p-4 rounded-xl border bg-white hover:shadow-md transition-shadow" data-testid={`card-case-${proj.id}`}>
+                          <div className="flex items-start gap-3">
+                            <div className="p-2 rounded-lg bg-slate-50 flex-shrink-0 text-orange-600">
+                              <FolderOpen className="w-5 h-5" />
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center justify-between gap-2 mb-1">
+                                <div className="flex items-center gap-2 min-w-0">
+                                  <span className="text-xs text-slate-400 font-mono">PRJ-{String(proj.id).padStart(4, "0")}</span>
+                                  <h4 className="font-semibold text-sm truncate">{proj.name}</h4>
+                                </div>
+                                <Badge className={`text-xs flex-shrink-0 ${statusInfo.color} border-0`}>{statusInfo.label}</Badge>
+                              </div>
+                              <p className="text-xs text-muted-foreground mb-2">{proj.description || proj.location || "Proyek aktif"}</p>
+                              <div className="flex items-center gap-2">
+                                <div className="flex-1 bg-slate-100 rounded-full h-1.5">
+                                  <div className="bg-primary rounded-full h-1.5 transition-all" style={{ width: `${progress}%` }} />
+                                </div>
+                                <span className="text-xs text-slate-500 flex-shrink-0">{progress}%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                    {tenderDocs.slice(0, 2).map((doc: TenderDocument) => (
+                      <div key={`td-${doc.id}`} className="p-4 rounded-xl border bg-white hover:shadow-md transition-shadow" data-testid={`card-case-td-${doc.id}`}>
                         <div className="flex items-start gap-3">
-                          <div className={`p-2 rounded-lg bg-slate-50 flex-shrink-0 ${c.iconColor}`}>
-                            <Icon className="w-5 h-5" />
+                          <div className="p-2 rounded-lg bg-slate-50 flex-shrink-0 text-green-600">
+                            <FileText className="w-5 h-5" />
                           </div>
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between gap-2 mb-1">
                               <div className="flex items-center gap-2 min-w-0">
-                                <span className="text-xs text-slate-400 font-mono">{c.id}</span>
-                                <h4 className="font-semibold text-sm truncate">{c.label}</h4>
+                                <span className="text-xs text-slate-400 font-mono">TDR-{String(doc.id).padStart(4, "0")}</span>
+                                <h4 className="font-semibold text-sm truncate">{doc.projectName}</h4>
                               </div>
-                              <Badge className={`text-xs flex-shrink-0 ${c.statusColor} border-0`}>{c.status}</Badge>
+                              <Badge className="text-xs flex-shrink-0 bg-green-100 text-green-700 border-0">
+                                {doc.status === "generated" ? "Selesai" : "Draft"}
+                              </Badge>
                             </div>
-                            <p className="text-xs text-muted-foreground mb-2">{c.note}</p>
+                            <p className="text-xs text-muted-foreground mb-2">Dokumen Tender · {doc.projectLocation || doc.companyName || "Penawaran"}</p>
                             <div className="flex items-center gap-2">
                               <div className="flex-1 bg-slate-100 rounded-full h-1.5">
-                                <div className="bg-primary rounded-full h-1.5 transition-all" style={{ width: `${c.progress}%` }} />
+                                <div className="bg-green-500 rounded-full h-1.5 transition-all" style={{ width: doc.status === "generated" ? "100%" : "30%" }} />
                               </div>
-                              <span className="text-xs text-slate-500 flex-shrink-0">{c.progress}%</span>
+                              <span className="text-xs text-slate-500 flex-shrink-0">{doc.status === "generated" ? "100%" : "30%"}</span>
                             </div>
                           </div>
                         </div>
                       </div>
-                    );
-                  })}
-                </div>
-                <div className="mt-4 pt-4 border-t flex justify-center">
-                  <Link href="/agent-hub">
-                    <Button variant="outline" size="sm" className="gap-2 text-xs" data-testid="button-add-opportunity">
-                      <Plus className="w-3.5 h-3.5" /> Ajukan Layanan Baru
-                    </Button>
-                  </Link>
+                    ))}
+                  </div>
+                )}
+                <div className="mt-4 pt-4 border-t flex justify-center gap-3">
+                  <Button variant="outline" size="sm" className="gap-2 text-xs" data-testid="button-add-opportunity" onClick={() => setAjukanOpen(true)}>
+                    <Plus className="w-3.5 h-3.5" /> Ajukan Layanan Baru
+                  </Button>
+                  {projects.length > 0 && (
+                    <Link href="/projects">
+                      <Button variant="ghost" size="sm" className="text-xs" data-testid="button-view-all-projects">
+                        Lihat Semua <ChevronRight className="w-3.5 h-3.5 ml-1" />
+                      </Button>
+                    </Link>
+                  )}
                 </div>
               </CardContent>
             </Card>
@@ -562,10 +700,26 @@ export default function Dashboard() {
               </CardHeader>
               <CardContent className="space-y-3">
                 {[
-                  { label: "Case Aktif", value: "4", color: "bg-blue-50 text-blue-700", icon: ClipboardList },
-                  { label: "Sertifikat Berlaku", value: "3", color: "bg-green-50 text-green-700", icon: CheckCircle2 },
-                  { label: "Deadline < 30 Hari", value: "1", color: "bg-red-50 text-red-700", icon: AlertTriangle },
-                  { label: "Status Profil", value: profile ? "Lengkap" : "Belum", color: "bg-purple-50 text-purple-700", icon: UserCheck },
+                  { 
+                    label: "Case Aktif", 
+                    value: projects.length > 0 ? String(projects.filter((p: Project) => p.status === "ongoing" || p.status === "planning").length) : "4*", 
+                    color: "bg-blue-50 text-blue-700", icon: ClipboardList 
+                  },
+                  { 
+                    label: "Dok. Tender Dibuat", 
+                    value: tenderDocs.length > 0 ? String(tenderDocs.length) : "3*", 
+                    color: "bg-green-50 text-green-700", icon: CheckCircle2 
+                  },
+                  { 
+                    label: "Proyek Selesai", 
+                    value: projects.length > 0 ? String(projects.filter((p: Project) => p.status === "completed").length) : "1*", 
+                    color: "bg-amber-50 text-amber-700", icon: AlertTriangle 
+                  },
+                  { 
+                    label: "Status Profil", 
+                    value: profile?.companyName ? "Lengkap" : "Belum", 
+                    color: "bg-purple-50 text-purple-700", icon: UserCheck 
+                  },
                 ].map((stat, i) => {
                   const Icon = stat.icon;
                   return (
@@ -578,6 +732,9 @@ export default function Dashboard() {
                     </div>
                   );
                 })}
+                {projects.length === 0 && (
+                  <p className="text-[10px] text-slate-400 text-center">* Data contoh — ajukan layanan untuk data real</p>
+                )}
               </CardContent>
             </Card>
 
@@ -641,6 +798,95 @@ export default function Dashboard() {
           <ActivityTimeline limit={5} />
         </div>
       </main>
+
+      {/* Dialog Ajukan Layanan Baru */}
+      <Dialog open={ajukanOpen} onOpenChange={setAjukanOpen}>
+        <DialogContent className="sm:max-w-[480px]">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Zap className="w-5 h-5 text-primary" />
+              Ajukan Layanan Baru
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 py-2">
+            <div className="space-y-1.5">
+              <Label htmlFor="ajukan-layanan">Jenis Layanan <span className="text-red-500">*</span></Label>
+              <Select value={ajukanForm.layanan} onValueChange={(v) => setAjukanForm(f => ({ ...f, layanan: v }))}>
+                <SelectTrigger id="ajukan-layanan" data-testid="select-layanan-type">
+                  <SelectValue placeholder="Pilih jenis layanan..." />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="SBU">Sertifikasi SBU (Badan Usaha)</SelectItem>
+                  <SelectItem value="SKK">Sertifikasi SKK (Tenaga Ahli)</SelectItem>
+                  <SelectItem value="ISO">Sertifikasi ISO / SMK3</SelectItem>
+                  <SelectItem value="Tender">Persiapan Dokumen Tender</SelectItem>
+                  <SelectItem value="Legalitas">Legalitas (PT/CV/NIB/KBLI)</SelectItem>
+                  <SelectItem value="Perizinan">Perizinan (SIUJK/OSS)</SelectItem>
+                  <SelectItem value="Proyek">Dokumen Proyek (Kontrak/BA)</SelectItem>
+                  <SelectItem value="Konsultasi">Konsultasi Umum</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="ajukan-name">Nama / Judul Pengajuan <span className="text-red-500">*</span></Label>
+              <Input
+                id="ajukan-name"
+                placeholder="Contoh: SBU Gred B — PT Maju Jaya Konstruksi"
+                value={ajukanForm.name}
+                onChange={(e) => setAjukanForm(f => ({ ...f, name: e.target.value }))}
+                data-testid="input-ajukan-name"
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="ajukan-location">Kota / Lokasi</Label>
+              <Input
+                id="ajukan-location"
+                placeholder="Contoh: Jakarta, Surabaya, Medan..."
+                value={ajukanForm.location}
+                onChange={(e) => setAjukanForm(f => ({ ...f, location: e.target.value }))}
+                data-testid="input-ajukan-location"
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="ajukan-desc">Keterangan Tambahan</Label>
+              <Textarea
+                id="ajukan-desc"
+                placeholder="Jelaskan kebutuhan Anda secara singkat..."
+                rows={3}
+                value={ajukanForm.description}
+                onChange={(e) => setAjukanForm(f => ({ ...f, description: e.target.value }))}
+                data-testid="input-ajukan-desc"
+              />
+            </div>
+            <div className="p-3 rounded-xl bg-amber-50 border border-amber-200">
+              <p className="text-xs text-amber-700 flex items-start gap-2">
+                <Activity className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" />
+                Tim DokumenTender.com akan menghubungi Anda dalam 1×24 jam untuk konfirmasi dan estimasi biaya & waktu penyelesaian.
+              </p>
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setAjukanOpen(false)} data-testid="button-cancel-ajukan">
+              Batal
+            </Button>
+            <Button
+              onClick={handleAjukanSubmit}
+              disabled={createProjectMutation.isPending}
+              data-testid="button-submit-ajukan"
+            >
+              {createProjectMutation.isPending ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" /> Memproses...
+                </>
+              ) : (
+                <>
+                  <Zap className="w-4 h-4 mr-2" /> Ajukan Sekarang
+                </>
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

@@ -23,8 +23,12 @@ import {
   PieChart,
   ArrowUpRight,
   ArrowDownRight,
-  Calendar
+  Calendar,
+  BarChart3
 } from "lucide-react";
+import {
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend
+} from "recharts";
 import type { Transaction, Project, UserProfile } from "@shared/schema";
 
 const incomeCategories = [
@@ -152,6 +156,44 @@ export default function FinancialModule() {
     });
     return Array.from(monthSet).sort().reverse();
   }, [transactions]);
+
+  const monthlyChartData = useMemo(() => {
+    if (transactions.length === 0) {
+      const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun"];
+      return months.map((m, i) => ({
+        bulan: m,
+        pemasukan: Math.floor(Math.random() * 200 + 100) * 1_000_000,
+        pengeluaran: Math.floor(Math.random() * 150 + 80) * 1_000_000,
+        _sample: true,
+      }));
+    }
+    const monthMap: Record<string, { pemasukan: number; pengeluaran: number }> = {};
+    transactions.forEach(t => {
+      const d = new Date(t.date || t.createdAt || "");
+      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      const label = d.toLocaleDateString('id-ID', { month: 'short', year: '2-digit' });
+      if (!monthMap[key]) monthMap[key] = { pemasukan: 0, pengeluaran: 0 };
+      if (t.type === "income") monthMap[key].pemasukan += t.amount || 0;
+      else monthMap[key].pengeluaran += t.amount || 0;
+    });
+    return Object.entries(monthMap)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .slice(-6)
+      .map(([key, data]) => {
+        const d = new Date(key + "-01");
+        return {
+          bulan: d.toLocaleDateString('id-ID', { month: 'short', year: '2-digit' }),
+          ...data,
+          _sample: false,
+        };
+      });
+  }, [transactions]);
+
+  const formatChartValue = (value: number) => {
+    if (value >= 1_000_000_000) return `${(value / 1_000_000_000).toFixed(1)}M`;
+    if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(0)}jt`;
+    return `${(value / 1000).toFixed(0)}rb`;
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -360,6 +402,39 @@ export default function FinancialModule() {
             </CardContent>
           </Card>
         </div>
+
+        {/* Monthly Cash Flow Chart */}
+        <Card>
+          <CardHeader className="pb-3">
+            <div className="flex items-center justify-between">
+              <CardTitle className="flex items-center gap-2 text-base">
+                <BarChart3 className="w-5 h-5 text-primary" />
+                Cash Flow Bulanan
+              </CardTitle>
+              {monthlyChartData[0]?._sample && (
+                <Badge variant="secondary" className="text-xs">Data contoh</Badge>
+              )}
+            </div>
+          </CardHeader>
+          <CardContent>
+            <div className="h-52">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={monthlyChartData} barGap={4}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                  <XAxis dataKey="bulan" tick={{ fontSize: 11 }} />
+                  <YAxis tickFormatter={formatChartValue} tick={{ fontSize: 11 }} width={48} />
+                  <Tooltip
+                    formatter={(value: number) => formatCurrency(value)}
+                    labelStyle={{ fontWeight: "bold" }}
+                  />
+                  <Legend wrapperStyle={{ fontSize: 12 }} />
+                  <Bar dataKey="pemasukan" name="Pemasukan" fill="#22c55e" radius={[3, 3, 0, 0]} />
+                  <Bar dataKey="pengeluaran" name="Pengeluaran" fill="#ef4444" radius={[3, 3, 0, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </CardContent>
+        </Card>
 
         <Tabs defaultValue="all" className="space-y-4">
           <TabsList>
