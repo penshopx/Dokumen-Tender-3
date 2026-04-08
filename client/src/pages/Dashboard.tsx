@@ -281,48 +281,54 @@ export default function Dashboard() {
           </Card>
         )}
 
-        <Card className="mb-8 overflow-hidden border-0 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600">
-          <CardContent className="p-6">
+        {/* OpenClaw Agent Hub Banner */}
+        <Card className="mb-6 overflow-hidden border-0 bg-slate-900 relative">
+          <div className="absolute inset-0 opacity-5" style={{ backgroundImage: "radial-gradient(#f59e0b 1px, transparent 1px)", backgroundSize: "20px 20px" }} />
+          <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl" />
+          <CardContent className="p-6 relative z-10">
             <div className="flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center">
-                  <Sparkles className="w-8 h-8 text-white" />
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-xl shadow-orange-900/30">
+                  <BarChart3 className="w-7 h-7 text-white" />
                 </div>
                 <div className="text-white">
                   <h3 className="text-xl font-bold flex items-center gap-2">
-                    AI Assistant
-                    <Badge className="bg-white/20 text-white border-white/30">NEW</Badge>
+                    OpenClaw Agent Hub
+                    <Badge className="bg-amber-500 text-slate-900 border-0 text-xs">AI ENGINE</Badge>
                   </h3>
-                  <p className="text-white/80 text-sm mt-1">
-                    Chat dengan AI untuk bantuan dokumen tender, analisis proyek, dan konsultasi konstruksi
+                  <p className="text-slate-400 text-sm mt-1">
+                    Multi-Agent AI: Orchestrator + Agen Legalitas, Tender, Proyek & Keuangan
                   </p>
                 </div>
               </div>
               <div className="flex flex-col sm:flex-row gap-3">
+                <Link href="/agent-hub">
+                  <Button 
+                    className="bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold px-6 shadow-lg shadow-amber-900/20"
+                    data-testid="button-open-agent-hub"
+                  >
+                    <Sparkles className="w-4 h-4 mr-2" />
+                    Buka Agent Hub
+                  </Button>
+                </Link>
                 <Link href="/ai-chat">
                   <Button 
-                    className="bg-white text-indigo-600 hover:bg-white/90 font-semibold px-6"
+                    variant="outline"
+                    className="border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white"
                     data-testid="button-open-chat"
                   >
                     <MessageSquare className="w-4 h-4 mr-2" />
-                    Buka AI Chat
+                    AI Chat
                   </Button>
                 </Link>
               </div>
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
-              <Badge variant="secondary" className="bg-white/10 text-white border-white/20">
-                Voice Transcription
-              </Badge>
-              <Badge variant="secondary" className="bg-white/10 text-white border-white/20">
-                Image Generation
-              </Badge>
-              <Badge variant="secondary" className="bg-white/10 text-white border-white/20">
-                Deep Research
-              </Badge>
-              <Badge variant="secondary" className="bg-white/10 text-white border-white/20">
-                Product Photoshoot
-              </Badge>
+              {["Agen Legalitas & SBU", "Agen Tender & Dokumen", "Agen Monitor Proyek", "Agen RAB & Pajak"].map((tag) => (
+                <Badge key={tag} variant="secondary" className="bg-white/5 text-slate-400 border-slate-700/50 text-xs">
+                  {tag}
+                </Badge>
+              ))}
             </div>
           </CardContent>
         </Card>

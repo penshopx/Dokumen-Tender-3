@@ -2,13 +2,15 @@ import {
   FileText, Shield, LayoutDashboard, HardHat, DollarSign, Recycle,
   BookOpen, Users, Building, Building2, ShoppingBasket, ShieldCheck, PieChart,
   UserCheck, Truck, Wallet, Leaf, CheckCircle, Mail, Phone, MapPin,
-  ChevronRight, ArrowRight, LucideIcon
+  ChevronRight, ArrowRight, LucideIcon, Cpu, Network, Bot, Sparkles, Zap
 } from "lucide-react";
 import { Link as ScrollLink } from "react-scroll";
+import { Link } from "wouter";
 import { Navbar } from "@/components/Navbar";
 import { FeatureCard } from "@/components/FeatureCard";
 import { ContactForm } from "@/components/ContactForm";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { motion } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
@@ -86,12 +88,18 @@ export default function LandingPage() {
               </div>
             ) : (
               <>
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/20 border border-accent/30 text-accent font-semibold text-sm backdrop-blur-sm">
-                  <span className="relative flex h-3 w-3">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-3 w-3 bg-accent"></span>
-                  </span>
-                  {hero?.badge || "Platform Konstruksi Terpadu #1 di Indonesia"}
+                <div className="flex flex-wrap gap-2">
+                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/20 border border-accent/30 text-accent font-semibold text-sm backdrop-blur-sm">
+                    <span className="relative flex h-3 w-3">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-3 w-3 bg-accent"></span>
+                    </span>
+                    {hero?.badge || "Platform Konstruksi Terpadu #1 di Indonesia"}
+                  </div>
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-300 font-semibold text-xs backdrop-blur-sm">
+                    <Cpu className="w-3 h-3" />
+                    Powered by OpenClaw AI
+                  </div>
                 </div>
                 
                 <h1 className="font-extrabold leading-tight text-white drop-shadow-sm">
@@ -109,11 +117,12 @@ export default function LandingPage() {
                       {hero?.primaryButtonText || "Jelajahi Ekosistem"} <ArrowRight className="ml-2 w-5 h-5" />
                     </Button>
                   </ScrollLink>
-                  <ScrollLink to="tentang" smooth={true} offset={-100}>
-                    <Button variant="outline" size="lg" className="border-white/30 hover:bg-white/10 text-white h-12">
-                      {hero?.secondaryButtonText || "Pelajari Lebih Lanjut"}
+                  <Link href="/agent-hub">
+                    <Button variant="outline" size="lg" className="border-amber-400/50 hover:bg-amber-500/10 text-amber-300 hover:text-amber-200 h-12 gap-2">
+                      <Cpu className="w-4 h-4" />
+                      Coba OpenClaw AI
                     </Button>
-                  </ScrollLink>
+                  </Link>
                 </div>
               </>
             )}
@@ -163,6 +172,124 @@ export default function LandingPage() {
                 <span className="text-xs font-medium text-slate-600 whitespace-nowrap">{item.label}</span>
               </ScrollLink>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* OpenClaw AI Engine Section */}
+      <section className="py-16 bg-slate-900 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-5" style={{ backgroundImage: "radial-gradient(#f59e0b 1px, transparent 1px)", backgroundSize: "24px 24px" }} />
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl" />
+        
+        <div className="container relative z-10">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left: Description */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7 }}
+              viewport={{ once: true }}
+              className="space-y-6"
+            >
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold">
+                <Cpu className="w-3.5 h-3.5" />
+                AI Execution Engine
+              </div>
+              <h2 className="text-white text-3xl md:text-4xl font-extrabold leading-tight">
+                Ditenagai oleh <span className="text-amber-400">OpenClaw</span> —<br/>
+                Multi-Agent AI System
+              </h2>
+              <p className="text-slate-400 text-lg leading-relaxed">
+                OpenClaw adalah execution engine berbasis OpenAI Agents SDK yang menggerakkan agen-agen AI spesialis di DokumenTender. Setiap tugas dianalisis oleh Orchestrator, lalu didelegasikan ke agen yang tepat.
+              </p>
+              <div className="grid grid-cols-2 gap-4">
+                {[
+                  { icon: Network, title: "Orchestrator", desc: "Koordinasi & delegasi tugas" },
+                  { icon: Shield, title: "Agen Legalitas", desc: "Perizinan & SBU otomatis" },
+                  { icon: FileText, title: "Agen Tender", desc: "Generate dokumen tender" },
+                  { icon: DollarSign, title: "Agen Keuangan", desc: "RAB & kalkulasi pajak" },
+                ].map((item, idx) => {
+                  const Icon = item.icon;
+                  return (
+                    <div key={idx} className="flex items-start gap-3 bg-slate-800/50 border border-slate-700/50 rounded-xl p-3">
+                      <div className="p-1.5 bg-amber-500/10 rounded-lg">
+                        <Icon className="w-4 h-4 text-amber-400" />
+                      </div>
+                      <div>
+                        <p className="text-white text-sm font-semibold">{item.title}</p>
+                        <p className="text-slate-500 text-xs">{item.desc}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+              <Link href="/agent-hub">
+                <Button className="bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold px-6 h-11 shadow-lg shadow-amber-900/30" data-testid="button-open-agent-hub">
+                  <Cpu className="w-4 h-4 mr-2" />
+                  Buka Agent Hub OpenClaw
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </Link>
+            </motion.div>
+
+            {/* Right: Agent Flow Visualization */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+              viewport={{ once: true }}
+              className="relative"
+            >
+              <div className="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 backdrop-blur-sm">
+                <div className="flex items-center gap-3 mb-5 pb-4 border-b border-slate-700">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg">
+                    <Cpu className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <p className="text-white font-bold text-sm">OpenClaw Agent Hub</p>
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="text-xs text-emerald-400">4 Agen Aktif</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Simulated agent conversation */}
+                <div className="space-y-3 text-sm">
+                  <div className="flex items-start gap-3">
+                    <div className="w-7 h-7 rounded-lg bg-slate-600 flex items-center justify-center flex-shrink-0">
+                      <Network className="w-3.5 h-3.5 text-slate-300" />
+                    </div>
+                    <div className="bg-slate-700 rounded-xl rounded-tl-sm px-3 py-2 text-slate-300 text-xs max-w-xs">
+                      Permintaan diterima: "Bantu urus SBU Konstruksi Gred B"
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3 ml-4">
+                    <div className="w-6 h-6 rounded-lg bg-blue-900 border border-blue-700 flex items-center justify-center flex-shrink-0">
+                      <Shield className="w-3 h-3 text-blue-400" />
+                    </div>
+                    <div className="bg-blue-900/50 border border-blue-800 rounded-xl rounded-tl-sm px-3 py-2 text-blue-300 text-xs max-w-xs">
+                      <p className="font-semibold text-blue-200 mb-1">Agen Legalitas</p>
+                      Dokumen diperlukan: Akta PT, NPWP, Daftar SKK Tenaga Ahli, Laporan Keuangan 2 tahun...
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3 ml-4">
+                    <div className="w-6 h-6 rounded-lg bg-amber-900 border border-amber-700 flex items-center justify-center flex-shrink-0">
+                      <FileText className="w-3 h-3 text-amber-400" />
+                    </div>
+                    <div className="bg-amber-900/30 border border-amber-800/50 rounded-xl rounded-tl-sm px-3 py-2 text-amber-300 text-xs max-w-xs">
+                      <p className="font-semibold text-amber-200 mb-1">Agen Tender</p>
+                      Siap generate dokumen administrasi pengajuan SBU ke LPJK...
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs text-slate-500 pl-2 pt-1">
+                    <Zap className="w-3 h-3 text-amber-500" />
+                    Powered by OpenAI Agents SDK
+                  </div>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>

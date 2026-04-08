@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { Link as ScrollLink } from "react-scroll";
-import { Building2, Menu, X, Shield } from "lucide-react";
+import { Building2, Menu, X, Shield, Cpu } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 export function Navbar() {
@@ -63,6 +64,23 @@ export function Navbar() {
               {link.name}
             </ScrollLink>
           ))}
+          <Link href="/agent-hub">
+            <Button 
+              variant="outline"
+              size="sm"
+              className={cn(
+                "font-medium gap-1.5",
+                isScrolled 
+                  ? "border-amber-400/40 text-amber-600 hover:bg-amber-50" 
+                  : "border-amber-400/40 text-amber-300 bg-amber-500/10 hover:bg-amber-500/20"
+              )}
+              data-testid="button-agent-hub-navbar"
+            >
+              <Cpu className="w-3.5 h-3.5" />
+              OpenClaw AI
+              <Badge className="bg-amber-400 text-slate-900 text-[10px] h-3.5 px-1 ml-0.5">NEW</Badge>
+            </Button>
+          </Link>
           <Link href="/verify">
             <Button 
               variant="outline"
