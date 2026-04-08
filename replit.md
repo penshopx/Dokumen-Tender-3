@@ -25,6 +25,7 @@ DokumenTender.com adalah platform digital terpadu untuk layanan legalitas, periz
 - Landing page dengan informasi lengkap tentang modul platform (multi-sektor, bundling, 3-pilar sertifikasi)
 - Sistem autentikasi terintegrasi (Replit Auth)
 - Dashboard dinamis: case tracker real-time, statistik akun, modal "Ajukan Layanan Baru" (POST /api/projects)
+- **OSSRBAPage** (`/oss-rba`): Halaman lengkap OSS-RBA — 4 level risiko (Rendah/MR/MT/Tinggi) dengan persyaratan, tahapan, dokumen wajib per level; KBLI lookup (20 KBLI konstruksi terfilter); Checklist Interaktif dokumen dengan progress bar & salin clipboard; Alur OSS-RBA 6-langkah visual; Dasar hukum per level; akses publik & login
 - **ProjectDashboard**: Milestone/history dialog (timeline icon per update-type), tombol "Riwayat" per kartu proyek, update dialog — terhubung ke `/api/projects` dan `/api/project-updates`
 - **FinancialModule**: Bar chart bulanan (Recharts) pemasukan vs pengeluaran, fallback sample data 6 bulan
 - **AgentHub**: 11 agent OpenClaw dengan chat flows dan contoh prompt per spesialisasi

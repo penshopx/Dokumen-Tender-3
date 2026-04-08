@@ -17,6 +17,7 @@ import AIChat from "@/pages/AIChat";
 import Analytics from "@/pages/Analytics";
 import DocumentVerification from "@/pages/DocumentVerification";
 import AgentHub from "@/pages/AgentHub";
+import OSSRBAPage from "@/pages/OSSRBAPage";
 import NotFound from "@/pages/not-found";
 import { FloatingChatButton } from "@/components/FloatingChatButton";
 import { Chatbot } from "@/components/Chatbot";
@@ -62,6 +63,7 @@ function AuthenticatedRouter() {
         <Route path="/equipment" component={EquipmentRental} />
         <Route path="/ai-chat" component={AIChat} />
         <Route path="/agent-hub" component={AgentHub} />
+        <Route path="/oss-rba" component={OSSRBAPage} />
         <Route path="/analytics" component={Analytics} />
         <Route path="/verify" component={DocumentVerification} />
         <Route component={NotFound} />
@@ -74,6 +76,7 @@ function AuthenticatedRouter() {
       <Route path="/" component={LandingPage} />
       <Route path="/ai-chat" component={AIChat} />
       <Route path="/agent-hub" component={AgentHub} />
+      <Route path="/oss-rba" component={OSSRBAPage} />
       <Route path="/verify" component={DocumentVerification} />
       <Route component={NotFound} />
     </Switch>
