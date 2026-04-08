@@ -908,6 +908,458 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* ─── MINI APPS & GENERATOR DOKUMEN ─── */}
+      <section id="mini-apps" className="py-24 bg-gradient-to-br from-slate-50 to-indigo-50/40">
+        <div className="container">
+
+          {/* Header */}
+          <div className="text-center max-w-3xl mx-auto mb-14">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-sm font-semibold mb-4">
+              <Sparkles className="w-4 h-4" />
+              Mini Apps & Generator Dokumen — Powered by LLM
+            </div>
+            <h2 className="mt-1 mb-4">
+              <span className="text-indigo-600">chat.dokumentender.com</span> — Sentra Pembuatan Draft Dokumen Berbasis AI
+            </h2>
+            <p className="text-muted-foreground text-base leading-relaxed">
+              Lebih dari sekadar chatbot — platform chat kami adalah <strong>hub khusus pembuatan draft dokumen perusahaan</strong> dengan <strong>GPTs (Custom GPT)</strong> dan <em>custom instructions</em> yang dioptimalkan per kategori dokumen: legalitas, perizinan, sertifikasi, tender, dan proyek. Draft yang siap pakai dalam hitungan menit, bukan berhari-hari.
+            </p>
+          </div>
+
+          {/* chat.dokumentender.com Hero */}
+          <div className="bg-slate-900 rounded-2xl overflow-hidden mb-12 shadow-2xl">
+            <div className="grid lg:grid-cols-2">
+              {/* Left: info */}
+              <div className="p-8 md:p-10 flex flex-col justify-center">
+                <div className="flex items-center gap-3 mb-5">
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-700 flex items-center justify-center shadow-xl">
+                    <Bot className="w-7 h-7 text-white" />
+                  </div>
+                  <div>
+                    <p className="text-indigo-400 text-xs font-semibold tracking-wider uppercase">Sub-platform Khusus</p>
+                    <h3 className="text-white font-extrabold text-xl">chat.dokumentender.com</h3>
+                  </div>
+                </div>
+                <p className="text-slate-400 text-sm leading-relaxed mb-6">
+                  Interface chat khusus berbasis GPT-4o yang dilengkapi <strong className="text-white">custom instructions per domain dokumen</strong>. Setiap sesi memahami konteks regulasi Indonesia, format dokumen yang tepat, dan kebutuhan spesifik bisnis konstruksi Anda. Tidak perlu instruksi panjang — langsung ke intinya.
+                </p>
+                <div className="grid grid-cols-2 gap-3 mb-6">
+                  {[
+                    { icon: Zap, label: "Draft instan", desc: "< 2 menit per dokumen" },
+                    { icon: Shield, label: "Sesuai regulasi", desc: "Knowledge base diperbarui rutin" },
+                    { icon: Layers, label: "Multi-format", desc: "Word, PDF, Google Docs" },
+                    { icon: RefreshCw, label: "Revisi mudah", desc: "Iterasi draft sampai sesuai" },
+                  ].map((item, i) => {
+                    const Icon = item.icon;
+                    return (
+                      <div key={i} className="bg-white/5 border border-white/10 rounded-xl p-3">
+                        <Icon className="w-4 h-4 text-indigo-400 mb-1.5" />
+                        <p className="text-white font-semibold text-xs">{item.label}</p>
+                        <p className="text-slate-500 text-[10px]">{item.desc}</p>
+                      </div>
+                    );
+                  })}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <Button className="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-6 h-10 shadow-lg shadow-indigo-900/30" data-testid="button-open-chat-hub">
+                    <Bot className="w-4 h-4 mr-2" />
+                    Buka chat.dokumentender.com
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                  <Link href="/agent-hub">
+                    <Button variant="outline" className="border-white/20 text-white hover:bg-white/10 h-10 gap-2 bg-transparent text-sm">
+                      <Cpu className="w-4 h-4" />
+                      Coba via Agent Hub
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+
+              {/* Right: chat demo */}
+              <div className="bg-slate-800/50 p-6 border-l border-white/5 flex flex-col">
+                <div className="flex items-center gap-2 mb-4">
+                  <div className="flex gap-1.5">
+                    <div className="w-2.5 h-2.5 rounded-full bg-red-500/60" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-amber-500/60" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-green-500/60" />
+                  </div>
+                  <span className="text-[10px] text-slate-500 font-mono flex-1 text-center">chat.dokumentender.com — GPT Dokumen Tender</span>
+                </div>
+                <div className="flex-1 space-y-3 text-xs font-mono overflow-hidden">
+                  <div className="flex justify-end">
+                    <div className="bg-indigo-600 text-white rounded-xl rounded-tr-sm px-3 py-2 max-w-[85%] text-[11px] leading-relaxed">
+                      Buatkan surat penawaran untuk tender pengadaan gedung senilai Rp 4,8 miliar. Perusahaan: PT Bangun Nusantara, SBU M1.
+                    </div>
+                  </div>
+                  <div className="bg-white/5 border border-white/10 rounded-xl rounded-tl-sm px-3 py-3 max-w-[95%] text-[10px] text-slate-300 leading-relaxed space-y-1">
+                    <p className="text-indigo-400 font-bold text-[10px] mb-1.5">📄 Draft Surat Penawaran — Perpres 12/2021</p>
+                    <p className="text-slate-400 font-semibold">KOP SURAT PT BANGUN NUSANTARA</p>
+                    <p>No: [001]/SP/BN/[Bulan]/[Tahun]</p>
+                    <p className="text-slate-500">Kepada Yth. Panitia Pengadaan Pembangunan Gedung [Nama Paket] Perihal: Penawaran Harga...</p>
+                    <p className="text-slate-400 mt-1">Dengan hormat, yang bertanda tangan di bawah ini kami dari PT Bangun Nusantara, berdasarkan dokumen pengadaan yang kami pelajari, dengan ini mengajukan penawaran harga sebagai berikut...</p>
+                    <p className="text-emerald-400 font-bold text-[10px] mt-2">✓ Draft selesai • Format Perpres 12/2021 • Siap export Word/PDF</p>
+                  </div>
+                  <div className="flex justify-end">
+                    <div className="bg-indigo-600/60 text-white/80 rounded-xl rounded-tr-sm px-3 py-1.5 text-[11px]">
+                      Tambahkan klausul jaminan penawaran dan pakta integritas
+                    </div>
+                  </div>
+                  <div className="bg-white/5 border border-white/10 rounded-xl rounded-tl-sm px-3 py-2 max-w-[85%] text-[10px] text-slate-400 leading-relaxed">
+                    Menambahkan klausul Jaminan Penawaran (Ps. 67 Perpres 12/2021) dan Pakta Integritas standar LKPP... ✓
+                  </div>
+                </div>
+                <div className="mt-3 flex items-center gap-2 bg-white/5 border border-white/10 rounded-lg px-3 py-2">
+                  <span className="text-slate-600 text-[10px] flex-1">Ketik instruksi dokumen Anda...</span>
+                  <div className="w-5 h-5 rounded bg-indigo-600 flex items-center justify-center flex-shrink-0">
+                    <ArrowRight className="w-3 h-3 text-white" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* GPTs Catalog */}
+          <div className="mb-12">
+            <div className="text-center mb-8">
+              <h3 className="text-slate-800 font-bold text-xl mb-2">GPTs & Custom Instructions — Spesialis per Kategori Dokumen</h3>
+              <p className="text-slate-500 text-sm max-w-2xl mx-auto">Setiap GPT dikonfigurasi dengan <em>system prompt</em> yang memuat pengetahuan regulasi, format dokumen, dan konteks industri konstruksi Indonesia secara mendalam.</p>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {[
+                {
+                  icon: Building2, gradient: "from-blue-500 to-indigo-700",
+                  tag: "GPT Legalitas",
+                  title: "GPT Dokumen Legalitas Usaha",
+                  desc: "Khusus pembuatan draft dokumen pendirian dan legalitas perusahaan — mengikuti format AHU, Kemenkumham, dan persyaratan notaris.",
+                  docs: [
+                    "Anggaran Dasar & Anggaran Rumah Tangga (AD/ART) PT",
+                    "Berita Acara RUPS & Keputusan Pemegang Saham",
+                    "Surat Kuasa Direksi & Proxy Letter",
+                    "SK Pengangkatan & Pemberhentian Pengurus",
+                    "Perubahan Anggaran Dasar & Risalah Rapat",
+                    "Dokumen Permohonan NIB via OSS-RBA",
+                  ],
+                  baseModel: "GPT-4o",
+                  customDomain: "Hukum Korporasi & OSS-RBA Indonesia",
+                },
+                {
+                  icon: ShieldCheck, gradient: "from-emerald-500 to-green-700",
+                  tag: "GPT Perizinan",
+                  title: "GPT Dokumen Perizinan",
+                  desc: "Draft dokumen perizinan usaha sesuai OSS-RBA, Permen PUPR, dan regulasi sektoral — format yang tepat untuk setiap instansi penerima.",
+                  docs: [
+                    "Surat Permohonan SIUJK ke Dinas PU / PUPR",
+                    "Surat Pernyataan Pemenuhan Komitmen (OSS)",
+                    "Surat Permohonan Izin Lingkungan (AMDAL/UKL-UPL)",
+                    "Dokumen Persyaratan IUJK & Izin Operasional",
+                    "Surat Kuasa Pengurusan Izin",
+                    "Laporan Pemenuhan Standar untuk Verifikasi",
+                  ],
+                  baseModel: "GPT-4o",
+                  customDomain: "OSS-RBA, Perizinan Konstruksi, DPMPTSP",
+                },
+                {
+                  icon: Award, gradient: "from-amber-500 to-orange-700",
+                  tag: "GPT Sertifikasi SBU & SKK",
+                  title: "GPT Dokumen SBU & SKK",
+                  desc: "Optimasi dan penulisan dokumen sertifikasi yang sesuai persyaratan LPJK, BNSP, dan asosiasi konstruksi berdasarkan Permen PUPR 8/2022.",
+                  docs: [
+                    "Surat Permohonan SBU ke LPJK & Asosiasi",
+                    "Surat Pernyataan Kebenaran Data Perusahaan",
+                    "CV Tenaga Ahli (format SIKI LPJK — terstruktur)",
+                    "Portofolio Pengalaman Perusahaan (format LPJK)",
+                    "Surat Referensi Proyek & Berita Acara Serah Terima",
+                    "Surat Permohonan Uji Kompetensi (ke LSP/BNSP)",
+                  ],
+                  baseModel: "GPT-4o",
+                  customDomain: "SIKI LPJK, PerBNSP, Permen PUPR 8/2022",
+                },
+                {
+                  icon: Shield, gradient: "from-teal-500 to-cyan-700",
+                  tag: "GPT ISO & SMK3",
+                  title: "GPT Dokumen ISO & SMK3",
+                  desc: "Pembuatan dan adaptasi dokumen Sistem Manajemen Mutu (ISO 9001), Lingkungan, K3, dan Anti-Suap sesuai standar BSN dan persyaratan lembaga sertifikasi.",
+                  docs: [
+                    "Manual Mutu ISO 9001:2015 (Klausul 4–10)",
+                    "Kebijakan Mutu, Lingkungan & K3 Perusahaan",
+                    "Prosedur Operasional Standar (SOP) Fungsional",
+                    "Formulir & Rekaman Mutu (Quality Records)",
+                    "Rencana K3 Konstruksi & Dokumen SMK3 PP 50/2012",
+                    "Notulen Tinjauan Manajemen & Laporan Audit Internal",
+                  ],
+                  baseModel: "GPT-4o",
+                  customDomain: "ISO 9001/14001/45001/37001, PP 50/2012",
+                },
+                {
+                  icon: FileText, gradient: "from-rose-500 to-red-700",
+                  tag: "GPT Tender",
+                  title: "GPT Generator Dokumen Tender",
+                  desc: "Engine paling komprehensif — menghasilkan seluruh paket dokumen penawaran sesuai Perpres 12/2021 dan format SPSE LKPP, dari surat penawaran hingga metodologi.",
+                  docs: [
+                    "Surat Penawaran Harga (format SPSE/Perpres 12/2021)",
+                    "Pakta Integritas & Surat Pernyataan",
+                    "Metode Pelaksanaan & Jadwal Pelaksanaan",
+                    "Spesifikasi Teknis & Shop Drawing References",
+                    "Daftar Personel + Daftar Peralatan (format tender)",
+                    "Surat Dukungan Bank & Jaminan Penawaran",
+                    "Analisa Harga Satuan & Rekapitulasi BOQ",
+                  ],
+                  baseModel: "GPT-4o",
+                  customDomain: "Perpres 12/2021, PerLem LKPP 12/2021, SPSE",
+                },
+                {
+                  icon: FolderOpen, gradient: "from-violet-500 to-purple-700",
+                  tag: "GPT Proyek",
+                  title: "GPT Dokumen Pelaksanaan Proyek",
+                  desc: "Asisten end-to-end untuk dokumen proyek — dari kontrak awal sampai close-out. Termasuk template klaim, dispute, dan addendum berbasis hukum konstruksi Indonesia.",
+                  docs: [
+                    "Kontrak Kerja Konstruksi (KKK) & Addendum",
+                    "Berita Acara Kemajuan Pekerjaan (per termin)",
+                    "Laporan Harian / Mingguan / Bulanan Proyek",
+                    "Request for Information (RFI) & NCR Letter",
+                    "Notice of Claim & Substantiasi Klaim Keterlambatan",
+                    "Berita Acara Serah Terima I & II (BAST)",
+                    "Dokumentasi Dispute & Settlement Agreement",
+                  ],
+                  baseModel: "GPT-4o",
+                  customDomain: "UU No.2/2017 Jaskon, Hukum Kontrak, FIDIC",
+                },
+              ].map((gpt, idx) => {
+                const Icon = gpt.icon;
+                return (
+                  <motion.div
+                    key={idx}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: idx * 0.07 }}
+                    viewport={{ once: true }}
+                    className="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-all hover:-translate-y-1 group border border-slate-100"
+                  >
+                    <div className={`bg-gradient-to-br ${gpt.gradient} p-5`}>
+                      <div className="flex items-start justify-between mb-3">
+                        <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                          <Icon className="w-5 h-5 text-white" />
+                        </div>
+                        <Badge className="bg-white/20 text-white border-0 text-[10px]">{gpt.tag}</Badge>
+                      </div>
+                      <h4 className="text-white font-bold text-sm leading-tight mb-1">{gpt.title}</h4>
+                      <p className="text-white/75 text-[11px] leading-relaxed">{gpt.desc}</p>
+                    </div>
+                    <div className="p-5">
+                      <p className="text-[10px] text-slate-500 uppercase tracking-wider font-bold mb-2">Dokumen yang dapat di-generate:</p>
+                      <ul className="space-y-1.5 mb-4">
+                        {gpt.docs.map((doc, i) => (
+                          <li key={i} className="flex items-start gap-2 text-[11px] text-slate-600">
+                            <FileCheck className="w-3 h-3 text-accent flex-shrink-0 mt-0.5" />
+                            {doc}
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="pt-3 border-t border-slate-100 flex items-center gap-2">
+                        <div className="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-full px-2 py-0.5">
+                          <Brain className="w-3 h-3 text-amber-500" />
+                          <span className="text-[9px] text-slate-500 font-mono">{gpt.baseModel}</span>
+                        </div>
+                        <span className="text-[9px] text-slate-400 leading-tight">{gpt.customDomain}</span>
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Mini Apps Showcase */}
+          <div className="mb-10">
+            <div className="text-center mb-8">
+              <h3 className="text-slate-800 font-bold text-xl mb-2">Mini Apps — Tools Siap Pakai per Kebutuhan Spesifik</h3>
+              <p className="text-slate-500 text-sm max-w-2xl mx-auto">Alat bantu terstruktur yang langsung bisa digunakan tanpa konfigurasi — setiap mini app dirancang untuk satu tugas spesifik dengan UX yang sederhana.</p>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {[
+                {
+                  icon: FileText,
+                  color: "bg-rose-50 border-rose-100 hover:border-rose-300",
+                  iconBg: "bg-rose-100 text-rose-600",
+                  title: "Tender Document Builder",
+                  desc: "Wizard 5 langkah — isi profil perusahaan, pilih paket tender, dan sistem generate seluruh paket dokumen penawaran sesuai Perpres 12/2021 secara otomatis.",
+                  tags: ["Perpres 12/2021", "SPSE Format", "Auto-fill"],
+                  link: "/tender-generator",
+                  cta: "Buka Generator",
+                },
+                {
+                  icon: ClipboardList,
+                  color: "bg-violet-50 border-violet-100 hover:border-violet-300",
+                  iconBg: "bg-violet-100 text-violet-600",
+                  title: "Project Report Generator",
+                  desc: "Template laporan proyek (harian, mingguan, bulanan) yang otomatis mengisi data dari input sederhana: progres fisik, hambatan, rencana minggu depan.",
+                  tags: ["Laporan Harian", "Progres S-Curve", "Export PDF"],
+                  link: "/projects",
+                  cta: "Buka Generator",
+                },
+                {
+                  icon: GraduationCap,
+                  color: "bg-amber-50 border-amber-100 hover:border-amber-300",
+                  iconBg: "bg-amber-100 text-amber-600",
+                  title: "SKK CV Builder",
+                  desc: "CV terstruktur untuk pengajuan SKK ke LSP/BNSP — format SIKI LPJK yang tepat, lengkap dengan portofolio proyek dan pendidikan yang terverifikasi.",
+                  tags: ["Format SIKI", "BNSP-Ready", "Validasi Otomatis"],
+                  link: "/agent-hub",
+                  cta: "Mulai Build",
+                },
+                {
+                  icon: Shield,
+                  color: "bg-teal-50 border-teal-100 hover:border-teal-300",
+                  iconBg: "bg-teal-100 text-teal-600",
+                  title: "ISO Document Builder",
+                  desc: "Wizard pembuatan dokumen sistem manajemen ISO 9001/14001/45001 — dari kebijakan mutu, SOP, formulir, hingga rekaman audit internal yang siap sertifikasi.",
+                  tags: ["ISO 9001", "SOP Builder", "Audit Ready"],
+                  link: "/agent-hub",
+                  cta: "Mulai Build",
+                },
+                {
+                  icon: CheckSquare,
+                  color: "bg-blue-50 border-blue-100 hover:border-blue-300",
+                  iconBg: "bg-blue-100 text-blue-600",
+                  title: "Compliance Checklist Generator",
+                  desc: "Input: jenis layanan + profil perusahaan + KBLI + nilai tender → output: checklist dokumen dinamis yang sudah disesuaikan regulasi terbaru.",
+                  tags: ["Dinamis", "Regulasi Update", "Export Excel"],
+                  link: "/agent-hub",
+                  cta: "Generate Checklist",
+                },
+                {
+                  icon: BarChart3,
+                  color: "bg-green-50 border-green-100 hover:border-green-300",
+                  iconBg: "bg-green-100 text-green-600",
+                  title: "Go/No-Go Scoring Calculator",
+                  desc: "Evaluasi 7 dimensi kelayakan tender dalam 3 menit: SBU, SKK, pengalaman, keuangan, kapasitas, timeline, dan risiko kompetisi — skor otomatis keluar.",
+                  tags: ["7 Dimensi", "Scoring Otomatis", "Rekomendasi AI"],
+                  link: "/tender-generator",
+                  cta: "Cek Kelayakan",
+                },
+                {
+                  icon: Bell,
+                  color: "bg-orange-50 border-orange-100 hover:border-orange-300",
+                  iconBg: "bg-orange-100 text-orange-600",
+                  title: "Renewal Radar Dashboard",
+                  desc: "Dashboard monitoring masa berlaku SBU, SKK, ISO, SIUJK, NPWP, dan dokumen legal lainnya — dengan reminder H-90/60/30 via email dan WhatsApp.",
+                  tags: ["Auto-Remind", "Multi-Dokumen", "WhatsApp Alert"],
+                  link: "/dashboard",
+                  cta: "Lihat Dashboard",
+                },
+                {
+                  icon: Scan,
+                  color: "bg-indigo-50 border-indigo-100 hover:border-indigo-300",
+                  iconBg: "bg-indigo-100 text-indigo-600",
+                  title: "Smart Document OCR & Validator",
+                  desc: "Upload scan dokumen (PDF, foto) — AI mengekstrak data, memvalidasi kesesuaian antar dokumen, mendeteksi expired date, dan memberi laporan red flag.",
+                  tags: ["OCR Multi-format", "Cross-validation", "Red Flag Alert"],
+                  link: "/agent-hub",
+                  cta: "Upload & Validasi",
+                },
+              ].map((app, idx) => {
+                const Icon = app.icon;
+                return (
+                  <motion.div
+                    key={idx}
+                    initial={{ opacity: 0, y: 15 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.35, delay: idx * 0.06 }}
+                    viewport={{ once: true }}
+                    className={`bg-white rounded-2xl p-5 border-2 ${app.color} transition-all hover:-translate-y-1 hover:shadow-lg group`}
+                  >
+                    <div className={`w-11 h-11 rounded-xl ${app.iconBg} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform`}>
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <h4 className="font-bold text-slate-800 text-sm mb-1.5">{app.title}</h4>
+                    <p className="text-slate-500 text-[11px] leading-relaxed mb-3">{app.desc}</p>
+                    <div className="flex flex-wrap gap-1 mb-3">
+                      {app.tags.map((t, ti) => (
+                        <span key={ti} className="text-[9px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded-full border border-slate-200">{t}</span>
+                      ))}
+                    </div>
+                    <Link href={app.link}>
+                      <Button size="sm" variant="outline" className="w-full h-7 text-[11px] font-semibold" data-testid={`button-miniapp-${idx}`}>
+                        {app.cta} <ChevronRight className="w-3 h-3 ml-1" />
+                      </Button>
+                    </Link>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Custom Instructions Explainer */}
+          <div className="bg-slate-900 rounded-2xl p-8 relative overflow-hidden">
+            <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "radial-gradient(#6366f1 1px, transparent 1px)", backgroundSize: "20px 20px" }} />
+            <div className="relative z-10 grid md:grid-cols-2 gap-8 items-center">
+              <div>
+                <Badge className="bg-indigo-500 text-white border-0 mb-4">Teknologi di Balik GPTs</Badge>
+                <h3 className="text-white font-extrabold text-xl mb-4">Custom Instructions — AI yang Benar-Benar Paham Konteks Anda</h3>
+                <p className="text-slate-400 text-sm leading-relaxed mb-6">
+                  Setiap GPT di <strong className="text-white">chat.dokumentender.com</strong> tidak dimulai dari nol. Mereka dilengkapi <em className="text-indigo-300">system prompt / custom instructions</em> yang memuat:
+                </p>
+                <div className="space-y-3">
+                  {[
+                    { icon: BookMarked, title: "Knowledge Base Regulasi Indonesia", desc: "UUJK 2017, Perpres 12/2021, Permen PUPR 8/2022, PP 50/2012, PerBNSP, SE LPJK — diperbarui secara rutin" },
+                    { icon: FileCheck, title: "Template & Format Dokumen Terstandar", desc: "Format yang sesuai SPSE, LPJK, BNSP, BSN, dan instansi pemerintah Indonesia" },
+                    { icon: Users, title: "Konteks Industri Konstruksi Indonesia", desc: "Terminologi, praktik lapangan, dan kebiasaan regulasi yang spesifik untuk pasar konstruksi Indonesia" },
+                    { icon: Workflow, title: "Persona & Role-Playing Spesifik", desc: "GPT berperan sebagai spesialis dokumen konstruksi — bukan generalis. Hasilnya jauh lebih tepat sasaran." },
+                  ].map((item, i) => {
+                    const Icon = item.icon;
+                    return (
+                      <div key={i} className="flex items-start gap-3">
+                        <div className="p-1.5 bg-indigo-500/20 rounded-lg flex-shrink-0">
+                          <Icon className="w-4 h-4 text-indigo-400" />
+                        </div>
+                        <div>
+                          <p className="text-white font-semibold text-xs">{item.title}</p>
+                          <p className="text-slate-500 text-[11px] leading-relaxed">{item.desc}</p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+              <div className="space-y-4">
+                <div className="bg-white/5 border border-white/10 rounded-xl p-5">
+                  <p className="text-indigo-400 text-xs font-bold mb-3">⚡ Perbandingan: ChatGPT Umum vs GPT Dokumentender</p>
+                  <div className="space-y-3">
+                    {[
+                      { q: "Format surat penawaran tender", gpt: "Format generik, perlu banyak revisi", dt: "Format Perpres 12/2021, siap submit ke SPSE" },
+                      { q: "Pasal relevan untuk kontrak", gpt: "Hukum kontrak umum / internasional", dt: "UU No.2/2017, pasal spesifik jasa konstruksi" },
+                      { q: "Persyaratan SBU", gpt: "Jawaban umum, tidak akurat", dt: "Permen PUPR 8/2022, SIKI LPJK, per gred" },
+                    ].map((item, i) => (
+                      <div key={i} className="text-[10px]">
+                        <p className="text-slate-400 font-semibold mb-1">"{item.q}"</p>
+                        <div className="grid grid-cols-2 gap-2">
+                          <div className="bg-red-500/10 border border-red-500/20 rounded-lg px-2 py-1.5">
+                            <p className="text-red-400 text-[9px] font-bold mb-0.5">ChatGPT Umum</p>
+                            <p className="text-slate-500 leading-tight">{item.gpt}</p>
+                          </div>
+                          <div className="bg-green-500/10 border border-green-500/20 rounded-lg px-2 py-1.5">
+                            <p className="text-green-400 text-[9px] font-bold mb-0.5">GPT Dokumentender</p>
+                            <p className="text-slate-400 leading-tight">{item.dt}</p>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="text-center">
+                  <Button className="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-6 h-10 w-full" data-testid="button-try-chat-hub">
+                    <Sparkles className="w-4 h-4 mr-2" />
+                    Coba chat.dokumentender.com Sekarang
+                  </Button>
+                  <p className="text-slate-600 text-[10px] mt-2">Gratis untuk 3 draft pertama · Tanpa daftar kartu kredit</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
       {/* ─── TREN AI & INDUSTRI ─── */}
       <section className="py-16 bg-gradient-to-br from-slate-800 to-slate-900">
         <div className="container">
@@ -1838,7 +2290,7 @@ export default function LandingPage() {
               <h4 className="text-white font-bold mb-5">Platform & Keagenan</h4>
               <ul className="space-y-2.5 text-sm">
                 {[
-                  ["Dokumen Tender", "/tender-generator"],
+                  ["Dokumen Tender Generator", "/tender-generator"],
                   ["Dokumen Proyek", "/projects"],
                   ["OpenClaw AI Hub", "/agent-hub"],
                   ["Verifikasi Dokumen", "/verify"],
@@ -1850,14 +2302,23 @@ export default function LandingPage() {
                   </li>
                 ))}
                 <li className="pt-1">
+                  <ScrollLink to="mini-apps" smooth={true} offset={-100} className="hover:text-indigo-400 transition-colors text-indigo-400/80 flex items-center gap-1.5 cursor-pointer font-semibold">
+                    <Bot className="w-3.5 h-3.5" />chat.dokumentender.com
+                  </ScrollLink>
+                </li>
+                <li>
                   <ScrollLink to="keagenan" smooth={true} offset={-100} className="hover:text-amber-400 transition-colors text-amber-500/80 flex items-center gap-1.5 cursor-pointer font-semibold">
                     <Users className="w-3.5 h-3.5" />Daftar Fasilitator Lapangan
                   </ScrollLink>
                 </li>
               </ul>
               <div className="mt-5 p-3 bg-amber-500/10 border border-amber-500/20 rounded-xl">
-                <p className="text-amber-400 text-xs font-semibold mb-1">OpenClaw AI Engine</p>
-                <p className="text-slate-500 text-[10px] leading-tight">GPT-4o • Agents SDK • RAG Regulasi Indonesia • 8 Agen Spesialis</p>
+                <p className="text-amber-400 text-xs font-semibold mb-1">OpenClaw AI + chat.dokumentender.com</p>
+                <p className="text-slate-500 text-[10px] leading-tight">GPT-4o • 6 GPTs Dokumen • 8 Mini Apps • RAG Regulasi Indonesia</p>
+              </div>
+              <div className="mt-3 p-3 bg-indigo-500/10 border border-indigo-500/20 rounded-xl">
+                <p className="text-indigo-400 text-xs font-semibold mb-0.5">chat.dokumentender.com</p>
+                <p className="text-slate-500 text-[10px] leading-tight">Hub draft dokumen berbasis LLM — GPTs per kategori dokumen</p>
               </div>
             </div>
 

@@ -20,6 +20,7 @@ export function Navbar() {
 
   const navLinks = [
     { name: "Layanan", to: "ekosistem" },
+    { name: "Mini Apps & Chat", to: "mini-apps" },
     { name: "Model Keagenan", to: "keagenan" },
     { name: "Tentang Kami", to: "tentang" },
     { name: "Kontak", to: "footer" },
