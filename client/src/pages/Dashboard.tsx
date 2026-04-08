@@ -38,7 +38,13 @@ import {
   UserCheck,
   Cpu,
   ClipboardList,
-  BadgeCheck
+  BadgeCheck,
+  AlertTriangle,
+  CheckCircle2,
+  Clock,
+  Search,
+  Loader2,
+  BookMarked
 } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import type { Opportunity, Product, UserProfile } from "@shared/schema";
@@ -301,7 +307,7 @@ export default function Dashboard() {
                     <Badge className="bg-amber-500 text-slate-900 border-0 text-xs">AI ENGINE</Badge>
                   </h3>
                   <p className="text-slate-400 text-sm mt-1">
-                    Multi-Agent AI: Orchestrator + Agen Legalitas, Tender, Proyek & Keuangan
+                    8 Agen Spesialis: Legalitas, Perizinan, SBU, SKK, ISO/SMK3, Tender, Proyek & Knowledge
                   </p>
                 </div>
               </div>
@@ -328,7 +334,7 @@ export default function Dashboard() {
               </div>
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
-              {["Agen Legalitas & Perizinan", "Agen Sertifikasi SBU & SKK", "Agen Dokumen Tender", "Agen Dokumen Proyek"].map((tag) => (
+              {["Agen Legalitas & Perizinan", "Agen SBU & SKK", "Agen ISO & SMK3", "Agen Tender", "Agen Proyek", "Agen Doc Review", "Agen Knowledge", "Agen Sales"].map((tag) => (
                 <Badge key={tag} variant="secondary" className="bg-white/5 text-slate-400 border-slate-700/50 text-xs">
                   {tag}
                 </Badge>
@@ -398,124 +404,150 @@ export default function Dashboard() {
 
         <div className="grid lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
+            {/* Case Tracker */}
             <Card>
               <CardHeader className="flex flex-row items-center justify-between gap-4 pb-4">
                 <CardTitle className="flex items-center gap-2">
-                  <FileText className="w-5 h-5 text-primary" />
-                  Permintaan Layanan Terbaru
+                  <ClipboardList className="w-5 h-5 text-primary" />
+                  Case Tracker — Status Pengurusan
                 </CardTitle>
-                <Link href="/tender-generator">
+                <Link href="/agent-hub">
                   <Button variant="ghost" size="sm" data-testid="button-view-all-opportunities">
-                    Buat Dokumen <ChevronRight className="w-4 h-4 ml-1" />
+                    Konsultasi AI <ChevronRight className="w-4 h-4 ml-1" />
                   </Button>
                 </Link>
               </CardHeader>
               <CardContent>
-                {opportunities.length === 0 ? (
-                  <div className="text-center py-8 text-muted-foreground">
-                    <FileText className="w-12 h-12 mx-auto mb-3 opacity-50" />
-                    <p className="font-medium mb-1">Belum ada dokumen dibuat</p>
-                    <p className="text-sm mb-4">Mulai buat dokumen pertama Anda dengan bantuan AI</p>
-                    <div className="flex flex-col sm:flex-row gap-2 justify-center">
-                      <Link href="/tender-generator">
-                        <Button variant="outline" className="gap-2" data-testid="button-add-opportunity">
-                          <FileText className="w-4 h-4" /> Buat Dok. Tender
-                        </Button>
-                      </Link>
-                      <Link href="/agent-hub">
-                        <Button className="gap-2" data-testid="button-ask-ai-doc">
-                          <Cpu className="w-4 h-4" /> Tanya OpenClaw AI
-                        </Button>
-                      </Link>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="space-y-4">
-                    {opportunities.slice(0, 5).map((opp) => (
-                      <div 
-                        key={opp.id} 
-                        className="p-4 rounded-lg border hover-elevate cursor-pointer"
-                        data-testid={`card-opportunity-${opp.id}`}
-                      >
-                        <div className="flex items-start justify-between gap-4">
+                <div className="space-y-3">
+                  {[
+                    { 
+                      id: "SBU-2025-001", label: "SBU Kontraktor Gred B", service: "Sertifikasi SBU",
+                      status: "Proses LPJK", statusColor: "bg-blue-100 text-blue-700", 
+                      icon: Award, iconColor: "text-amber-500", progress: 65,
+                      note: "Sedang verifikasi asosiasi, estimasi selesai 7 hari"
+                    },
+                    { 
+                      id: "ISO-2025-002", label: "ISO 9001:2015 Sertifikasi", service: "ISO & SMK3",
+                      status: "Review Dokumen", statusColor: "bg-amber-100 text-amber-700", 
+                      icon: Shield, iconColor: "text-indigo-500", progress: 40,
+                      note: "14 klausul diverifikasi, 3 klausul perlu revisi"
+                    },
+                    { 
+                      id: "TDR-2025-003", label: "Tender Jalan Tol Ruas B", service: "Dokumen Tender",
+                      status: "Siap Submit", statusColor: "bg-green-100 text-green-700", 
+                      icon: FileText, iconColor: "text-green-600", progress: 90,
+                      note: "Checklist 98% lengkap, deadline submit 3 hari lagi"
+                    },
+                    { 
+                      id: "SKK-2025-004", label: "SKK Tenaga Ahli Sipil Madya", service: "Sertifikasi SKK",
+                      status: "Menunggu Asesmen", statusColor: "bg-purple-100 text-purple-700", 
+                      icon: GraduationCap, iconColor: "text-purple-600", progress: 75,
+                      note: "Jadwal uji kompetensi: 15 Jan 2026"
+                    },
+                  ].map((c) => {
+                    const Icon = c.icon;
+                    return (
+                      <div key={c.id} className="p-4 rounded-xl border bg-white hover:shadow-md transition-shadow" data-testid={`card-case-${c.id}`}>
+                        <div className="flex items-start gap-3">
+                          <div className={`p-2 rounded-lg bg-slate-50 flex-shrink-0 ${c.iconColor}`}>
+                            <Icon className="w-5 h-5" />
+                          </div>
                           <div className="flex-1 min-w-0">
-                            <h4 className="font-semibold truncate">{opp.title}</h4>
-                            <p className="text-sm text-muted-foreground line-clamp-2 mt-1">
-                              {opp.description}
-                            </p>
-                            <div className="flex items-center gap-4 mt-2 text-xs text-muted-foreground">
-                              {opp.location && (
-                                <span className="flex items-center gap-1">
-                                  <MapPin className="w-3 h-3" /> {opp.location}
-                                </span>
-                              )}
-                              {opp.deadline && (
-                                <span className="flex items-center gap-1">
-                                  <Calendar className="w-3 h-3" /> 
-                                  {new Date(opp.deadline).toLocaleDateString('id-ID')}
-                                </span>
-                              )}
+                            <div className="flex items-center justify-between gap-2 mb-1">
+                              <div className="flex items-center gap-2 min-w-0">
+                                <span className="text-xs text-slate-400 font-mono">{c.id}</span>
+                                <h4 className="font-semibold text-sm truncate">{c.label}</h4>
+                              </div>
+                              <Badge className={`text-xs flex-shrink-0 ${c.statusColor} border-0`}>{c.status}</Badge>
+                            </div>
+                            <p className="text-xs text-muted-foreground mb-2">{c.note}</p>
+                            <div className="flex items-center gap-2">
+                              <div className="flex-1 bg-slate-100 rounded-full h-1.5">
+                                <div className="bg-primary rounded-full h-1.5 transition-all" style={{ width: `${c.progress}%` }} />
+                              </div>
+                              <span className="text-xs text-slate-500 flex-shrink-0">{c.progress}%</span>
                             </div>
                           </div>
-                          <Badge variant="secondary">{opp.category}</Badge>
                         </div>
                       </div>
-                    ))}
-                  </div>
-                )}
+                    );
+                  })}
+                </div>
+                <div className="mt-4 pt-4 border-t flex justify-center">
+                  <Link href="/agent-hub">
+                    <Button variant="outline" size="sm" className="gap-2 text-xs" data-testid="button-add-opportunity">
+                      <Plus className="w-3.5 h-3.5" /> Ajukan Layanan Baru
+                    </Button>
+                  </Link>
+                </div>
               </CardContent>
             </Card>
 
+            {/* Deadline & Renewal Radar */}
             <Card>
               <CardHeader className="flex flex-row items-center justify-between gap-4 pb-4">
                 <CardTitle className="flex items-center gap-2">
-                  <FolderOpen className="w-5 h-5 text-primary" />
-                  Riwayat Dokumen Saya
+                  <Bell className="w-5 h-5 text-primary" />
+                  Deadline & Renewal Radar
                 </CardTitle>
-                <Link href="/tender-generator">
-                  <Button variant="ghost" size="sm" data-testid="button-view-all-products">
-                    Buat Baru <ChevronRight className="w-4 h-4 ml-1" />
-                  </Button>
-                </Link>
+                <Badge variant="secondary" className="text-xs">Auto-Remind Aktif</Badge>
               </CardHeader>
               <CardContent>
-                {products.length === 0 ? (
-                  <div className="text-center py-8 text-muted-foreground">
-                    <FolderOpen className="w-12 h-12 mx-auto mb-3 opacity-50" />
-                    <p className="font-medium mb-1">Belum ada dokumen tersimpan</p>
-                    <p className="text-sm mb-4">Dokumen yang Anda buat akan muncul di sini</p>
-                    <Link href="/tender-generator">
-                      <Button variant="outline" className="gap-2" data-testid="button-add-product">
-                        <Plus className="w-4 h-4" /> Buat Dokumen Baru
+                <div className="space-y-3">
+                  {[
+                    {
+                      label: "SBU Kontraktor — Masa Berlaku", due: "30 Jan 2026", daysLeft: 22,
+                      type: "danger", icon: AlertTriangle, service: "Sertifikasi SBU"
+                    },
+                    {
+                      label: "SKK Tenaga Ahli — Ir. Bambang", due: "15 Mar 2026", daysLeft: 66,
+                      type: "warning", icon: Clock, service: "Sertifikasi SKK"
+                    },
+                    {
+                      label: "ISO 9001 Surveillance Audit", due: "20 Apr 2026", daysLeft: 102,
+                      type: "info", icon: Shield, service: "ISO & SMK3"
+                    },
+                    {
+                      label: "SIUJK Perpanjangan", due: "1 Jun 2026", daysLeft: 143,
+                      type: "ok", icon: CheckCircle2, service: "Perizinan"
+                    },
+                  ].map((item, idx) => {
+                    const Icon = item.icon;
+                    const colors = {
+                      danger: { badge: "bg-red-100 text-red-700", icon: "text-red-500", bar: "bg-red-500" },
+                      warning: { badge: "bg-amber-100 text-amber-700", icon: "text-amber-500", bar: "bg-amber-500" },
+                      info: { badge: "bg-blue-100 text-blue-700", icon: "text-blue-500", bar: "bg-blue-500" },
+                      ok: { badge: "bg-green-100 text-green-700", icon: "text-green-500", bar: "bg-green-500" },
+                    }[item.type] || { badge: "", icon: "", bar: "" };
+                    return (
+                      <div key={idx} className="flex items-center gap-3 p-3 rounded-xl border bg-white hover:shadow-sm transition-shadow" data-testid={`card-deadline-${idx}`}>
+                        <div className={`p-2 rounded-lg bg-slate-50 flex-shrink-0 ${colors.icon}`}>
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm font-semibold truncate">{item.label}</p>
+                          <p className="text-xs text-muted-foreground">{item.service} • Jatuh tempo: {item.due}</p>
+                        </div>
+                        <div className="text-right flex-shrink-0">
+                          <Badge className={`text-xs border-0 ${colors.badge}`}>{item.daysLeft} hari</Badge>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+                <div className="mt-4 pt-4 border-t">
+                  <div className="flex items-center justify-between text-xs text-muted-foreground">
+                    <span className="flex items-center gap-1">
+                      <Bell className="w-3.5 h-3.5 text-amber-500" />
+                      Notifikasi email aktif untuk semua deadline
+                    </span>
+                    <Link href="/agent-hub">
+                      <Button variant="ghost" size="sm" className="text-xs h-7" data-testid="button-add-product">
+                        Tanya AI <ChevronRight className="w-3.5 h-3.5 ml-1" />
                       </Button>
                     </Link>
                   </div>
-                ) : (
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    {products.slice(0, 4).map((prod) => (
-                      <div 
-                        key={prod.id} 
-                        className="p-4 rounded-lg border hover-elevate cursor-pointer"
-                        data-testid={`card-product-${prod.id}`}
-                      >
-                        <div className="flex items-center gap-3">
-                          <div className="w-16 h-16 rounded-lg bg-slate-100 flex items-center justify-center">
-                            <ShoppingCart className="w-6 h-6 text-slate-400" />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <h4 className="font-semibold text-sm truncate">{prod.name}</h4>
-                            <p className="text-xs text-muted-foreground">{prod.category}</p>
-                            {prod.price && (
-                              <p className="text-sm font-semibold text-primary mt-1">
-                                Rp {prod.price} {prod.unit && `/ ${prod.unit}`}
-                              </p>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
+                </div>
               </CardContent>
             </Card>
           </div>
