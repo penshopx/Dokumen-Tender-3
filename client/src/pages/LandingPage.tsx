@@ -101,7 +101,7 @@ export default function LandingPage() {
                   </div>
                   <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-300 font-semibold text-xs backdrop-blur-sm">
                     <Cpu className="w-3 h-3" />
-                    Ditenagai OpenClaw AI • 8 Agen Spesialis
+                    Ditenagai OpenClaw AI • 11 Agen Spesialis
                   </div>
                 </div>
                 
@@ -194,7 +194,7 @@ export default function LandingPage() {
                   </div>
                   <div>
                     <p className="text-amber-300 font-bold text-sm">OpenClaw AI Hub</p>
-                    <p className="text-slate-400 text-xs">8 Agen Spesialis • Jawaban Instan</p>
+                    <p className="text-slate-400 text-xs">11 Agen Spesialis • Jawaban Instan</p>
                   </div>
                 </div>
               </Link>
@@ -908,6 +908,277 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* ─── SEGMENTASI MULTI-SEKTOR & BUNDLING PAKET ─── */}
+      <section id="multi-sektor" className="py-20 bg-white">
+        <div className="container">
+
+          {/* Header */}
+          <div className="text-center max-w-3xl mx-auto mb-14">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-semibold mb-4">
+              <Globe className="w-4 h-4" />
+              Segmentasi Pasar Multi-Sektor & Paket Layanan
+            </div>
+            <h2 className="mt-1 mb-4">Platform Ini Bukan Hanya untuk Konstruksi</h2>
+            <p className="text-muted-foreground text-base leading-relaxed">
+              Kebutuhan sertifikasi, legalitas, tender, dan compliance ada di setiap sektor industri berbasis keteknikan. Kami melayani 6 sektor utama — dengan domain knowledge spesifik per sektor.
+            </p>
+          </div>
+
+          {/* 6 Sektor Industri */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-16">
+            {[
+              {
+                icon: HardHat, color: "bg-blue-600", textColor: "text-blue-600", bgLight: "bg-blue-50 border-blue-100",
+                badge: "PRIORITAS UTAMA", badgeColor: "bg-blue-600 text-white",
+                sector: "Jasa Konstruksi",
+                sub: ["Pelaksana Jasa Konstruksi (Kontraktor)", "Jasa Konsultansi Konstruksi (Perencana/Pengawas)", "Rantai Pasok & Subkontraktor Spesialis"],
+                docs: ["SBU LPJK — K1/K2/M1/M2/B1/B2", "SKK Tenaga Ahli & Terampil", "ISO 9001, ISO 45001, SMK3"],
+                stat: "180.000+ BUJK terdaftar di LPJK",
+              },
+              {
+                icon: Zap, color: "bg-amber-500", textColor: "text-amber-600", bgLight: "bg-amber-50 border-amber-100",
+                badge: "HIGH GROWTH", badgeColor: "bg-amber-500 text-white",
+                sector: "Ketenagalistrikan",
+                sub: ["Kontraktor Instalasi Listrik", "Konsultan Teknik Listrik", "Vendor Panel, Kabel, Proteksi & Instrumen"],
+                docs: ["SBU sektor ketenagalistrikan", "Sertifikasi kompetensi teknisi listrik", "ISO 9001, ISO 14001"],
+                stat: "Pasar EPC kelistrikan Rp 200T+/tahun",
+              },
+              {
+                icon: Leaf, color: "bg-emerald-600", textColor: "text-emerald-600", bgLight: "bg-emerald-50 border-emerald-100",
+                badge: "GROWING FAST", badgeColor: "bg-emerald-600 text-white",
+                sector: "Energi Baru Terbarukan (EBT)",
+                sub: ["EPC Renewable Energy (PLTS, Bioenergi, Mikrohidro)", "Instalator Sistem Energi Terbarukan", "Konsultan Energi & Efisiensi Energi"],
+                docs: ["Sertifikasi usaha sektor EBT", "Kompetensi teknisi & engineer EBT", "ISO 50001 — Manajemen Energi"],
+                stat: "Target 23% EBT 2025 — peluang besar",
+              },
+              {
+                icon: Database, color: "bg-stone-600", textColor: "text-stone-600", bgLight: "bg-stone-50 border-stone-100",
+                badge: "COMPLIANCE INTENSIVE", badgeColor: "bg-stone-600 text-white",
+                sector: "Mineral & Pertambangan",
+                sub: ["Kontraktor Pertambangan", "Jasa Penunjang Tambang", "Vendor Alat Berat, Material & Rekayasa"],
+                docs: ["Sertifikasi kelayakan penyedia jasa tambang", "Kompetensi personel operasional & teknis", "SMK3, ISO 14001 — wajib sektor tambang"],
+                stat: "Regulasi tambang → vendor approval ketat",
+              },
+              {
+                icon: Recycle, color: "bg-teal-600", textColor: "text-teal-600", bgLight: "bg-teal-50 border-teal-100",
+                badge: "REGULASI KETAT", badgeColor: "bg-teal-600 text-white",
+                sector: "Lingkungan",
+                sub: ["Konsultan Lingkungan (AMDAL, UKL-UPL)", "Laboratorium Lingkungan", "Kontraktor Pengendalian Lingkungan"],
+                docs: ["Sertifikasi kompetensi tenaga lingkungan", "ISO 14001 — Manajemen Lingkungan", "Kepatuhan dokumen lingkungan hidup"],
+                stat: "Syarat lingkungan di semua proyek besar",
+              },
+              {
+                icon: Briefcase, color: "bg-violet-600", textColor: "text-violet-600", bgLight: "bg-violet-50 border-violet-100",
+                badge: "ENGINEERING SERVICES", badgeColor: "bg-violet-600 text-white",
+                sector: "Engineering Related Services",
+                sub: ["Inspeksi, Pengujian & Commissioning", "HSE / Safety Engineering", "QS / Cost Engineering & Document Control"],
+                docs: ["Sertifikasi kompetensi personel teknis", "Sertifikasi badan usaha sesuai sektor", "ISO 9001, ISO 45001"],
+                stat: "Backbone setiap proyek besar nasional",
+              },
+            ].map((sec, idx) => {
+              const Icon = sec.icon;
+              return (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 15 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: idx * 0.07 }}
+                  viewport={{ once: true }}
+                  className={`border ${sec.bgLight} rounded-2xl p-5 hover:shadow-md transition-all`}
+                >
+                  <div className="flex items-start justify-between mb-4">
+                    <div className={`w-10 h-10 rounded-xl ${sec.color} flex items-center justify-center shadow-sm`}>
+                      <Icon className="w-5 h-5 text-white" />
+                    </div>
+                    <Badge className={`text-[10px] h-5 border-0 ${sec.badgeColor}`}>{sec.badge}</Badge>
+                  </div>
+                  <h4 className={`font-bold text-base mb-2 ${sec.textColor}`}>{sec.sector}</h4>
+                  <div className="mb-3">
+                    <p className="text-[10px] text-slate-500 font-semibold uppercase tracking-wide mb-1">Segmen:</p>
+                    {sec.sub.map((s, i) => (
+                      <div key={i} className="flex items-start gap-1 text-[11px] text-slate-600">
+                        <ChevronRight className="w-3 h-3 flex-shrink-0 mt-0.5 text-slate-400" />
+                        {s}
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mb-3">
+                    <p className="text-[10px] text-slate-500 font-semibold uppercase tracking-wide mb-1">Layanan kami:</p>
+                    {sec.docs.map((d, i) => (
+                      <div key={i} className="flex items-start gap-1 text-[11px] text-slate-600">
+                        <CheckCircle className="w-3 h-3 flex-shrink-0 mt-0.5 text-accent" />
+                        {d}
+                      </div>
+                    ))}
+                  </div>
+                  <div className={`text-[10px] font-semibold ${sec.textColor} mt-2 pt-2 border-t border-current/10`}>
+                    {sec.stat}
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+
+          {/* 3 Pilar Sertifikasi */}
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-8 mb-14">
+            <div className="text-center mb-8">
+              <Badge className="bg-slate-800 text-white border-0 mb-3">3 Pilar Domain Sertifikasi</Badge>
+              <h3 className="text-slate-800 font-bold text-xl">Sertifikasi Bukan Sekedar Menu — Ini adalah Mesin Layanan Terstruktur</h3>
+              <p className="text-slate-500 text-sm mt-2">Domain sertifikasi dibangun bertingkat: Sector → Family → Scheme → Classification → Requirements → Workflow</p>
+            </div>
+            <div className="grid md:grid-cols-3 gap-5">
+              {[
+                {
+                  icon: Building2, color: "from-blue-600 to-indigo-700", border: "border-blue-100",
+                  title: "Sertifikasi Badan Usaha",
+                  sub: "SBU, SBUJK, Sertifikasi Usaha Sektoral",
+                  items: [
+                    "Klasifikasi & subklasifikasi badan usaha",
+                    "Kualifikasi: Kecil (K1/K2), Menengah (M1/M2), Besar (B1/B2)",
+                    "Persyaratan personel inti / PJT & peralatan",
+                    "Renewal, upgrade & perubahan subklasifikasi",
+                    "Integrasi data SIKI LPJK real-time",
+                  ],
+                  example: "SBU Kontraktor (Sipil, ME, Arsitektur) | SBU Konsultan (Perencana, Pengawas)",
+                },
+                {
+                  icon: GraduationCap, color: "from-purple-600 to-violet-700", border: "border-purple-100",
+                  title: "Sertifikasi Kompetensi Kerja",
+                  sub: "SKK, SKA, SKT — Tenaga Ahli & Terampil",
+                  items: [
+                    "Jabatan kerja & jenjang (Junior, Madya, Utama)",
+                    "Unit kompetensi sesuai SKKNI per bidang",
+                    "Persyaratan pendidikan, pengalaman & portofolio",
+                    "Asesmen, uji kompetensi LSP/BNSP",
+                    "Resertifikasi & pengembangan kompetensi berkelanjutan",
+                  ],
+                  example: "SKK Sipil, Arsitektur, ME | SKK Ketenagalistrikan | SKK EBT",
+                },
+                {
+                  icon: ShieldCheck, color: "from-emerald-600 to-teal-700", border: "border-emerald-100",
+                  title: "Sertifikasi Manajemen Usaha",
+                  sub: "ISO Global + Standar Nasional Indonesia",
+                  items: [
+                    "ISO 9001 (Mutu), ISO 14001 (Lingkungan), ISO 45001 (K3)",
+                    "ISO 37001 (Anti-Suap), ISO 50001 (Energi)",
+                    "SMK3 — Sistem Manajemen K3 (PP 50/2012)",
+                    "Gap analysis, implementasi dokumen sistem",
+                    "Audit readiness, surveillance & resertifikasi",
+                  ],
+                  example: "Wajib untuk proyek BUMN | Nilai tambah tender pemerintah",
+                },
+              ].map((pillar, idx) => {
+                const Icon = pillar.icon;
+                return (
+                  <div key={idx} className={`bg-white border ${pillar.border} rounded-xl overflow-hidden`}>
+                    <div className={`bg-gradient-to-br ${pillar.color} p-5`}>
+                      <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center mb-3">
+                        <Icon className="w-5 h-5 text-white" />
+                      </div>
+                      <h4 className="text-white font-bold text-base">{pillar.title}</h4>
+                      <p className="text-white/70 text-xs mt-1">{pillar.sub}</p>
+                    </div>
+                    <div className="p-5">
+                      <ul className="space-y-2 mb-4">
+                        {pillar.items.map((item, i) => (
+                          <li key={i} className="flex items-start gap-2 text-xs text-slate-600">
+                            <CheckCircle className="w-3.5 h-3.5 text-accent flex-shrink-0 mt-0.5" />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="text-[10px] bg-slate-50 border border-slate-100 rounded-lg px-3 py-2 text-slate-500 leading-relaxed">
+                        <span className="font-semibold text-slate-600">Contoh: </span>{pillar.example}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Bundling Paket */}
+          <div>
+            <h3 className="text-slate-800 font-bold text-xl text-center mb-2">Paket Bundling — Solusi Lengkap, Lebih Efisien</h3>
+            <p className="text-center text-slate-500 text-sm mb-8">Paket bundling dirancang untuk kebutuhan nyata di lapangan — mengombinasikan layanan yang saling terkait dalam satu alur pendampingan</p>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {[
+                {
+                  icon: Building2, gradient: "from-blue-600 to-indigo-700",
+                  name: "Startup Contractor", label: "BUJK BARU",
+                  desc: "Untuk perusahaan konstruksi baru yang ingin segera aktif & bisa ikut tender daerah",
+                  includes: ["Pendirian PT & NIB OSS", "SBU Kontraktor K1", "2 SKK Tenaga Ahli", "Perizinan SIUJK dasar"],
+                  timeline: "Estimasi 6–10 minggu",
+                  badge: "Most Popular",
+                },
+                {
+                  icon: FileText, gradient: "from-orange-500 to-amber-600",
+                  name: "Tender Ready", label: "IKUT TENDER",
+                  desc: "Untuk perusahaan yang sudah ada tapi dokumen belum siap untuk ikut tender pemerintah/BUMN",
+                  includes: ["Review & upgrade SBU", "Review dokumen tender", "Compliance matrix builder", "Go/No-Go analysis"],
+                  timeline: "Estimasi 2–4 minggu",
+                  badge: "Best Value",
+                },
+                {
+                  icon: ShieldCheck, gradient: "from-emerald-600 to-teal-700",
+                  name: "ISO & Compliance", label: "NAIK KELAS",
+                  desc: "Untuk perusahaan yang ingin masuk proyek BUMN atau naik kualifikasi tender dengan sistem manajemen terstandar",
+                  includes: ["ISO 9001 implementasi", "SMK3 pendampingan", "Audit readiness assessment", "Surveillance tahunan"],
+                  timeline: "Estimasi 3–6 bulan",
+                  badge: "High ROI",
+                },
+                {
+                  icon: Truck, gradient: "from-violet-600 to-purple-700",
+                  name: "Supply Chain Ready", label: "VENDOR/SUPPLIER",
+                  desc: "Untuk supplier, vendor, dan subkontraktor yang ingin masuk ekosistem proyek besar sebagai mitra terverifikasi",
+                  includes: ["Legalitas & NIB usaha", "Vendor compliance check", "Sertifikasi pendukung", "Readiness scoring"],
+                  timeline: "Estimasi 4–8 minggu",
+                  badge: "B2B Focus",
+                },
+              ].map((pkg, idx) => {
+                const Icon = pkg.icon;
+                return (
+                  <motion.div
+                    key={idx}
+                    initial={{ opacity: 0, y: 15 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: idx * 0.08 }}
+                    viewport={{ once: true }}
+                    className="bg-white border border-slate-200 rounded-2xl overflow-hidden hover:shadow-xl transition-all group"
+                  >
+                    <div className={`bg-gradient-to-br ${pkg.gradient} p-5 relative`}>
+                      <Badge className="absolute top-3 right-3 bg-white/20 text-white border-white/30 text-[10px]">{pkg.badge}</Badge>
+                      <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center mb-3">
+                        <Icon className="w-5 h-5 text-white" />
+                      </div>
+                      <p className="text-white/70 text-[10px] font-bold uppercase tracking-wider">{pkg.label}</p>
+                      <h4 className="text-white font-extrabold text-lg">Paket {pkg.name}</h4>
+                    </div>
+                    <div className="p-5">
+                      <p className="text-slate-500 text-xs leading-relaxed mb-4">{pkg.desc}</p>
+                      <p className="text-[10px] font-bold text-slate-700 uppercase tracking-wide mb-2">Mencakup:</p>
+                      <ul className="space-y-1.5 mb-4">
+                        {pkg.includes.map((inc, i) => (
+                          <li key={i} className="flex items-start gap-1.5 text-xs text-slate-600">
+                            <CheckCircle className="w-3 h-3 text-accent flex-shrink-0 mt-0.5" />
+                            {inc}
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="flex items-center gap-1.5 bg-slate-50 rounded-lg px-3 py-2">
+                        <Clock className="w-3.5 h-3.5 text-slate-400" />
+                        <span className="text-[11px] text-slate-500">{pkg.timeline}</span>
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+
+        </div>
+      </section>
+
       {/* ─── MINI APPS & GENERATOR DOKUMEN ─── */}
       <section id="mini-apps" className="py-24 bg-gradient-to-br from-slate-50 to-indigo-50/40">
         <div className="container">
@@ -1588,14 +1859,14 @@ export default function LandingPage() {
               <Network className="w-4 h-4" />
               Model Bisnis Keagenan — Bergabunglah sebagai Fasilitator
             </div>
-            <h2 className="mt-1 mb-4">Hub & Spoke — Kendali Terpusat, Pelayanan Menjangkau Seluruh Indonesia</h2>
+            <h2 className="mt-1 mb-4">Model 3-Tier — Kendali Terpusat, Jangkauan Nasional</h2>
             <p className="text-muted-foreground text-base leading-relaxed">
-              Kami membangun jaringan nasional melalui model <strong>dua lapis</strong>: Pusat sebagai <em>command center & processing hub</em>, dan Fasilitator Lapangan sebagai <em>service extension layer</em> yang menjangkau klien di seluruh wilayah Indonesia — tanpa kehilangan standar mutu dan compliance.
+              Kami membangun jaringan distribusi layanan nasional melalui model <strong>tiga lapis</strong>: Pusat sebagai <em>command center & processing hub</em>, Master Agent / Regional Partner sebagai <em>network development layer</em>, dan Fasilitator Lapangan sebagai <em>service extension layer</em> — tanpa kehilangan standar mutu dan compliance.
             </p>
           </div>
 
           {/* Overview Model */}
-          <div className="grid lg:grid-cols-2 gap-5 mb-14">
+          <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5 mb-14">
 
             {/* Pusat / Central */}
             <motion.div
@@ -1610,18 +1881,18 @@ export default function LandingPage() {
                   <Building2 className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <Badge className="bg-blue-500 text-white border-0 text-xs mb-1">LAPIS 1</Badge>
-                  <h3 className="text-white font-bold text-xl leading-tight">Pusat — Command & Processing Center</h3>
+                  <Badge className="bg-blue-500 text-white border-0 text-xs mb-1">LAPIS 1 — PUSAT</Badge>
+                  <h3 className="text-white font-bold text-lg leading-tight">Pusat — Command & Processing Center</h3>
                 </div>
               </div>
 
-              <div className="space-y-3 mb-6">
+              <div className="space-y-2.5 mb-6">
                 {[
-                  { icon: ShieldCheck, title: "Client & Case Governance", desc: "Menerima lead, menetapkan scope, SLA, prioritas, dan penugasan fasilitator" },
-                  { icon: FileCheck, title: "Document & Compliance Control", desc: "Review dokumen, gap analysis, approval resmi sebelum pengajuan ke lembaga" },
-                  { icon: Landmark, title: "Official Processing Desk", desc: "Pengurusan resmi ke LPJK, BNSP, BSN, OSS, Kemenaker, dan instansi lainnya" },
-                  { icon: Brain, title: "Technology & AI Control", desc: "Mengelola OpenClaw Orchestrator, 8 Agen Spesialis, dan knowledge base regulasi" },
-                  { icon: BarChart3, title: "Quality Assurance & Billing", desc: "Standar mutu nasional, audit fasilitator, invoice, komisi, dan profitabilitas" },
+                  { icon: ShieldCheck, title: "Client & Case Governance", desc: "Menerima lead, menetapkan scope, SLA, prioritas, dan penugasan" },
+                  { icon: FileCheck, title: "Document & Compliance Control", desc: "Review dokumen, gap analysis, approval resmi sebelum pengajuan" },
+                  { icon: Landmark, title: "Official Processing Desk", desc: "Pengurusan resmi ke LPJK, BNSP, BSN, OSS, Kemenaker, dan instansi" },
+                  { icon: Brain, title: "Technology & AI Control", desc: "Mengelola OpenClaw Orchestrator, 11 Agen Spesialis, & knowledge base" },
+                  { icon: BarChart3, title: "Quality Assurance & Billing", desc: "Standar mutu nasional, audit agen, invoice, komisi, profitabilitas" },
                 ].map((item, i) => {
                   const Icon = item.icon;
                   return (
@@ -1648,11 +1919,62 @@ export default function LandingPage() {
               </div>
             </motion.div>
 
+            {/* Level 2 — Master Agent / Regional Partner */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              viewport={{ once: true }}
+              className="bg-gradient-to-br from-indigo-50 to-violet-50 border border-indigo-200 rounded-2xl p-7"
+            >
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg">
+                  <Network className="w-6 h-6 text-white" />
+                </div>
+                <div>
+                  <Badge className="bg-indigo-500 text-white border-0 text-xs mb-1">LAPIS 2 — REGIONAL</Badge>
+                  <h3 className="text-slate-800 font-bold text-lg leading-tight">Master Agent — Regional Partner</h3>
+                </div>
+              </div>
+
+              <div className="space-y-2.5 mb-6">
+                {[
+                  { icon: Globe, title: "Network Development", desc: "Mengembangkan pasar wilayah / komunitas / asosiasi dengan target tertentu" },
+                  { icon: Users, title: "Fasilitator Network", desc: "Merekrut, membina, dan mensupervisi Fasilitator Lapangan (Lapis 3)" },
+                  { icon: BarChart3, title: "Regional Performance", desc: "Bertanggung jawab atas performa wilayah dan kualitas jaringan di bawahnya" },
+                  { icon: Wallet, title: "Override Revenue", desc: "Mendapat override revenue dari case agen Lapis 3 di jaringannya" },
+                  { icon: TrendingUp, title: "Territory Management", desc: "Hak eksklusif pengembangan area dengan minimum target & standar pusat" },
+                ].map((item, i) => {
+                  const Icon = item.icon;
+                  return (
+                    <div key={i} className="flex items-start gap-3 p-3 bg-white/80 border border-indigo-200 rounded-xl hover:bg-white transition-colors">
+                      <div className="p-1.5 bg-indigo-100 rounded-lg flex-shrink-0">
+                        <Icon className="w-4 h-4 text-indigo-600" />
+                      </div>
+                      <div>
+                        <p className="text-slate-800 font-semibold text-sm">{item.title}</p>
+                        <p className="text-slate-500 text-xs leading-relaxed">{item.desc}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="bg-indigo-100 border border-indigo-200 rounded-xl p-4">
+                <p className="text-indigo-800 text-xs font-bold mb-1.5">Cocok untuk:</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {["Perusahaan Mitra", "Asosiasi Wilayah", "Komunitas Usaha", "Jaringan Profesional"].map((role, i) => (
+                    <span key={i} className="text-[10px] bg-white text-indigo-700 border border-indigo-300 px-2 py-0.5 rounded-full">{role}</span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+
             {/* Fasilitator Lapangan */}
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
               viewport={{ once: true }}
               className="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-7"
             >
@@ -1661,8 +1983,8 @@ export default function LandingPage() {
                   <Users className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <Badge className="bg-amber-500 text-white border-0 text-xs mb-1">LAPIS 2</Badge>
-                  <h3 className="text-slate-800 font-bold text-xl leading-tight">Fasilitator Lapangan — Service Extension Layer</h3>
+                  <Badge className="bg-amber-500 text-white border-0 text-xs mb-1">LAPIS 3 — LAPANGAN</Badge>
+                  <h3 className="text-slate-800 font-bold text-lg leading-tight">Fasilitator Lapangan — Service Extension Layer</h3>
                 </div>
               </div>
 
@@ -1991,17 +2313,84 @@ export default function LandingPage() {
             </div>
           </div>
 
+          {/* 4 Jenis Lisensi Agen */}
+          <div className="mb-14">
+            <h3 className="text-slate-800 font-bold text-xl text-center mb-2">4 Jenis Lisensi Keagenan</h3>
+            <p className="text-center text-slate-500 text-sm mb-8">Pilih model bergabung yang paling sesuai dengan profil, kapasitas, dan target pasar Anda</p>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {[
+                {
+                  badge: "REFERRAL", color: "border-slate-200 bg-white", badgeClass: "bg-slate-100 text-slate-600 border-slate-200",
+                  icon: Users, iconClass: "bg-slate-100 text-slate-600",
+                  title: "Referral Agent",
+                  cocok: "Individu, konsultan freelance, relasi bisnis, komunitas",
+                  items: ["Fokus membawa prospek — tidak wajib dampingi penuh", "Komisi berbasis lead yang berhasil closing", "Tidak ada target minimum", "Akses tools & AI assistant dasar"],
+                },
+                {
+                  badge: "SERVICE", color: "border-amber-200 bg-amber-50", badgeClass: "bg-amber-500 text-white border-0",
+                  icon: ClipboardList, iconClass: "bg-amber-100 text-amber-600",
+                  title: "Service Agent (Fasilitator)",
+                  cocok: "Fasilitator aktif, kantor perwakilan, agen lokal",
+                  items: ["Akuisisi + pendampingan + follow-up dokumen", "Komisi lebih besar karena ada peran operasional", "Akses dashboard case & AI assistant penuh", "Mendapat training & SOP dari pusat"],
+                },
+                {
+                  badge: "MASTER", color: "border-indigo-200 bg-indigo-50", badgeClass: "bg-indigo-500 text-white border-0",
+                  icon: Network, iconClass: "bg-indigo-100 text-indigo-600",
+                  title: "Master Agent / Regional Operator",
+                  cocok: "Perusahaan mitra, komunitas wilayah, tokoh pasar",
+                  items: ["Boleh rekrut & bina Fasilitator (Lapis 3)", "Override komisi dari jaringan di bawahnya", "Dashboard performa wilayah & kluster", "Target wilayah & cluster market eksklusif"],
+                },
+                {
+                  badge: "STRATEGIC", color: "border-emerald-200 bg-emerald-50", badgeClass: "bg-emerald-600 text-white border-0",
+                  icon: Star, iconClass: "bg-emerald-100 text-emerald-600",
+                  title: "Strategic Institutional Partner",
+                  cocok: "Asosiasi, koperasi, inkubator, lembaga pelatihan",
+                  items: ["Membawa volume pasar terorganisasi (bulk)", "Skema enterprise: sharing fee / subscription", "Dedicated desk & SLA khusus", "Semi-white-label atau managed federation"],
+                },
+              ].map((lic, idx) => {
+                const Icon = lic.icon;
+                return (
+                  <motion.div
+                    key={idx}
+                    initial={{ opacity: 0, y: 15 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: idx * 0.08 }}
+                    viewport={{ once: true }}
+                    className={`border ${lic.color} rounded-2xl p-5 flex flex-col`}
+                  >
+                    <div className="flex items-start justify-between mb-4">
+                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${lic.iconClass}`}>
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <Badge className={`text-[10px] h-5 ${lic.badgeClass}`}>{lic.badge}</Badge>
+                    </div>
+                    <h4 className="text-slate-800 font-bold text-sm mb-1">{lic.title}</h4>
+                    <p className="text-slate-500 text-[10px] mb-3 leading-relaxed">Cocok untuk: {lic.cocok}</p>
+                    <ul className="space-y-1.5 flex-1">
+                      {lic.items.map((item, i) => (
+                        <li key={i} className="flex items-start gap-1.5 text-[11px] text-slate-600">
+                          <CheckCircle className="w-3 h-3 text-accent flex-shrink-0 mt-0.5" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+
           {/* CTA Bergabung */}
           <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl p-10 text-center relative overflow-hidden">
             <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: "radial-gradient(#f59e0b 1px, transparent 1px)", backgroundSize: "24px 24px" }} />
             <div className="relative z-10">
               <Badge className="bg-amber-500 text-slate-900 mb-4">Buka Peluang Bergabung</Badge>
               <h3 className="text-white text-2xl md:text-3xl font-extrabold mb-3">
-                Jadilah Fasilitator Lapangan <br className="hidden md:block" />
-                <span className="text-amber-400">DokumenTender.com</span> di Wilayah Anda
+                Jadilah Bagian Jaringan Keagenan <br className="hidden md:block" />
+                <span className="text-amber-400">DokumenTender.com</span>
               </h3>
               <p className="text-slate-400 text-base max-w-2xl mx-auto mb-8 leading-relaxed">
-                Bergabunglah sebagai mitra fasilitator lapangan — Anda bawa klien lokal dan bantu pendampingan, pusat kami yang urus pengurusan resmi, compliance, dan quality control. Komisi transparan, didukung penuh oleh sistem AI kami.
+                Bergabunglah sebagai Referral Agent, Fasilitator, Master Agent, atau Strategic Partner — pilih model yang sesuai, dapatkan AI assistant, training, tools, dan komisi transparan dari setiap case yang berhasil.
               </p>
               <div className="grid sm:grid-cols-3 gap-4 max-w-2xl mx-auto mb-8">
                 {[

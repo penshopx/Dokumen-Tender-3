@@ -1,19 +1,25 @@
 # DokumenTender.com - Platform Konstruksi Terintegrasi
 
 ## Overview
-DokumenTender.com adalah platform digital terpadu untuk industri konstruksi Indonesia. Platform menyediakan jasa pengurusan dokumen usaha konstruksi (legalitas, perizinan, SBU, SKK, ISO/SMK3, tender, proyek) yang ditenagai oleh **OpenClaw AI** (GPT-4o + OpenAI Agents SDK + RAG) dengan 8 agen spesialis.
+DokumenTender.com adalah platform digital terpadu untuk layanan legalitas, perizinan, sertifikasi, tender, dan proyek di Indonesia. Platform ditenagai oleh **OpenClaw AI** (GPT-4o + OpenAI Agents SDK + RAG) dengan **11 agen spesialis**, melayani multi-sektor: Konstruksi, Ketenagalistrikan, EBT, Mineral & Pertambangan, Lingkungan, dan Engineering Services.
 
 ## Project Goals
-- Platform jasa dokumen & konsultasi usaha konstruksi #1 Indonesia
-- Model keagenan Hub & Spoke: Pusat (command center) + Fasilitator Lapangan (service extension)
-- OpenClaw multi-agent AI: Orchestrator + 8 Specialist Agents + RAG regulasi Indonesia
+- Platform jasa dokumen & konsultasi usaha #1 Indonesia — multi-sektor
+- Model keagenan 3-Tier: Pusat (L1) + Master Agent/Regional (L2) + Fasilitator Lapangan (L3)
+- OpenClaw multi-agent AI: Orchestrator + 11 Specialist Agents + RAG regulasi Indonesia
+- 4 Jenis lisensi agen: Referral, Service, Master Agent, Strategic Institutional Partner
+- 3 Pilar sertifikasi: Badan Usaha + Kompetensi Kerja + Manajemen Usaha
+- Bundling paket: Startup Contractor, Tender Ready, ISO & Compliance, Supply Chain Ready
+- chat.dokumentender.com sebagai sentra draft dokumen berbasis LLM (6 GPTs + 8 mini apps)
 - Ekosistem terintegrasi: jasa dokumen + edukasi kompetensi (flywheel growth)
 
 ## Business Model
 - **Layanan Inti**: Legalitas, Perizinan, SBU, SKK, ISO/SMK3, Tender, Proyek
-- **Model Keagenan**: Pusat (processing resmi) + Fasilitator Lapangan (akuisisi & pendampingan lokal)
-- **Ekosistem Kompetensi**: produk digital edukasi sebagai upsell & retention engine
-- **OpenClaw AI**: diferensiator kompetitif berbasis AI generatif terdepan
+- **Segmentasi Sektor**: Konstruksi (prioritas), Ketenagalistrikan, EBT, Mineral & Tambang, Lingkungan, Engineering Services
+- **Model Keagenan 3-Tier**: Pusat L1 (processing + QA + AI) → Master Agent L2 (regional network) → Fasilitator L3 (lapangan)
+- **4 Jenis Lisensi**: Referral Agent | Service Agent | Master Agent/Regional Operator | Strategic Institutional Partner
+- **Monetisasi**: Fee layanan + Subscription/retainer + Lisensi agen + Enterprise partnership + Renewal management
+- **OpenClaw AI**: diferensiator kompetitif — 11 agen spesialis termasuk Document Review, Sales & Intake, Document Generator
 
 ## Current State
 - Landing page dengan informasi lengkap tentang modul platform

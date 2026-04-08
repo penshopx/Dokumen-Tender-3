@@ -9,7 +9,7 @@ import {
   ArrowLeft, Bot, Sparkles, Send, FileText, Shield, BarChart3, DollarSign,
   ChevronRight, Zap, CheckCircle, Clock, AlertCircle, Loader2, Network,
   Cpu, Activity, Building2, Award, GraduationCap, FolderOpen, Search,
-  BookMarked, Users, ShieldCheck, Leaf, HardHat, ClipboardList,
+  BookMarked, Users, ShieldCheck, Leaf, HardHat, ClipboardList, Scan, FileCheck,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
@@ -135,6 +135,42 @@ const AGENTS: Agent[] = [
     capabilities: ["Tanya jawab regulasi konstruksi", "Draft surat & email bisnis", "FAQ & panduan persyaratan", "Penjelasan istilah teknis"],
     status: "idle",
   },
+  {
+    id: "docreview",
+    name: "Agen Document Review",
+    role: "OCR, Validasi, Gap Analysis",
+    icon: Scan,
+    color: "text-cyan-600",
+    bgColor: "bg-cyan-50",
+    borderColor: "border-cyan-200",
+    description: "OCR & ekstraksi dokumen, identifikasi mismatch data, expiry tracking, versi & validasi format.",
+    capabilities: ["OCR & ekstraksi isi dokumen", "Deteksi mismatch & data tidak sinkron", "Expiry tracking & alert perpanjangan", "Validasi format & kelengkapan file"],
+    status: "idle",
+  },
+  {
+    id: "intake",
+    name: "Agen Sales & Intake",
+    role: "Lead, Konsultasi Awal, Estimasi",
+    icon: HardHat,
+    color: "text-rose-600",
+    bgColor: "bg-rose-50",
+    borderColor: "border-rose-200",
+    description: "Lead qualification, konsultasi awal, rekomendasi layanan, estimasi biaya & waktu pengurusan.",
+    capabilities: ["Chatbot konsultasi awal & FAQ layanan", "Lead qualification & scoring", "Rekomendasi paket layanan", "Estimasi biaya & timeline proses"],
+    status: "idle",
+  },
+  {
+    id: "docgen",
+    name: "Agen Document Generator",
+    role: "Draft Legalitas, Tender, Proyek",
+    icon: FileCheck,
+    color: "text-violet-600",
+    bgColor: "bg-violet-50",
+    borderColor: "border-violet-200",
+    description: "Drafting dokumen legalitas, perizinan, sertifikasi, tender, dan proyek — template-based, siap review pusat.",
+    capabilities: ["Draft dokumen tender & penawaran", "Draft kontrak & dokumen proyek", "Generator checklist & matriks kepatuhan", "Sinkronisasi ke alur review pusat"],
+    status: "idle",
+  },
 ];
 
 const QUICK_PROMPTS = [
@@ -143,7 +179,7 @@ const QUICK_PROMPTS = [
   { icon: GraduationCap, text: "Cara mengurus SKK Tenaga Ahli Sipil Madya — step by step", agent: "skk" },
   { icon: ShieldCheck, text: "Gap analysis ISO 9001:2015 untuk kontraktor konstruksi", agent: "iso" },
   { icon: Building2, text: "Panduan pendirian PT BUJK baru — dari notaris sampai NIB OSS", agent: "legalitas" },
-  { icon: FolderOpen, text: "Template dokumen proyek: dari kontrak sampai BAST-II", agent: "proyek" },
+  { icon: FileCheck, text: "Tolong buatkan draft dokumen penawaran tender untuk proyek Rp 2M", agent: "docgen" },
 ];
 
 function StatusBadge({ status }: { status: AgentStatus }) {
@@ -605,6 +641,147 @@ Proyek Anda sekarang di fase mana? Saya siapkan template dokumen yang sesuai dan
       delay: 2500,
     },
   ],
+  docreview: [
+    { role: "orchestrator", content: "Permintaan review dokumen terdeteksi. Mengaktifkan Agen Document Review untuk validasi, gap analysis, dan deteksi potensi masalah.", delay: 800 },
+    {
+      role: "agent", agentId: "docreview",
+      content: `Saya bantu Anda melakukan review dan validasi dokumen usaha secara menyeluruh — dari OCR, gap analysis, hingga deteksi expiry.
+
+**LAYANAN DOCUMENT REVIEW YANG SAYA BERIKAN:**
+
+🔍 **OCR & Ekstraksi Dokumen:**
+• Baca isi dokumen PDF/scan secara otomatis
+• Ekstrak data kunci: nama perusahaan, nomor dokumen, tanggal terbit, masa berlaku
+• Identifikasi jenis dokumen dan kelengkapan halaman
+
+⚠️ **Deteksi Mismatch & Inkonsistensi:**
+• Nama perusahaan tidak konsisten antar dokumen
+• Nomor NIB tidak sinkron di SIUJK vs SBU
+• Alamat berbeda antara akta dan NIB
+• KBLI di NIB tidak sesuai dengan subklasifikasi SBU
+
+📅 **Expiry Tracking & Alert:**
+• SBU — masa berlaku 3 tahun (perlu renewal sebelum habis)
+• SKK Tenaga Ahli — berlaku 5 tahun
+• ISO — siklus 3 tahun + surveillance tahunan
+• SIUJK — perpanjangan periodik
+• Status dokumen: ✅ Aktif | ⚠️ Akan habis < 90 hari | ❌ Sudah habis
+
+📋 **Gap Analysis untuk Tender:**
+Banyak perusahaan gagal tender karena dokumen tidak sinkron. Saya bisa deteksi:
+• Dokumen wajib tender yang belum ada
+• Dokumen yang sudah expired saat upload
+• Data perusahaan yang tidak match dengan dokumen pemilihan
+• Format dokumen tidak sesuai persyaratan teknis
+
+🗂️ **Validasi Format & Kelengkapan:**
+• Legalisasi & cap basah
+• Tanda tangan pejabat berwenang
+• Stempel instansi penerbit
+• Kesesuaian format dengan standar LPJK / OSS / LKPP
+
+Silakan ceritakan dokumen apa yang ingin Anda review, atau upload daftarnya — saya analisis dan berikan laporan gap analysis spesifik.`,
+      delay: 2500,
+    },
+  ],
+  intake: [
+    { role: "orchestrator", content: "Permintaan konsultasi awal terdeteksi. Mengaktifkan Agen Sales & Intake untuk kualifikasi kebutuhan dan rekomendasi layanan.", delay: 800 },
+    {
+      role: "agent", agentId: "intake",
+      content: `Halo! Saya bantu Anda menemukan layanan yang tepat dan memperkirakan proses, biaya, serta langkah selanjutnya.
+
+**KONSULTASI AWAL — TIDAK PERLU BINGUNG MULAI DARI MANA**
+
+Ceritakan situasi Anda. Saya akan langsung menilai:
+
+📊 **Eligibility Check Cepat:**
+Jawab 3 pertanyaan ini dan saya beri rekomendasi:
+1. Perusahaan Anda sudah berdiri atau baru mau didirikan?
+2. Anda bergerak di bidang apa? (konstruksi / konsultan / supplier / lainnya)
+3. Ada kebutuhan mendesak? (mau ikut tender / sertifikat mau habis / proyek baru)
+
+🎯 **Paket Layanan yang Sering Kami Rekomendasikan:**
+
+**Paket Startup Contractor (BUJK Baru):**
+→ Pendirian PT + NIB OSS + SBU K1 + 2 SKK Tenaga Ahli
+→ Estimasi: 6–10 minggu | Rekomendasi untuk: BUJK baru yang mau masuk tender daerah
+
+**Paket Tender Ready:**
+→ SBU (upgrade/renewal) + Review dokumen tender + Compliance matrix
+→ Estimasi: 2–4 minggu | Rekomendasi untuk: perusahaan yang sudah ada tapi mau mulai tender
+
+**Paket ISO & Compliance:**
+→ ISO 9001 + SMK3 + Audit readiness
+→ Estimasi: 3–6 bulan | Rekomendasi untuk: perusahaan yang mau naik kualifikasi atau masuk proyek BUMN
+
+**Paket Supply Chain Ready:**
+→ Legalitas usaha + Vendor compliance + Sertifikasi pendukung
+→ Estimasi: 4–8 minggu | Rekomendasi untuk: supplier/vendor yang mau masuk ekosistem proyek besar
+
+💰 **Estimasi Biaya (Gambaran Umum):**
+• SBU Kecil (K1): Rp 3–7 juta
+• SKK Tenaga Ahli (per orang): Rp 2–4 juta
+• ISO 9001 (implementasi + sertifikasi): Rp 25–60 juta
+• SMK3: Rp 20–50 juta
+• Paket Startup Contractor lengkap: mulai Rp 15 juta
+
+Ceritakan kebutuhan Anda lebih spesifik — saya buat estimasi yang akurat dan langkah-langkah yang perlu segera diambil.`,
+      delay: 2500,
+    },
+  ],
+  docgen: [
+    { role: "orchestrator", content: "Permintaan pembuatan draft dokumen terdeteksi. Mengaktifkan Agen Document Generator — memilih template dan menyiapkan struktur dokumen sesuai kebutuhan.", delay: 800 },
+    {
+      role: "agent", agentId: "docgen",
+      content: `Saya bantu draft dokumen perusahaan Anda — berbasis template terstruktur, siap direview tim pusat sebelum digunakan resmi.
+
+**DOKUMEN YANG BISA SAYA DRAFTKAN:**
+
+📋 **Dokumen Tender & Penawaran:**
+□ Surat Penawaran Harga (format Perpres 12/2021)
+□ Dokumen administrasi kualifikasi — daftar isian
+□ Metode Pelaksanaan Pekerjaan (MPP)
+□ Jadwal Pelaksanaan (Kurva S)
+□ Compliance Matrix berdasarkan Dokumen Pemilihan
+□ Surat Pernyataan (tidak masuk daftar hitam, tidak sedang kontrak eksklusif, dll.)
+□ Checklist kelengkapan penawaran final
+
+📁 **Dokumen Legalitas & Perizinan:**
+□ Draft surat permohonan izin usaha
+□ Surat kuasa pengurus dokumen
+□ Pernyataan domisili usaha
+□ Surat keterangan susunan pengurus
+□ Dokumen perubahan anggaran dasar
+
+🏅 **Dokumen Sertifikasi:**
+□ Surat permohonan SBU / SKK ke asosiasi
+□ Profil badan usaha untuk keperluan sertifikasi LPJK
+□ CV tenaga ahli (format SIKI LPJK)
+□ Rekaman pengalaman perusahaan & proyek
+
+📦 **Dokumen Proyek:**
+□ Draft kontrak kerja konstruksi (KKK) — sesuai UU 2/2017
+□ Berita Acara Kemajuan Pekerjaan
+□ Surat Perintah Mulai Kerja (SPMK)
+□ Request for Information (RFI)
+□ Laporan Harian / Mingguan / Bulanan (template PUPR)
+
+⚙️ **Dokumen Sistem Manajemen:**
+□ Kebijakan mutu & K3 perusahaan
+□ Prosedur & instruksi kerja (ISO 9001/SMK3)
+□ Form rekaman mutu & K3
+□ Manual Mutu perusahaan
+
+**ALUR DRAFT → REVIEW → FINAL:**
+1. Saya generate draft berdasarkan input Anda
+2. Draft masuk ke antrian review tim pusat
+3. Tim review & validasi sesuai regulasi
+4. Dokumen final siap digunakan
+
+Untuk draft yang lebih presisi, ceritakan: dokumen apa, untuk proyek / layanan apa, dan profil perusahaan Anda. Saya buat draft yang siap langsung dipakai.`,
+      delay: 2500,
+    },
+  ],
   knowledge: [
     { role: "orchestrator", content: "Pertanyaan umum diterima. Mengakses knowledge base regulasi konstruksi Indonesia. Mendelegasikan ke Agen Knowledge.", delay: 800 },
     {
@@ -671,9 +848,9 @@ export default function AgentHub() {
       role: "orchestrator",
       content: `Selamat datang di OpenClaw Agent Hub — sistem multi-agent AI untuk kebutuhan dokumen dan compliance usaha konstruksi Indonesia.
 
-Saya adalah **Orchestrator** yang menganalisis intent Anda, memecah tugas, dan mendelegasikan ke 8 agen spesialis secara real-time menggunakan OpenAI Agents SDK (GPT-4o) + RAG knowledge base regulasi Indonesia.
+Saya adalah **Orchestrator** yang menganalisis intent Anda, memecah tugas, dan mendelegasikan ke 11 agen spesialis secara real-time menggunakan OpenAI Agents SDK (GPT-4o) + RAG knowledge base regulasi Indonesia.
 
-**8 Agen Spesialis — Siap Bekerja Sekarang:**
+**11 Agen Spesialis — Siap Bekerja Sekarang:**
 • 🏢 **Agen Legalitas** — Pendirian PT/CV, NIB OSS-RBA, KBLI, AHU, NPWP
 • 🛡️ **Agen Perizinan** — SIUJK, IUJK, izin lingkungan, AMDAL, OSS sektoral
 • 🏅 **Agen Sertifikasi SBU** — SBU LPJK (K1/K2/M1/M2/B1/B2/SP), Permen PUPR 8/2022
@@ -682,10 +859,13 @@ Saya adalah **Orchestrator** yang menganalisis intent Anda, memecah tugas, dan m
 • 📄 **Agen Tender** — Go/No-Go scoring, compliance matrix, Perpres 12/2021
 • 📁 **Agen Proyek** — Kontrak KKK, laporan, BAST, klaim, close-out
 • 📚 **Agen Knowledge** — Regulasi terkini, FAQ, draft surat & checklist
+• 🔍 **Agen Document Review** — OCR, validasi, mismatch detection, expiry tracking
+• 🎯 **Agen Sales & Intake** — Lead qualification, konsultasi awal, estimasi biaya & waktu
+• ✍️ **Agen Document Generator** — Draft dokumen legalitas, tender, sertifikasi & proyek
 
 **Cara menggunakannya:** Ketik pertanyaan Anda secara natural — saya deteksi intent dan routing ke agen yang tepat secara otomatis.
 
-Contoh: *"Saya mau upgrade SBU dari K2 ke M1, apa persyaratannya?"* atau *"Bantu saya cek apakah perusahaan saya layak ikut tender Rp 5M ini"*`,
+Contoh: *"Buatkan draft surat penawaran tender Rp 2M"*, *"Cek dokumen SBU saya apakah masih valid"*, atau *"Apa yang saya perlu siapkan untuk ikut tender pertama kali?"*`,
       timestamp: new Date(),
     },
   ]);
@@ -714,6 +894,9 @@ Contoh: *"Saya mau upgrade SBU dari K2 ke M1, apa persyaratannya?"* atau *"Bantu
 
   const detectAgent = (text: string): string => {
     const lower = text.toLowerCase();
+    if (lower.includes("draft") || lower.includes("buatkan") || lower.includes("generate dokumen") || lower.includes("template dokumen") || lower.includes("metode pelaksanaan") || lower.includes("surat penawaran")) return "docgen";
+    if (lower.includes("review dokumen") || lower.includes("cek dokumen") || lower.includes("validasi dokumen") || lower.includes("ocr") || lower.includes("mismatch") || lower.includes("expired") || lower.includes("expiry")) return "docreview";
+    if (lower.includes("konsultasi awal") || lower.includes("estimasi biaya") || lower.includes("paket layanan") || lower.includes("mau mulai") || lower.includes("baru mulai") || lower.includes("berapa biaya") || lower.includes("harga layanan")) return "intake";
     if (lower.includes("sbu") || lower.includes("lpjk") || lower.includes("subklasifikasi") || lower.includes("klasifikasi badan usaha")) return "sbu";
     if (lower.includes("skk") || lower.includes("ska") || lower.includes("skt") || lower.includes("tenaga ahli") || lower.includes("kompetensi kerja") || lower.includes("bnsp") || lower.includes("lsp")) return "skk";
     if (lower.includes("iso") || lower.includes("smk3") || lower.includes("sistem manajemen") || lower.includes("gap analysis") || lower.includes("audit")) return "iso";
@@ -800,7 +983,7 @@ Contoh: *"Saya mau upgrade SBU dari K2 ke M1, apa persyaratannya?"* atau *"Bantu
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
-              8 Agen Aktif
+              11 Agen Aktif
             </div>
             <div className="h-5 w-px bg-slate-700" />
             <Link href="/tender-generator">
@@ -840,7 +1023,7 @@ Contoh: *"Saya mau upgrade SBU dari K2 ke M1, apa persyaratannya?"* atau *"Bantu
 
           {/* Specialist Agents */}
           <div className="p-3 flex-1 overflow-y-auto">
-            <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-widest mb-2">8 Agen Spesialis</p>
+            <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-widest mb-2">11 Agen Spesialis</p>
             <div className="space-y-1.5">
               {agents.map((agent) => (
                 <AgentCard key={agent.id} agent={agent} isActive={activeAgent === agent.id} />
@@ -856,7 +1039,7 @@ Contoh: *"Saya mau upgrade SBU dari K2 ke M1, apa persyaratannya?"* atau *"Bantu
                 <p className="text-[9px] text-slate-500">Pesan</p>
               </div>
               <div className="bg-slate-800 rounded-lg p-2">
-                <p className="text-xs font-bold text-white">8</p>
+                <p className="text-xs font-bold text-white">11</p>
                 <p className="text-[9px] text-slate-500">Agen</p>
               </div>
               <div className="bg-slate-800 rounded-lg p-2">
@@ -925,7 +1108,7 @@ Contoh: *"Saya mau upgrade SBU dari K2 ke M1, apa persyaratannya?"* atau *"Bantu
               </Button>
             </div>
             <p className="text-xs text-slate-400 mt-2 text-center">
-              OpenClaw • 8 Agen Spesialis • OpenAI Agents SDK • DokumenTender.com
+              OpenClaw • 11 Agen Spesialis • OpenAI Agents SDK • DokumenTender.com
             </p>
           </div>
         </main>

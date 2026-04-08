@@ -307,7 +307,7 @@ export default function Dashboard() {
                     <Badge className="bg-amber-500 text-slate-900 border-0 text-xs">AI ENGINE</Badge>
                   </h3>
                   <p className="text-slate-400 text-sm mt-1">
-                    8 Agen Spesialis: Legalitas, Perizinan, SBU, SKK, ISO/SMK3, Tender, Proyek & Knowledge
+                    11 Agen Spesialis: Legalitas, Perizinan, SBU, SKK, ISO/SMK3, Tender, Proyek, Knowledge, Document Review, Sales & Intake, Document Generator
                   </p>
                 </div>
               </div>
