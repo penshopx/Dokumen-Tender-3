@@ -651,15 +651,17 @@ export default function SBUPage() {
                         ))}
                       </div>
                     </CardContent>
-                    <CardFooter className="pt-0 gap-2">
+                    <CardFooter className="pt-0 gap-2 flex-wrap">
                       <Button variant="outline" size="sm" onClick={() => openChecklist(gredKey)} data-testid={`button-checklist-${gredKey}`}>
-                        <ClipboardList className="w-4 h-4 mr-1" /> Buka Checklist Interaktif
+                        <ClipboardList className="w-4 h-4 mr-1" /> Checklist Interaktif
                       </Button>
-                      <Link href="/agent-hub">
-                        <Button size="sm" data-testid={`button-konsultasi-gred-${gredKey}`}>
-                          <Zap className="w-4 h-4 mr-1" /> Konsultasi AI
-                        </Button>
-                      </Link>
+                      <ConsultationModal
+                        serviceType="sbu"
+                        serviceLabel={`SBU Gred ${gredKey}`}
+                        triggerLabel={`Urus SBU Gred ${gredKey}`}
+                        triggerSize="sm"
+                        data-testid={`button-konsultasi-gred-${gredKey}`}
+                      />
                     </CardFooter>
                   </Card>
                 </TabsContent>

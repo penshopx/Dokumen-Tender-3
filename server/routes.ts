@@ -706,6 +706,437 @@ export async function registerRoutes(
     }
   });
 
+  // ─── CHAT AI ─────────────────────────────────────────────────────────────────
+
+  app.post("/api/chat", async (req: any, res) => {
+    try {
+      const { message, history = [] } = req.body;
+      if (!message || typeof message !== "string") {
+        return res.status(400).json({ message: "Pesan tidak boleh kosong" });
+      }
+
+      const q = message.toLowerCase().trim();
+
+      // ─── Knowledge base lengkap DokumenTender ─────────────────────────
+      const kb: Record<string, { keywords: string[]; answer: string }> = {
+        sbu_gred: {
+          keywords: ["gred sbu", "kualifikasi sbu", "k1 k2", "m1 m2", "b1 b2", "kecil menengah besar", "gred", "grednya", "sbu kontraktor", "klasifikasi sbu", "nilai paket sbu"],
+          answer: `**Gred Kualifikasi SBU Kontraktor (PP 28/2025 & Permen PU 6/2025):**
+
+• **K1 (Kecil-1):** Modal Rp 50-250 juta, min. 1 SKK Terampil, max. paket Rp 1 M
+• **K2 (Kecil-2):** Modal Rp 250 juta-1 M, min. 2 SKK (1 Muda), max. paket Rp 2,5 M
+• **M1 (Menengah-1):** Modal Rp 1-5 M, min. 1 SKK Madya + 2 Muda, max. Rp 10 M
+• **M2 (Menengah-2):** Modal Rp 5-25 M, min. 2 SKK Madya, max. Rp 50 M
+• **B1 (Besar-1):** Modal Rp 25-500 M, min. 3 SKK Madya + 1 Utama, max. Rp 250 M
+• **B2 (Besar-2):** Modal > Rp 500 M, min. 5 SKK (2 Utama), tidak ada batas nilai
+
+Butuh bantuan proses? Klik **Konsultasi Gratis** di halaman SBU kami.`,
+        },
+        sbu_proses: {
+          keywords: ["proses sbu", "cara daftar sbu", "pengajuan sbu", "alur sbu", "tahapan sbu", "berapa lama sbu"],
+          answer: `**Alur Pengajuan SBU Digital (8 Tahap via LPJK 2025):**
+
+1. **Registrasi** di portal SIKI LPJK
+2. **Input Data Badan Usaha** (NPWP, NIB, akta)
+3. **Upload Dokumen** — modal, kepemilikan aset, lapkeu
+4. **Input Data SKK** tenaga ahli
+5. **Verifikasi Asosiasi** (anggota GAPENSI, INKINDO, dll)
+6. **Review LPJK** + pembayaran PNBP
+7. **Penerbitan SBU** digital
+8. **Integrasi SIKI** — SBU aktif di sistem OSS
+
+Estimasi waktu: **14-21 hari kerja** setelah dokumen lengkap.
+Tim kami membantu dari tahap 1 s/d 8. Hubungi kami untuk mulai!`,
+        },
+        sbu_dokumen: {
+          keywords: ["dokumen sbu", "syarat sbu", "persyaratan sbu", "upload sbu"],
+          answer: `**Dokumen yang Dibutuhkan untuk SBU:**
+
+📋 **Dokumen Perusahaan:**
+• Akta pendirian + perubahan terakhir
+• Pengesahan Kemenkumham (AHU online)
+• NIB dari OSS
+• NPWP Badan Usaha
+• Rekening Koran 3 bulan terakhir (modal kerja)
+
+👤 **Dokumen Tenaga Ahli SKK:**
+• SKK/SKA/SKT yang masih berlaku
+• KTP + NPWP penanggung jawab
+• Perjanjian kerja tenaga ahli
+
+📊 **Dokumen Keuangan:**
+• Laporan keuangan 2 tahun terakhir
+• Neraca & laba rugi
+• Bukti kepemilikan aset (sesuai gred)
+
+Kami bantu persiapkan semua dokumen ini — hubungi tim kami!`,
+        },
+        skk_info: {
+          keywords: ["skk", "ska", "skt", "sertifikat kompetensi", "tenaga ahli", "tenaga terampil"],
+          answer: `**Sertifikat Kompetensi Kerja (SKK) Konstruksi:**
+
+**SKK Tenaga Ahli (Jenjang 7-9):**
+• Ahli Muda (Jenjang 7) — min. S1 + 2 thn pengalaman
+• Ahli Madya (Jenjang 8) — min. S1 + 5 thn / S2 + 2 thn
+• Ahli Utama (Jenjang 9) — min. S1 + 10 thn
+
+**SKK Tenaga Terampil (Jenjang 1-6):**
+• Jenjang 1-3: Operator, Mandor dasar
+• Jenjang 4-6: Teknisi, Pelaksana terampil
+
+**Proses:**
+1. Daftar ke LSP (Lembaga Sertifikasi Profesi) terakreditasi
+2. Ajukan portofolio pengalaman kerja
+3. Uji kompetensi (tertulis + praktik)
+4. Penerbitan SKK oleh LPJK
+
+Masa berlaku SKK: **5 tahun**, dapat diperpanjang.
+Butuh bantuan? Konsultasikan dengan agen SKK kami!`,
+        },
+        legalitas: {
+          keywords: ["legalitas", "pendirian pt", "buat pt", "buat cv", "nib", "npwp badan usaha", "akta notaris", "kemenkumham"],
+          answer: `**Layanan Legalitas Badan Usaha:**
+
+🏢 **Pendirian Badan Usaha:**
+• PT (Perseroan Terbatas) — modal minimal Rp 50 juta
+• CV (Commanditaire Vennootschap) — lebih fleksibel
+• Firma — usaha bersama
+• Koperasi — berbasis anggota
+
+📄 **Dokumen yang Diurus:**
+• Akta notaris pendirian (notaris kami rekomendasikan)
+• Pengesahan AHU (Kemenkumham) — online 1-3 hari
+• NIB via OSS (Nomor Induk Berusaha)
+• NPWP Badan Usaha (Pajak)
+• KBLI yang sesuai bidang usaha
+
+⏱️ **Estimasi Waktu:**
+• PT/CV lengkap: 7-14 hari kerja
+• NIB OSS: 1-3 hari
+• NPWP: 1-5 hari
+
+Layanan kami mencakup konsultasi struktur usaha, pengurusan end-to-end, dan pendampingan pasca-pendirian.`,
+        },
+        perizinan: {
+          keywords: ["perizinan", "siujk", "iujk", "izin usaha konstruksi", "oss rba", "oss-rba", "izin operasional"],
+          answer: `**Layanan Perizinan Usaha Konstruksi:**
+
+🔐 **SIUJK / IUJK (Izin Usaha Jasa Konstruksi):**
+• Syarat utama: SBU aktif + NPWP + NIB
+• Diurus di Dinas PUPR setempat
+• Masa berlaku: 3 tahun (dapat diperpanjang)
+
+🌐 **OSS-RBA (Online Single Submission - Risk Based Approach):**
+Sesuai PP No. 28/2025, izin berusaha berbasis risiko:
+• **Risiko Rendah** → hanya butuh NIB
+• **Risiko Menengah Rendah** → NIB + Pernyataan Mandiri
+• **Risiko Menengah Tinggi** → NIB + Sertifikat Standar (verifikasi)
+• **Risiko Tinggi** → NIB + Izin Penuh (paling ketat)
+
+Mayoritas kegiatan konstruksi masuk kategori **Menengah Tinggi** yang memerlukan verifikasi teknis.
+
+Kami membantu proses OSS-RBA dari awal hingga terbit izin!`,
+        },
+        iso_smk3: {
+          keywords: ["iso", "smk3", "iso 9001", "iso 14001", "iso 45001", "ohsas", "sistem manajemen", "k3"],
+          answer: `**Sertifikasi ISO & SMK3:**
+
+🏆 **ISO 9001:2015** (Manajemen Mutu)
+• 10 klausul, fokus proses & kepuasan pelanggan
+• Wajib untuk tender proyek pemerintah besar
+• Audit surveillance setiap tahun
+
+🌿 **ISO 14001:2015** (Manajemen Lingkungan)
+• Pengelolaan dampak lingkungan
+• Wajib untuk proyek AMDAL/UKL-UPL
+• Sinergi dengan ISO 9001 (Integrated)
+
+⛑️ **ISO 45001:2018** (K3 / Keselamatan Kerja)
+• Standar K3 internasional
+• Menggantikan OHSAS 18001
+• Cocok untuk kontraktor & vendor konstruksi
+
+🇮🇩 **SMK3** (Sistem Manajemen K3 Nasional)
+• Berdasarkan PP No. 50/2012 & Permen PUPR 10/2021
+• Penilaian: Pratama (60%), Madya (85%), Utama (>=85%)
+• Wajib untuk perusahaan >100 karyawan atau risiko tinggi
+
+Paket **ISO 9001 + SMK3** paling populer untuk tender konstruksi.`,
+        },
+        tender: {
+          keywords: ["tender", "dokumen tender", "pengadaan", "penawaran", "boq", "rab", "e-purchasing", "perpres 46", "perpres 16"],
+          answer: `**Layanan Dokumen Tender & Pengadaan:**
+
+📋 **Perpres 46/2025 (Menggantikan Perpres 16/2018):**
+• Pengadaan Langsung: s.d. Rp 200 juta
+• Tender: di atas Rp 200 juta
+• e-Purchasing via e-katalog untuk item standar
+
+📝 **Dokumen yang Kami Siapkan:**
+• Surat Penawaran + Jaminan Penawaran
+• Spesifikasi Teknis & Metode Pelaksanaan
+• BOQ (Bill of Quantities)
+• RAB & Analisis Harga Satuan
+• RK3K (Rencana K3 Kontrak)
+• Pakta Integritas & Pernyataan
+• Pakta Komitmen Pemenuhan Syarat
+
+🤖 **Generator Dokumen (9 Template):**
+Buka halaman **Generator Dokumen** untuk buat dokumen tender secara instan!`,
+        },
+        proyek: {
+          keywords: ["dokumen proyek", "kontrak", "berita acara", "bast", "spmk", "laporan harian", "addendum"],
+          answer: `**Dokumen Proyek Konstruksi:**
+
+📑 **Dokumen Kontrak & Pelaksanaan:**
+• SPMK (Surat Perintah Mulai Kerja)
+• Kontrak konstruksi sesuai Permen PUPR 22/2023
+• Addendum Kontrak
+• RK3K (Rencana K3 Kontrak)
+
+📊 **Laporan Pekerjaan:**
+• Laporan Harian Pelaksanaan
+• Laporan Mingguan & Bulanan
+• Berita Acara Kemajuan Pekerjaan
+• Mutual Check (MC 0 s/d MC 100)
+
+✅ **Serah Terima:**
+• BA Serah Terima Pertama (PHO)
+• BA Serah Terima Akhir (FHO)
+• BAST Pekerjaan
+
+Semua template tersedia di **Generator Dokumen** platform kami!`,
+        },
+        mini_apps: {
+          keywords: ["mini apps", "kalkulator", "tools", "hitung", "analisis tender", "go no go", "rabs", "rab", "hpp material"],
+          answer: `**Mini Apps DokumenTender (8 Tools Instan):**
+
+🧮 **Tools yang Tersedia:**
+1. **Kalkulator RAB Cepat** — estimasi biaya proyek per m²
+2. **Go/No-Go Tender Analyzer** — 7 dimensi skor (margin, kapasitas, pengalaman, dll)
+3. **Estimasi Biaya SBU** — biaya pengurusan per gred
+4. **Kalkulator SKK** — estimasi biaya sertifikasi per jenjang
+5. **Estimasi ISO/SMK3** — biaya sertifikasi per lingkup
+6. **Checker Compliance Tender** — checklist 30+ poin
+7. **Kalkulator HPP Material** — harga pokok material
+8. **Progress Tracker** — estimasi progres vs deadline
+
+Semua tools berjalan di browser, langsung tanpa registrasi.
+Akses di menu **Mini Apps** atau halaman /mini-apps`,
+        },
+        doc_generator: {
+          keywords: ["generator dokumen", "template", "surat penawaran", "pakta integritas", "metode pelaksanaan", "generate doc"],
+          answer: `**Generator Dokumen (9 Template Siap Pakai):**
+
+📄 **Template Tersedia:**
+1. **Surat Penawaran** — termasuk rincian harga & jaminan
+2. **Pakta Integritas** — sesuai Perpres 46/2025
+3. **Surat Pernyataan** — tidak pailit, tidak blacklist, dll
+4. **Metode Pelaksanaan** — tahapan kerja & mobilisasi
+5. **RK3K** — Rencana K3 Kontrak sesuai Permen PUPR 10/2021
+6. **SPMK** — Surat Perintah Mulai Kerja
+7. **BA Kemajuan Pekerjaan** — berita acara progres
+8. **BAST-1/PHO** — serah terima pertama
+9. **Addendum Kontrak** — perubahan kontrak
+
+✨ **Cara Gunakan:**
+• Isi data proyek di form
+• Klik "Generate Dokumen"
+• Dokumen tersimpan otomatis ke akun Anda
+• Unduh atau salin teks
+
+Akses di halaman **/doc-generator**`,
+        },
+        agent_hub: {
+          keywords: ["openclaw", "agent hub", "ai agent", "11 agen", "agen spesialis", "agent"],
+          answer: `**OpenClaw Agent Hub — 11 Agen Spesialis:**
+
+🤖 **Agen yang Tersedia:**
+1. **Agen Legalitas** — PT/CV, NIB, KBLI, AHU
+2. **Agen Perizinan** — SIUJK, OSS-RBA, izin sektoral
+3. **Agen SBU** — kualifikasi, gred, alur LPJK
+4. **Agen SKK** — sertifikasi tenaga ahli & terampil
+5. **Agen ISO/SMK3** — sistem manajemen & K3
+6. **Agen Tender** — strategi & dokumen penawaran
+7. **Agen Proyek** — kontrak, laporan, serah terima
+8. **Agen Knowledge** — regulasi & peraturan konstruksi
+9. **Agen Doc Review** — cek & revisi dokumen
+10. **Agen Sales & Intake** — onboarding & konsultasi awal
+11. **Agen Doc Generator** — buat dokumen otomatis
+
+Setiap pertanyaan diproses oleh Orchestrator yang menentukan agen terbaik untuk menjawab.
+
+Akses di **/agent-hub**`,
+        },
+        harga: {
+          keywords: ["harga", "biaya", "tarif", "berapa", "cost", "fee", "bayar"],
+          answer: `**Info Tarif Layanan DokumenTender:**
+
+Biaya bervariasi tergantung jenis layanan, kompleksitas, dan lokasi. Berikut estimasi umum:
+
+💼 **Legalitas:**
+• PT: Rp 3-7 juta (all-in termasuk AHU, NIB, NPWP)
+• CV: Rp 1,5-3 juta
+
+🏆 **SBU:**
+• K1: Rp 5-8 juta | K2: Rp 7-12 juta
+• M1: Rp 12-18 juta | M2: Rp 18-25 juta
+• B1: Rp 25-40 juta | B2: Rp 40+ juta
+
+📜 **SKK:**
+• Ahli Muda: Rp 3-5 juta | Madya: Rp 4-7 juta | Utama: Rp 6-10 juta
+
+🏅 **ISO/SMK3:**
+• ISO 9001 saja: Rp 15-30 juta
+• Paket ISO 9001 + SMK3: Rp 25-45 juta
+
+*Harga termasuk pendampingan, konsultasi, dan pengerjaan dokumen. Tidak termasuk PNBP ke LPJK.*
+
+**Konsultasi gratis** untuk estimasi harga yang akurat sesuai kebutuhan Anda!`,
+        },
+        registrasi: {
+          keywords: ["daftar", "registrasi", "login", "masuk", "akun", "sign up", "cara mulai"],
+          answer: `**Cara Mulai Menggunakan Platform:**
+
+1. **Klik "Masuk / Daftar"** di pojok kanan atas
+2. **Login** menggunakan akun Replit atau Google
+3. **Pilih jenis akun**: Kontraktor, Konsultan, Vendor, Supplier, Tenaga Kerja, atau Masyarakat
+4. **Isi profil** perusahaan/pribadi
+5. **Mulai** akses semua fitur!
+
+✅ **Yang Bisa Dilakukan Tanpa Login:**
+• Lihat semua halaman layanan (SBU, SKK, dll)
+• Akses Mini Apps & kalkulator
+• Generate dokumen dasar
+• Verifikasi dokumen via QR
+• Ajukan konsultasi
+
+🔒 **Dengan Login:**
+• Simpan riwayat dokumen
+• Tracking status konsultasi
+• Notifikasi real-time
+• Profil tersimpan di database`,
+        },
+        kontak: {
+          keywords: ["kontak", "hubungi", "telepon", "email", "whatsapp", "wa", "cs", "customer service"],
+          answer: `**Cara Menghubungi Tim DokumenTender:**
+
+📱 **Konsultasi Gratis:**
+Gunakan tombol "Konsultasi Gratis" di setiap halaman layanan — tim kami akan menghubungi Anda dalam 1×24 jam.
+
+🤖 **AI Chat (24/7):**
+• Halaman /agent-hub untuk konsultasi AI mendalam
+• Chatbot di pojok kiri bawah untuk pertanyaan umum
+
+📋 **Form Konsultasi:**
+• Isi nama, email, nomor HP, dan pertanyaan
+• Tim kami follow-up via WhatsApp atau email
+
+*Kami melayani seluruh Indonesia, dengan jaringan agen di 34 provinsi.*`,
+        },
+        regulasi: {
+          keywords: ["regulasi", "peraturan", "pp 28", "perpres 46", "permen pu", "permen pupr", "uujk", "hukum konstruksi"],
+          answer: `**Regulasi Penting Industri Konstruksi 2025:**
+
+📜 **Pengadaan Barang/Jasa:**
+• **Perpres 46/2025** — menggantikan Perpres 16/2018 & 12/2021
+• Threshold Pengadaan Langsung naik → s.d. Rp 200 juta
+
+🏛️ **Perizinan Berusaha:**
+• **PP 28/2025** — OSS-RBA terbaru
+• Penyederhanaan izin berbasis risiko
+
+🏗️ **SBU & Konstruksi:**
+• **Permen PU 6/2025** — SBU & klasifikasi terbaru
+• **UU 2/2017** tentang Jasa Konstruksi
+
+⛑️ **K3 & Kontrak:**
+• **Permen PUPR 10/2021** — SMKK & RK3K wajib
+• **Permen PUPR 22/2023** — Kontrak jasa konstruksi
+
+Platform kami selalu update mengikuti perubahan regulasi terbaru!`,
+        },
+      };
+
+      // Find best matching answer
+      let bestAnswer = "";
+      let bestScore = 0;
+
+      for (const [, item] of Object.entries(kb)) {
+        let score = 0;
+        for (const kw of item.keywords) {
+          if (q.includes(kw)) {
+            // Exact phrase match: high weight based on word count
+            score += kw.split(" ").length * 5;
+          }
+        }
+        // Partial word matching — only for longer words, lower weight
+        for (const kw of item.keywords) {
+          const words = kw.split(" ");
+          for (const word of words) {
+            if (word.length > 4 && q.includes(word)) score += 1;
+          }
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          bestAnswer = item.answer;
+        }
+      }
+
+      // Greeting detection
+      const greetings = ["halo", "hai", "hello", "hi", "selamat", "pagi", "siang", "malam", "sore"];
+      const isGreeting = greetings.some(g => q.includes(g)) && q.length < 30;
+
+      if (isGreeting) {
+        bestAnswer = `**Halo! Selamat datang di DokumenTender.com 👋**
+
+Saya asisten AI platform ini. Saya siap membantu Anda dengan:
+
+🏗️ **Layanan Konstruksi:**
+• Legalitas Usaha (PT/CV/NIB)
+• Perizinan & OSS-RBA
+• Sertifikasi SBU (Badan Usaha)
+• Sertifikasi SKK (Tenaga Ahli)
+• ISO 9001 / SMK3 / ISO 45001
+• Dokumen Tender & Proyek
+
+🔧 **Tools Digital:**
+• Mini Apps (kalkulator, analyzer)
+• Generator Dokumen (9 template)
+• OpenClaw Agent Hub (11 agen AI)
+
+Silakan tanyakan apa saja tentang layanan kami!`;
+      } else if (!bestAnswer || bestScore < 2) {
+        bestAnswer = `Terima kasih atas pertanyaan Anda tentang: **"${message}"**
+
+Saya tidak menemukan jawaban spesifik dalam knowledge base saya untuk pertanyaan tersebut. Namun, tim DokumenTender.com siap membantu Anda!
+
+**Cara mendapatkan bantuan lebih lanjut:**
+• 💬 Klik **Konsultasi Gratis** di halaman layanan yang relevan
+• 🤖 Gunakan **OpenClaw Agent Hub** (/agent-hub) untuk konsultasi AI mendalam
+• 📋 Atau tanyakan tentang:
+  - SBU (gred, proses, dokumen)
+  - SKK (tenaga ahli, sertifikasi)
+  - Legalitas (PT/CV/NIB)
+  - Perizinan & OSS-RBA
+  - ISO/SMK3
+  - Tender & Proyek
+  - Harga layanan
+  - Regulasi terbaru`;
+      }
+
+      // Simulate slight delay for natural feel
+      await new Promise(r => setTimeout(r, 200));
+
+      res.json({ 
+        reply: bestAnswer,
+        timestamp: new Date().toISOString(),
+      });
+    } catch (err) {
+      res.status(500).json({ message: "Gagal memproses pesan" });
+    }
+  });
+
   // ─── CONSULTATIONS ──────────────────────────────────────────────────────────
 
   // Submit consultation request (public – works with or without login)

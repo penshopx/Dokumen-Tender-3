@@ -878,6 +878,7 @@ Contoh: *"Buatkan draft surat penawaran tender Rp 2M"*, *"Cek dokumen SBU saya a
   const [input, setInput] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
   const [activeAgent, setActiveAgent] = useState<string | null>(null);
+  const [sessionId, setSessionId] = useState<number | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -913,6 +914,18 @@ Contoh: *"Buatkan draft surat penawaran tender Rp 2M"*, *"Cek dokumen SBU saya a
     return "knowledge";
   };
 
+  // Persist message to backend (only if logged in + sessionId exists)
+  const persistMessage = async (currentSessionId: number, role: string, agentId: string | null, content: string) => {
+    try {
+      await fetch(`/api/agent-sessions/${currentSessionId}/messages`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ role, agentId, content }),
+      });
+    } catch { /* silent — persistence is best-effort */ }
+  };
+
   const handleSend = async (text?: string) => {
     const messageText = text || input.trim();
     if (!messageText || isProcessing) return;
@@ -924,6 +937,29 @@ Contoh: *"Buatkan draft surat penawaran tender Rp 2M"*, *"Cek dokumen SBU saya a
     const detectedAgentId = detectAgent(messageText);
     const flow = DEMO_FLOWS[detectedAgentId] || DEMO_FLOWS.knowledge;
 
+    // Create or reuse session for logged-in users
+    let currentSessionId = sessionId;
+    if (user && !currentSessionId) {
+      try {
+        const res = await fetch("/api/agent-sessions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({ title: messageText.slice(0, 60), activeAgents: [detectedAgentId] }),
+        });
+        if (res.ok) {
+          const session = await res.json();
+          currentSessionId = session.id;
+          setSessionId(session.id);
+        }
+      } catch { /* silent */ }
+    }
+
+    // Save user message to backend
+    if (currentSessionId) {
+      await persistMessage(currentSessionId, "user", null, messageText);
+    }
+
     const orcThinkId = addMessage({ role: "orchestrator", content: "", isThinking: true });
     await new Promise((r) => setTimeout(r, 600));
 
@@ -931,6 +967,9 @@ Contoh: *"Buatkan draft surat penawaran tender Rp 2M"*, *"Cek dokumen SBU saya a
       await new Promise((r) => setTimeout(r, step.delay));
       if (step.role === "orchestrator") {
         updateMessage(orcThinkId, { content: step.content, isThinking: false });
+        if (currentSessionId) {
+          await persistMessage(currentSessionId, "orchestrator", null, step.content);
+        }
       } else if (step.role === "agent" && step.agentId) {
         setActiveAgent(step.agentId);
         updateAgentStatus(step.agentId, "thinking");
@@ -939,6 +978,9 @@ Contoh: *"Buatkan draft surat penawaran tender Rp 2M"*, *"Cek dokumen SBU saya a
         updateAgentStatus(step.agentId, "working");
         await new Promise((r) => setTimeout(r, 600));
         updateMessage(agentThinkId, { content: step.content, isThinking: false });
+        if (currentSessionId) {
+          await persistMessage(currentSessionId, "agent", step.agentId, step.content);
+        }
         updateAgentStatus(step.agentId, "done");
         setTimeout(() => {
           updateAgentStatus(step.agentId!, "idle");

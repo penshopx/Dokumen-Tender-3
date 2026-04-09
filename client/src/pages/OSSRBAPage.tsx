@@ -503,11 +503,13 @@ export default function OSSRBAPage() {
                       >
                         <ClipboardList className="w-4 h-4 mr-1" /> Buka Checklist Interaktif
                       </Button>
-                      <Link href="/agent-hub">
-                        <Button size="sm" data-testid={`button-konsultasi-${risikoKey}`}>
-                          <Zap className="w-4 h-4 mr-1" /> Konsultasi AI
-                        </Button>
-                      </Link>
+                      <ConsultationModal
+                        serviceType="perizinan"
+                        serviceLabel={`OSS-RBA Risiko ${risikoKey}`}
+                        triggerLabel={`Urus Izin ${risikoKey}`}
+                        triggerSize="sm"
+                        data-testid={`button-konsultasi-${risikoKey}`}
+                      />
                     </CardFooter>
                   </Card>
 

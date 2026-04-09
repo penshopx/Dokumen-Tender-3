@@ -525,15 +525,17 @@ export default function SKKPage() {
                           ))}
                         </div>
                       </CardContent>
-                      <CardFooter className="pt-0 gap-2">
+                      <CardFooter className="pt-0 gap-2 flex-wrap">
                         <Button variant="outline" size="sm" onClick={() => openChecklist(katKey)} data-testid={`button-checklist-${katKey}`}>
                           <ClipboardList className="w-4 h-4 mr-1" /> Checklist Interaktif
                         </Button>
-                        <Link href="/agent-hub">
-                          <Button size="sm" data-testid={`button-konsultasi-kat-${katKey}`}>
-                            <Zap className="w-4 h-4 mr-1" /> Tanya AI
-                          </Button>
-                        </Link>
+                        <ConsultationModal
+                          serviceType="skk"
+                          serviceLabel={`SKK ${katKey}`}
+                          triggerLabel={`Urus SKK ${katKey}`}
+                          triggerSize="sm"
+                          data-testid={`button-konsultasi-kat-${katKey}`}
+                        />
                       </CardFooter>
                     </Card>
                   </div>

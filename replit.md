@@ -35,7 +35,11 @@ DokumenTender.com adalah platform digital terpadu untuk layanan legalitas, periz
 - **SBUPage** (`/sbu`): Halaman SBU komprehensif per PP 28/2025 & Permen PU 6/2025 — 6 gred kualifikasi (K1/K2/M1/M2/B1/B2) dengan persyaratan SDM SKK, dokumen, modal, PNBP; Checklist interaktif per gred; Subklasifikasi lookup (20 subklasifikasi: Gedung/Sipil/ME/Spesialis/Konsultan); Alur 8 tahap digital LPJK; Dialog detail perubahan regulasi PP 28/2025 & Permen PU 6/2025; AgentHub flow SBU diperbarui dengan regulasi 2025
 - **ProjectDashboard**: Milestone/history dialog (timeline icon per update-type), tombol "Riwayat" per kartu proyek, update dialog — terhubung ke `/api/projects` dan `/api/project-updates`
 - **FinancialModule**: Bar chart bulanan (Recharts) pemasukan vs pengeluaran, fallback sample data 6 bulan
-- **AgentHub**: 11 agent OpenClaw dengan chat flows dan contoh prompt per spesialisasi
+- **AgentHub**: 11 agent OpenClaw dengan chat flows dan contoh prompt per spesialisasi; sekarang terhubung ke `/api/agent-sessions` untuk persistensi sesi chat (untuk user terautentikasi)
+- **AIChat** (`/ai-chat`): Full chat UI dibangun ulang — memanggil `/api/chat` backend endpoint dengan knowledge base 16 topik (SBU gred/proses/dokumen, SKK, Legalitas, Perizinan, ISO/SMK3, Tender, Proyek, Mini Apps, Generator Dokumen, AgentHub, Harga, Regulasi, dll); quick prompts; copy pesan; clear chat; animasi typing
+- **Chat Backend** (`/api/chat`): Knowledge base rule-based dengan 16+ topik konstruksi Indonesia; algoritma scoring dengan exact phrase match (5×weight) + partial match; deteksi greeting otomatis
+- **Per-gred/kategori ConsultationModal**: SBUPage (per K1/K2/M1/M2/B1/B2), SKKPage (per kategori), OSSRBAPage (per level risiko) — semua tersambung ke `/api/consultations`
+- **MiniAppsPage SaveButton**: Tombol "Simpan Kalkulasi" di AppJaminan dan AppDenda — tersambung ke `/api/saved-calculations` (hanya untuk user terautentikasi)
 - **TenderDocument**: Generator 13 section dokumen tender (BOQ, AHSP, RENCANA K3, dll) dengan template profesional per tipe proyek
 - Database PostgreSQL untuk penyimpanan data (projects, projectUpdates, tenderDocuments, transactions, userProfiles)
 

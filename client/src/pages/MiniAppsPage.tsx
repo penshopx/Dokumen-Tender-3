@@ -7,13 +7,54 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Progress } from "@/components/ui/progress";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/use-auth";
+import { apiRequest } from "@/lib/queryClient";
 import { Link } from "wouter";
 import {
   ArrowLeft, Calculator, FileText, FolderOpen, Plus, Trash2,
   CheckCircle2, Copy, Zap, TrendingUp, AlertTriangle, Info,
   BarChart3, Clock, DollarSign, Layers, RefreshCw, CheckCheck,
-  Package, Star, Activity, Percent, Scale, Calendar, Grid3x3
+  Package, Star, Activity, Percent, Scale, Calendar, Grid3x3,
+  Save, Loader2
 } from "lucide-react";
+
+// ── Shared Save Button ────────────────────────────────────────────────
+function SaveButton({ calcType, title, resultSummary, inputData }: {
+  calcType: string; title: string; resultSummary: string; inputData?: Record<string, unknown>;
+}) {
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const [saving, setSaving] = useState(false);
+
+  if (!user) return null;
+
+  const handleSave = async () => {
+    if (!resultSummary) return;
+    setSaving(true);
+    try {
+      await apiRequest("POST", "/api/saved-calculations", { calcType, title, resultSummary, inputData });
+      toast({ title: "Kalkulasi disimpan!", description: `"${title}" tersimpan di riwayat kalkulasi Anda.` });
+    } catch {
+      toast({ title: "Gagal menyimpan", description: "Coba lagi nanti.", variant: "destructive" });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <Button
+      variant="outline"
+      size="sm"
+      className="text-xs gap-1.5 h-7"
+      onClick={handleSave}
+      disabled={saving || !resultSummary}
+      data-testid={`button-save-calc-${calcType}`}
+    >
+      {saving ? <Loader2 className="w-3 h-3 animate-spin" /> : <Save className="w-3 h-3" />}
+      Simpan
+    </Button>
+  );
+}
 
 // ── Formatters ──────────────────────────────────────────────────────────
 function fmtRp(n: number) {
@@ -82,6 +123,16 @@ function AppJaminan() {
               <div className="hidden sm:block text-[10px] text-muted-foreground text-right leading-relaxed">{r.ket}</div>
             </div>
           ))}
+        </div>
+      )}
+      {hps > 0 && (
+        <div className="flex justify-end mt-2">
+          <SaveButton
+            calcType="jaminan"
+            title={`Jaminan Kontrak HPS ${fmtRp(hps)}`}
+            resultSummary={rows.map(r => `${r.nama}: ${fmtRp(r.nilai)}`).join(" | ")}
+            inputData={{ hps, kontrak, persenUM }}
+          />
         </div>
       )}
       {!hps && <div className="text-center py-6 text-sm text-muted-foreground">Masukkan nilai HPS untuk melihat hasil perhitungan</div>}
@@ -168,6 +219,16 @@ function AppDenda() {
               </div>
             ))}
           </div>
+        </div>
+      )}
+      {kontrak > 0 && (
+        <div className="flex justify-end mt-2">
+          <SaveButton
+            calcType="denda"
+            title={`Denda Keterlambatan Kontrak ${fmtRp(kontrak)}`}
+            resultSummary={`Denda ${hari} hari: ${fmtRp(dendaAkhir)} (maks ${fmtRp(maksDenda)})`}
+            inputData={{ kontrak, hariTerlambat: hari }}
+          />
         </div>
       )}
       {!kontrak && <div className="text-center py-6 text-sm text-muted-foreground">Masukkan nilai kontrak untuk menghitung denda</div>}
