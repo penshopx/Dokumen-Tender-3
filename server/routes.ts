@@ -68,7 +68,7 @@ async function seedDatabase() {
         icon: "FileText",
         title: "Dokumen Tender",
         description: "Generate dan review dokumen penawaran tender secara otomatis sesuai regulasi pengadaan.",
-        features: ["Dokumen administrasi penawaran", "Spesifikasi teknis & metodologi", "Daftar kuantitas & harga (BOQ)", "RAB & analisis harga satuan", "Checklist kepatuhan Perpres 16/2018"],
+        features: ["Dokumen administrasi penawaran", "Spesifikasi teknis & metodologi", "Daftar kuantitas & harga (BOQ)", "RAB & analisis harga satuan", "Checklist kepatuhan Perpres 46/2025"],
         type: "featured",
         featuredLabel: "AI-POWERED",
         anchorId: "mod-tender",

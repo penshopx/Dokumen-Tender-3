@@ -57,7 +57,7 @@ const dokumenTenderDetail = [
       { nama: "Surat Penawaran", ket: "Surat resmi penawaran harga bertandatangan direksi + materai", wajib: true },
       { nama: "Jaminan Penawaran (Bank Garansi)", ket: "2–3% dari nilai HPS — jika dipersyaratkan oleh PPK", wajib: false },
       { nama: "Surat Kuasa", ket: "Jika penandatangan bukan direksi — perlu surat kuasa notarial", wajib: false },
-      { nama: "Pakta Integritas", ket: "Pernyataan tidak melakukan KKN/fraud — Perpres 16/2018", wajib: true },
+      { nama: "Pakta Integritas", ket: "Pernyataan tidak melakukan KKN/fraud — Perpres 46/2025", wajib: true },
       { nama: "Formulir Isian Kualifikasi", ket: "Data perusahaan, pengalaman, personel kunci, SBU", wajib: true },
       { nama: "Daftar Peralatan Utama", ket: "List alat konstruksi yang dimiliki/dikuasai peserta", wajib: true },
       { nama: "Daftar Personel Manajerial", ket: "PM, Site Manager, K3 — nama + SKK/SKA + pengalaman", wajib: true },
@@ -108,14 +108,14 @@ const dokumenTenderDetail = [
 // ─── Regulasi Pengadaan ───────────────────────────────────────────────────
 const regulasiPengadaan = [
   {
-    kode: "Perpres No. 16 Tahun 2018",
-    judul: "Pengadaan Barang/Jasa Pemerintah + Perpres 12/2021",
+    kode: "Perpres No. 46 Tahun 2025",
+    judul: "Pengadaan Barang/Jasa Pemerintah (Pengganti Perpres 16/2018)",
     poin: [
-      "Dasar hukum seluruh proses pengadaan APBN/APBD — berlaku untuk semua kementerian/lembaga/daerah.",
-      "Metode pemilihan: Tender/Seleksi (umum & terbatas), Penunjukan Langsung, Pengadaan Langsung, Sayembara/Kontes.",
-      "Threshold: Pengadaan Langsung konstruksi s.d. Rp 200 juta; Tender di atas Rp 200 juta.",
-      "Penggunaan e-Procurement wajib melalui SPSE (LPSE) — Lembaga Kebijakan Pengadaan Barang/Jasa Pemerintah (LKPP).",
-      "Perpres 12/2021: Penyederhanaan proses, konsolidasi pengadaan, dan penguatan UMKM.",
+      "Regulasi pengadaan pemerintah terbaru — menggantikan Perpres No. 16/2018 dan perubahannya (Perpres 12/2021).",
+      "Metode pemilihan tetap: Tender/Seleksi (umum & terbatas), Penunjukan Langsung, Pengadaan Langsung, Sayembara/Kontes.",
+      "Penguatan penggunaan produk dalam negeri (PDN) dan TKDN — wajib dipenuhi sesuai ambang batas tiap sektor.",
+      "Pengadaan melalui e-Procurement SPSE (LPSE) tetap wajib — seluruh proses dari pengumuman hingga kontrak digital.",
+      "Penyempurnaan mekanisme sanggah, negosiasi harga, dan penggunaan e-Katalog serta e-Purchasing.",
     ],
   },
   {
@@ -210,7 +210,7 @@ const templatePreset = [
   },
 ];
 
-// ─── Checklist Kepatuhan Perpres 16/2018 ────────────────────────────────
+// ─── Checklist Kepatuhan Perpres 46/2025 ────────────────────────────────
 const checklistKepatuhan = [
   { section: "Kelengkapan Dokumen Administrasi", items: [
     { isi: "Surat Penawaran bermaterai dan bertandatangan direksi/kuasa", wajib: true },
@@ -364,7 +364,7 @@ export default function TenderGenerator() {
     const lines = checklistKepatuhan.map(s =>
       `## ${s.section}\n` + s.items.map(i => `${checkState[s.section]?.[i.isi] ? "✅" : "⬜"} ${i.isi}`).join("\n")
     ).join("\n\n");
-    navigator.clipboard.writeText(`CHECKLIST KEPATUHAN TENDER — Perpres 16/2018\n${"─".repeat(50)}\n${lines}\n\nKesiapan: ${checkedItems}/${totalItems} (${complianceProgress}%)`);
+    navigator.clipboard.writeText(`CHECKLIST KEPATUHAN TENDER — Perpres 46/2025\n${"─".repeat(50)}\n${lines}\n\nKesiapan: ${checkedItems}/${totalItems} (${complianceProgress}%)`);
     toast({ title: "Checklist disalin!", description: "Checklist kepatuhan tender tersalin." });
   }
 
@@ -383,7 +383,7 @@ export default function TenderGenerator() {
             <FileText className="w-5 h-5 text-green-600" />
             <span className="font-bold text-slate-800">Dokumen Tender Konstruksi</span>
             <Badge className="text-xs bg-green-100 text-green-800 border border-green-200">AI-Powered</Badge>
-            <Badge className="text-xs bg-blue-100 text-blue-800 border border-blue-200">Perpres 16/2018</Badge>
+            <Badge className="text-xs bg-blue-100 text-blue-800 border border-blue-200">Perpres 46/2025</Badge>
           </div>
           <div className="ml-auto flex gap-2">
             <Button variant="outline" size="sm" onClick={() => { setShowRegDetail(true); setSelectedReg(0); }} data-testid="button-reg-tender">
@@ -402,7 +402,7 @@ export default function TenderGenerator() {
         <div className="grid md:grid-cols-2 gap-6 items-start">
           <div>
             <Badge className="mb-3 bg-green-600 text-white text-xs px-3 py-1">
-              Generator AI × Perpres 16/2018 × Permen PUPR 14/2020
+              Generator AI × Perpres 46/2025 × Permen PUPR 14/2020
             </Badge>
             <h1 className="text-3xl font-bold text-slate-900 mb-3 leading-tight">
               Dokumen Tender<br />
@@ -411,7 +411,7 @@ export default function TenderGenerator() {
             <p className="text-slate-600 leading-relaxed mb-4">
               Platform generate dokumen tender konstruksi bertenaga AI — dari <strong>surat penawaran</strong>,
               <strong> BOQ & RAB</strong>, <strong>metode pelaksanaan</strong>, <strong>RK3K</strong>,
-              hingga <strong>AHSP</strong> sesuai format standar Perpres 16/2018 dan Permen PUPR 14/2020.
+              hingga <strong>AHSP</strong> sesuai format standar Perpres 46/2025 dan Permen PUPR 14/2020.
               Dilengkapi <strong>checklist kepatuhan</strong> dan <strong>template preset</strong> per jenis proyek.
             </p>
             <div className="flex flex-wrap gap-2">
@@ -628,7 +628,7 @@ export default function TenderGenerator() {
             <Card className="border-blue-200 bg-blue-50/40">
               <CardContent className="py-4 flex flex-col sm:flex-row sm:items-center gap-4">
                 <div className="flex-1">
-                  <div className="font-bold text-sm mb-0.5">Checklist Kepatuhan Tender — Perpres 16/2018 + Permen PUPR 14/2020</div>
+                  <div className="font-bold text-sm mb-0.5">Checklist Kepatuhan Tender — Perpres 46/2025 + Permen PUPR 14/2020</div>
                   <div className="text-xs text-muted-foreground">Centang setiap item yang sudah disiapkan sebelum memasukkan dokumen penawaran.</div>
                 </div>
                 <div className="flex items-center gap-3 flex-shrink-0">
