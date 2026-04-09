@@ -41,24 +41,11 @@ const QUICK_PROMPTS = [
 const WELCOME_MESSAGE: Message = {
   id: "welcome",
   role: "assistant",
-  content: `**Halo! Selamat datang di AI Chat DokumenTender.com 👋**
+  content: `Halo! Senang bisa ngobrol dengan Anda di sini.
 
-Saya asisten AI platform ini. Saya siap membantu Anda dengan:
+Saya asisten AI dari DokumenTender.com. Saya cukup paham soal hal-hal seputar **SBU, SKK, legalitas usaha, perizinan OSS-RBA, ISO/SMK3, tender**, sampai **dokumen proyek** konstruksi.
 
-🏗️ **Layanan Konstruksi:**
-• Legalitas Usaha (PT/CV/NIB)
-• Perizinan & OSS-RBA
-• Sertifikasi SBU (Badan Usaha)
-• Sertifikasi SKK (Tenaga Ahli)
-• ISO 9001 / SMK3 / ISO 45001
-• Dokumen Tender & Proyek
-
-🔧 **Tools Digital:**
-• Mini Apps (kalkulator, analyzer)
-• Generator Dokumen (9 template)
-• OpenClaw Agent Hub (11 agen AI)
-
-Silakan tanyakan apa saja tentang layanan kami!`,
+Mau tanya apa dulu? Atau kalau bingung mulai dari mana, cerita saja situasi usahanya — nanti saya bantu arahkan ke langkah yang paling tepat.`,
   timestamp: new Date(),
 };
 

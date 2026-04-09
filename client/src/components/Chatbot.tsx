@@ -24,9 +24,11 @@ function formatMarkdown(text: string): string {
     .replace(/\n/g, '<br/>');
 }
 
-const WELCOME_TEXT = `Halo! Saya asisten AI DokumenTender.
+const WELCOME_TEXT = `Halo! Senang bisa ngobrol dengan Anda.
 
-Tanyakan tentang **SBU**, **SKK**, **Legalitas Usaha**, **Perizinan OSS-RBA**, **ISO/SMK3**, **Tender**, atau **Proyek** — saya siap bantu!`;
+Saya asisten AI DokumenTender — cukup paham soal **SBU, SKK, legalitas usaha, perizinan, ISO/SMK3, tender, dan proyek konstruksi**.
+
+Tanya apa saja, atau ceritakan kondisi usaha Anda dan saya bantu arahkan.`;
 
 const QUICK_QUESTIONS = [
   "Apa itu SBU dan grednya?",
