@@ -1157,14 +1157,35 @@ SPMK ditandatangani PPK dan diserahkan kepada kontraktor sebelum mobilisasi dimu
       // ─── Knowledge Base Komprehensif DokumenTender ────────────────────
       const kb: Record<string, { keywords: string[]; answer: string }> = {
         sbu_gred: {
-          keywords: ["gred sbu", "kualifikasi sbu", "k1 k2", "m1 m2", "b1 b2", "kecil menengah besar", "gred", "grednya", "sbu kontraktor", "klasifikasi sbu", "nilai paket sbu"],
-          answer: `SBU kontraktor punya enam gred kualifikasi yang diatur berdasarkan modal dan kemampuan tenaga ahli.
+          keywords: ["gred sbu", "kualifikasi sbu", "k1 k2", "m1 m2", "b1 b2", "kecil menengah besar", "gred", "grednya", "sbu kontraktor", "klasifikasi sbu", "nilai paket sbu", "batas nilai proyek", "ekuitas sbu", "modal sbu"],
+          answer: `SBU kontraktor punya **7 gred kualifikasi** (K1, K2, K3, M1, M2, B1, B2) berdasarkan **Permen PU No. 6 Tahun 2025**:
 
-Untuk usaha kecil, ada **K1** (modal Rp 50–250 juta, bisa ambil paket s.d. Rp 1 M) dan **K2** (modal sampai Rp 1 M, paket s.d. Rp 2,5 M). Naik ke menengah ada **M1** dan **M2**, dengan batasan nilai paket Rp 10 M dan Rp 50 M. Paling atas ada **B1** dan **B2** untuk kontraktor besar — B2 bahkan tidak ada batas nilai proyeknya.
+**KUALIFIKASI KECIL**
+| Gred | Min. Ekuitas | Batas Nilai 1 Paket | Persyaratan SKK |
+|------|-------------|---------------------|-----------------|
+| **K1** | > Rp 300 juta | Maks Rp 1 miliar | PJT: Jenjang 6 (Ahli Muda); PJSK: Jenjang 6 per subklasifikasi |
+| **K2** | > Rp 300 juta | Maks Rp 2,5 miliar | PJT: Jenjang 6; PJSK: Jenjang 6 per subklasifikasi |
+| **K3** | > Rp 300 juta | Maks Rp 2,5 miliar | PJT: Jenjang 6; PJSK: Jenjang 6 per subklasifikasi |
 
-Masing-masing gred juga mensyaratkan jumlah dan jenjang SKK tenaga ahli yang berbeda. Semakin tinggi gred, semakin banyak SKK Madya dan Utama yang dibutuhkan.
+**KUALIFIKASI MENENGAH**
+| Gred | Min. Ekuitas | Batas Nilai 1 Paket | Persyaratan SKK |
+|------|-------------|---------------------|-----------------|
+| **M1** | > Rp 2 miliar | Maks Rp 10 miliar | PJT: Jenjang 7 (Ahli Madya); PJSK: Jenjang 7 per subklasifikasi |
+| **M2** | > Rp 2 miliar | Maks Rp 50 miliar | PJT: Jenjang 7; PJSK: Jenjang 7–8 per subklasifikasi |
 
-Kalau boleh tahu, Anda sedang menarget gred berapa? Saya bisa bantu jelaskan persyaratan spesifiknya.`,
+**KUALIFIKASI BESAR**
+| Gred | Min. Ekuitas | Batas Nilai 1 Paket | Persyaratan SKK |
+|------|-------------|---------------------|-----------------|
+| **B1** | > Rp 25 miliar | Maks Rp 250 miliar | PJT: Jenjang 8 (Ahli Utama); PJSK: Jenjang 8 per subklasifikasi |
+| **B2** | > Rp 25 miliar | Tak terbatas | PJT: Jenjang 8–9; PJSK: Jenjang 8–9; laporan keuangan audit KAP |
+
+**Catatan penting:**
+- Laporan keuangan Kecil: tidak wajib audit. Menengah–Besar: wajib diaudit KAP teregistrasi
+- PJT dan PJSK **dilarang merangkap jabatan** di perusahaan lain pada subklasifikasi yang sama
+- Untuk K1, boleh merangkap PJBU + PJT + PJSK dalam satu orang
+- Satu SBU dapat memuat **lebih dari satu subklasifikasi** asal tersedia SKK untuk masing-masing
+
+Gred berapa yang sedang ditarget? Saya bisa bantu elaborasi persyaratan lengkapnya.`,
         },
         sbu_proses: {
           keywords: ["proses sbu", "cara daftar sbu", "pengajuan sbu", "alur sbu", "tahapan sbu", "berapa lama sbu"],
@@ -1190,16 +1211,52 @@ Kalau dokumen sudah lengkap, estimasinya **14–21 hari kerja**. Yang paling ser
 Mau saya cek dulu kondisi dokumen yang sudah disiapkan?`,
         },
         sbu_dokumen: {
-          keywords: ["dokumen sbu", "syarat sbu", "persyaratan sbu", "upload sbu"],
-          answer: `Dokumen untuk SBU bisa dikelompokkan jadi tiga bagian utama.
+          keywords: ["dokumen sbu", "syarat sbu", "persyaratan sbu", "upload sbu", "checklist sbu", "berkas sbu", "dokumen legalitas sbu"],
+          answer: `Berikut checklist lengkap dokumen SBU Konstruksi sesuai **Permen PU No. 6 Tahun 2025**:
 
-Pertama, dokumen perusahaan: akta pendirian beserta perubahannya, pengesahan dari Kemenkumham, NIB dari OSS, NPWP badan usaha, dan rekening koran 3 bulan terakhir sebagai bukti modal kerja.
+**A. DOKUMEN LEGALITAS PERUSAHAAN**
+| No | Dokumen | Keterangan |
+|----|---------|-----------|
+| 1 | Akta Pendirian + semua Akta Perubahan | Beserta SK pengesahan Kemenkumham |
+| 2 | SK Pengesahan Badan Hukum (Kemenkumham) | Untuk PT/CV |
+| 3 | NPWP Badan Usaha | Aktif, tidak status non-efektif |
+| 4 | NIB (Nomor Induk Berusaha) | Via OSS-RBA, KBLI sesuai bidang konstruksi |
+| 5 | Akun OSS-RBA aktif | Dapat diakses oleh pengurus |
+| 6 | KTP + NPWP Direksi / PJBU | Seluruh pengurus aktif |
 
-Kedua, dokumen tenaga ahli SKK — ini yang sering jadi hambatan. SKK harus masih berlaku dan tidak boleh dipakai di dua perusahaan sekaligus. Perlu juga KTP, NPWP, dan perjanjian kerja yang sah.
+> ⚠️ **PT Perseorangan tidak dapat mengajukan SBU Konstruksi.**
 
-Ketiga, dokumen keuangan: laporan keuangan dua tahun terakhir, neraca, laba rugi, dan bukti aset yang disesuaikan dengan gred yang ditarget.
+**B. DOKUMEN KEUANGAN**
+| Kualifikasi | Jenis Laporan Keuangan |
+|-------------|----------------------|
+| Kecil (K1–K3) | Laporan keuangan internal + rekening koran 3 bulan terakhir |
+| Menengah (M1–M2) | Laporan keuangan yang diaudit oleh KAP teregistrasi |
+| Besar (B1–B2) | Laporan keuangan audit KAP, menunjukkan ekuitas > Rp 25 miliar |
 
-Ada bagian tertentu yang ingin Anda diskusikan lebih lanjut?`,
+**C. DOKUMEN TENAGA AHLI (PJT & PJSK)**
+| No | Dokumen | Keterangan |
+|----|---------|-----------|
+| 1 | SKK Konstruksi (aktif, tidak kadaluarsa) | Sesuai jabatan kerja & jenjang yang dipersyaratkan |
+| 2 | KTP Tenaga Ahli | Identitas resmi |
+| 3 | NPWP Tenaga Ahli | Aktif |
+| 4 | Ijazah pendidikan terakhir | Dilegalisir |
+| 5 | Surat Penugasan / Kontrak Kerja | Bukti terikat dengan perusahaan |
+| 6 | Surat Pernyataan tidak merangkap jabatan | Bermaterai |
+| 7 | Bukti BPJS Ketenagakerjaan | Dari perusahaan pengusul |
+| 8 | Akun SIMPAN/SIKI LPJK aktif | Untuk proses verifikasi online |
+
+**D. ALUR PENGAJUAN**
+1. Daftar ke **Asosiasi BUJK** terakreditasi (Gapensi, GAPEKSINDO, dll)
+2. Registrasi & input data di **portal SIKI LPJK**
+3. Upload seluruh dokumen di atas
+4. Proses verifikasi oleh asosiasi & **LSBU**
+5. Bayar **PNBP** (Penerimaan Negara Bukan Pajak)
+6. SBU terbit, terintegrasi ke **OSS-RBA**
+
+**Estimasi waktu:** 14–21 hari kerja jika dokumen lengkap
+**Masa berlaku SBU:** 3 tahun, dapat diperpanjang
+
+Bagian mana yang ingin diperjelas?`,
         },
         skk_jabatan_kerja: {
           keywords: ["jabatan kerja skk", "daftar jabatan kerja", "jabatan konstruksi", "ahli teknik jalan", "ahli teknik jembatan", "ahli sumber daya air", "ahli geoteknik", "ahli bangunan gedung", "arsitek skk", "ahli mekanikal", "ahli elektrikal", "ahli k3", "ahli manajemen konstruksi", "ahli manajemen mutu", "operator alat berat", "mandor", "tukang", "surveyor", "juru gambar", "drafter", "pelaksana bangunan", "skk teknik sipil", "skk arsitektur", "skk mekanikal", "skk elektrikal", "skk k3 konstruksi"],
@@ -1248,33 +1305,44 @@ Ada bagian tertentu yang ingin Anda diskusikan lebih lanjut?`,
 Ada 600+ skema sertifikasi SKK di BNSP — daftar di atas adalah yang paling umum dibutuhkan. Jabatan kerja dan jenjang apa yang sedang dicari?`,
         },
         skk_jenjang: {
-          keywords: ["jenjang skk", "jenjang kkni", "jenjang 6", "jenjang 7", "jenjang 8", "ahli muda", "ahli madya", "ahli utama", "jenjang 1", "jenjang 2", "jenjang 3", "jenjang 4", "jenjang 5", "operator", "pelaksana terampil", "perbedaan jenjang", "syarat jenjang skk"],
-          answer: `Jenjang SKK mengikuti 9 tingkat **KKNI (Kerangka Kualifikasi Nasional Indonesia)** sesuai PP No. 28 Tahun 2025:
+          keywords: ["jenjang skk", "jenjang kkni", "jenjang 6", "jenjang 7", "jenjang 8", "jenjang 9", "ahli muda", "ahli madya", "ahli utama", "jenjang 1", "jenjang 2", "jenjang 3", "jenjang 4", "jenjang 5", "operator", "pelaksana terampil", "perbedaan jenjang", "syarat jenjang skk", "kkni konstruksi"],
+          answer: `SKK konstruksi mengikuti **9 jenjang KKNI** sesuai PP No. 28 Tahun 2025 dan SK Dirjen Bina Konstruksi No. 114 Tahun 2024:
 
-**TENAGA TERAMPIL (Jenjang 1–5)**
-| Jenjang | Label | Pendidikan Min. | Pengalaman |
-|---------|-------|-----------------|-----------|
-| 1–2 | Operator Dasar | SD / SMP | – |
-| 3 | Pelaksana Terampil Muda | SMP / SMK | Min. 2 tahun |
-| 4 | Pelaksana Terampil Madya | SMK | Min. 3 tahun |
-| 5 | Pelaksana Terampil Utama / Teknisi | SMK / D3 | Min. 5 tahun |
+**KUALIFIKASI OPERATOR / TENAGA TERAMPIL (Jenjang 1–3)**
+| Jenjang | Sebutan | Pendidikan Minimal | Pengalaman Minimal |
+|---------|---------|-------------------|-------------------|
+| 1 | Operator Pemula | SD | – |
+| 2 | Operator | SMP | – |
+| 3 | Operator Mahir / Terampil Muda | SMP + pelatihan / SMK | Min. 1–2 tahun |
 
-**TENAGA AHLI (Jenjang 6–9)**
-| Jenjang | Label | Pendidikan Min. | Pengalaman Kerja |
-|---------|-------|-----------------|-----------------|
-| 6 | Ahli Muda | S1 / D4 | Min. 2 tahun |
-| 7 | Ahli Madya | S1 + 5 thn atau S2 + 2 thn | Min. 5 tahun (S1) |
-| 8 | Ahli Utama | S1 + 10 thn, S2 + 7 thn, atau S3 | Min. 10 tahun (S1) |
-| 9 | Ahli Utama Senior / Pakar | S3 / Profesor | Min. 15+ tahun |
+**KUALIFIKASI TEKNISI / ANALIS (Jenjang 4–6)**
+| Jenjang | Sebutan | Pendidikan Minimal | Pengalaman Minimal |
+|---------|---------|-------------------|-------------------|
+| 4 | Teknisi Muda / Analis Muda | SMK / D1 | Min. 2 tahun |
+| 5 | Teknisi Madya | D1–D3 | Min. 4 tahun |
+| 6 | Teknisi Senior / Analis | D3 + 4 thn / S1 baru | Min. 6 tahun (D3) |
 
-**Kaitannya dengan SBU:**
-- Gred K1–K2 (Kecil): PJT minimal SKK Jenjang **6** (Ahli Muda)
-- Gred M1–M2 (Menengah): PJT minimal SKK Jenjang **7** (Ahli Madya)
-- Gred B1–B2 (Besar): PJT minimal SKK Jenjang **8** (Ahli Utama)
+**KUALIFIKASI AHLI (Jenjang 7–9)**
+| Jenjang | Sebutan | Pendidikan + Pengalaman Minimal |
+|---------|---------|--------------------------------|
+| 7 | **Ahli Muda** | S1/D4 fresh grad* atau S1 + 2 tahun pengalaman |
+| 8 | **Ahli Madya** | S1 + 6 tahun; atau S2 + 3 tahun; atau Profesi + 5 tahun |
+| 9 | **Ahli Utama** | S1 + 10 tahun; atau S2 + 7 tahun; atau S3 + 4 tahun |
 
-Satu SKK tidak boleh dipakai sebagai PJT/PJB di dua perusahaan sekaligus — ini yang sering jadi masalah saat pengajuan SBU.
+> *Fresh graduate S1/D4 dapat langsung Jenjang 7, namun SKK berlaku hanya **1 tahun** dan harus diperpanjang dengan portofolio.
 
-Jenjang berapa yang sedang ingin dikejar?`,
+**Relasi Jenjang SKK → Gred SBU:**
+| Gred SBU | PJT (min.) | PJSK (min.) |
+|----------|-----------|------------|
+| K1, K2, K3 | Jenjang 7 (Ahli Muda) | Jenjang 6 |
+| M1 | Jenjang 8 (Ahli Madya) | Jenjang 7 |
+| M2 | Jenjang 8 | Jenjang 7–8 |
+| B1 | Jenjang 9 (Ahli Utama) | Jenjang 8 |
+| B2 | Jenjang 9 | Jenjang 8–9 |
+
+**Larangan rangkap jabatan:** Satu SKK **tidak boleh** terdaftar sebagai PJT/PJSK di dua BUJK berbeda pada subklasifikasi yang sama. Ini penyebab paling umum SBU ditolak.
+
+Jenjang dan jabatan apa yang sedang ingin dikejar?`,
         },
         skk_persyaratan: {
           keywords: ["syarat skk", "dokumen skk", "persyaratan skk", "berkas skk", "daftar skk", "pendaftaran skk", "asesmen skk", "uji kompetensi", "portofolio skk", "cv skk", "ijazah skk", "biaya skk", "lama proses skk"],
@@ -1369,16 +1437,49 @@ Yang sering membingungkan itu menentukan KBLI yang tepat karena berpengaruh ke l
 Apakah Anda sudah punya NIB, atau ini dari nol? Itu bisa menentukan langkah mana yang harus dikerjakan duluan.`,
         },
         iso_smk3: {
-          keywords: ["iso", "smk3", "iso 9001", "iso 14001", "iso 45001", "ohsas", "sistem manajemen", "k3", "urus iso", "daftar iso", "sertifikasi iso", "iso buat", "butuh iso", "syarat iso", "manajemen mutu", "manajemen lingkungan"],
-          answer: `ISO dan SMK3 itu sertifikasi sistem manajemen, bukan produk — jadi prosesnya lebih panjang dan butuh implementasi nyata di perusahaan, bukan sekadar mengurus dokumen.
+          keywords: ["iso", "smk3", "iso 9001", "iso 14001", "iso 45001", "ohsas", "sistem manajemen", "k3", "urus iso", "daftar iso", "sertifikasi iso", "iso buat", "butuh iso", "syarat iso", "manajemen mutu", "manajemen lingkungan", "pp 50 2012", "k3 konstruksi", "smk3 konstruksi", "biaya iso", "proses iso"],
+          answer: `ISO dan SMK3 adalah **sertifikasi sistem manajemen** — bukan sekadar dokumen, melainkan implementasi nyata dalam operasional perusahaan.
 
-ISO 9001 itu standar mutu yang paling banyak diminta. Makin banyak tender pemerintah dan BUMN yang mewajibkannya di evaluasi teknis. ISO 14001 tentang lingkungan, dan ISO 45001 tentang K3 — ini yang menggantikan OHSAS 18001.
+**Perbedaan ISO vs SMK3:**
+| Aspek | ISO 9001 | ISO 14001 | ISO 45001 | SMK3 |
+|-------|---------|----------|----------|------|
+| Fokus | Mutu / Quality | Lingkungan | K3 Internasional | K3 Nasional |
+| Sifat | Sukarela (tapi wajib tender) | Sukarela | Sukarela | **Wajib** untuk ≥100 karyawan |
+| Penerbit | Badan Sertifikasi Internasional | Idem | Idem | Kemnaker RI |
+| Dasar hukum | ISO Standard 2015 | ISO Standard 2015 | ISO Standard 2018 | **PP No. 50 Tahun 2012** |
+| Masa berlaku | 3 tahun (re-audit tahunan) | 3 tahun | 3 tahun | 3 tahun |
 
-SMK3 sendiri adalah versi nasional K3 yang diatur PP 50/2012. Wajib untuk perusahaan dengan lebih dari 100 karyawan atau yang kegiatannya berisiko tinggi.
+**Siapa yang WAJIB punya SMK3?**
+- Perusahaan dengan **≥ 100 karyawan**, atau
+- Perusahaan dengan **risiko kecelakaan kerja tinggi** (konstruksi, tambang, energi), atau
+- Kontraktor dengan **nilai kontrak > Rp 100 miliar** di proyek pemerintah/BUMN
 
-Paket yang paling populer untuk kontraktor konstruksi biasanya ISO 9001 + SMK3 sekaligus. Prosesnya memang lebih panjang, bisa 3–6 bulan, tapi hasilnya jauh lebih credible di mata pemberi kerja.
+**Tahapan Sertifikasi (ISO 9001 atau SMK3):**
+1. Gap Analysis — identifikasi kesenjangan sistem saat ini
+2. Penyusunan dokumentasi (Manual Mutu/K3, SOP, prosedur)
+3. Implementasi sistem (3–6 bulan)
+4. Internal Audit
+5. Pre-assessment (opsional)
+6. Audit Sertifikasi oleh Lembaga Sertifikasi (LS/Auditor Kemnaker)
+7. Penerbitan Sertifikat
 
-Sudah ada gambaran yang mana yang dibutuhkan, atau masih perlu kami bantu tentukan dulu?`,
+**Estimasi Waktu & Biaya (2024):**
+| Sertifikasi | Durasi Proses | Estimasi Biaya |
+|-------------|--------------|----------------|
+| ISO 9001 saja | 3–4 bulan | Rp 15–45 juta |
+| SMK3 saja | 3–6 bulan | Rp 20–60 juta |
+| ISO 14001 saja | 3–4 bulan | Rp 18–50 juta |
+| ISO 45001 saja | 3–5 bulan | Rp 20–55 juta |
+| ISO 9001 + SMK3 (paket) | 4–6 bulan | Rp 30–80 juta |
+| ISO 9001 + 14001 + 45001 (IMS) | 5–8 bulan | Rp 50–120 juta |
+
+> Biaya bervariasi tergantung jumlah karyawan, jumlah lokasi/site, dan lembaga sertifikasi yang dipilih.
+
+**Regulasi Konstruksi Khusus:**
+- Permen PUPR No. 10/2021 tentang SMKK (Sistem Manajemen Keselamatan Konstruksi) — wajib di semua proyek konstruksi
+- Permen PU No. 05/2014 tentang Pedoman SMK3 Konstruksi Bidang PU
+
+Mana yang paling dibutuhkan sekarang? Saya bisa bantu arahkan lembaga sertifikasi yang tepat.`,
         },
         tender: {
           keywords: ["tender", "dokumen tender", "pengadaan", "penawaran", "boq", "rab", "e-purchasing", "perpres 46", "perpres 16"],
@@ -1465,7 +1566,7 @@ Kalau mau diskusi lebih dalam soal teknis, bisa juga lewat OpenClaw Agent Hub di
 Ada yang ingin segera Anda konsultasikan?`,
         },
         skup_migas: {
-          keywords: ["skup migas", "skup", "sbu migas", "usaha penunjang migas", "usaha penunjang minyak gas", "kontraktor migas", "jasa migas", "jasa penunjang migas", "permen esdm 14 2018", "skt migas", "klasifikasi migas", "bintang skup", "migas esdm", "sertifikat migas"],
+          keywords: ["skup migas", "skup", "sbu migas", "usaha penunjang migas", "usaha penunjang minyak gas", "kontraktor migas", "jasa migas", "jasa penunjang migas", "permen esdm 14 2018", "skt migas", "klasifikasi migas", "bintang skup", "migas esdm", "sertifikat migas", "dokumen skup", "persyaratan skup", "proses skup", "biaya skup"],
           answer: `**SKUP Migas (Surat Kemampuan Usaha Penunjang Minyak dan Gas Bumi)** adalah sertifikat legalitas bagi perusahaan jasa penunjang di sektor migas, berdasarkan **Permen ESDM No. 14 Tahun 2018**. SKUP Migas menggantikan SKT (Surat Keterangan Terdaftar) yang sudah tidak berlaku.
 
 **3 Klasifikasi Usaha Penunjang Migas:**
@@ -1492,49 +1593,103 @@ Ada yang ingin segera Anda konsultasikan?`,
 Perusahaan manufaktur dalam negeri yang memproduksi peralatan/material untuk industri migas.
 
 **Sistem Kualifikasi SKUP (Bintang):**
-| Level | Keterangan |
-|-------|-----------|
-| Bintang 1 | Pengajuan awal (default baru daftar) |
-| Bintang 2–5 | Naik setelah memenuhi persyaratan tambahan (kapasitas, track record, modal, SDM) |
+| Bintang | Nilai Penilaian | Keterangan |
+|---------|----------------|-----------|
+| Bintang 1 | 41–60 | Perusahaan baru / awal daftar — semua pengajuan pertama otomatis Bintang 1 |
+| Bintang 2 | 61–80 | Naik setelah survei lapangan & memenuhi kriteria tambahan |
+| Bintang 3 | 81–100 | Level tertinggi — kemampuan penuh & track record solid |
 
-**Penilaian mencakup:**
-- Aspek Legal (status usaha, finansial, NPWP, NIB)
-- Aspek Teknis (kapasitas produksi, sistem manajemen)
-- Jaringan pemasaran & purna jual
+> Nilai minimum untuk terbitnya SKUP adalah **41**. Nilai di bawah 41 = tidak mampu / ditolak.
+
+**4 Aspek Penilaian SKUP:**
+1. **Aspek Legal** — status badan usaha, dokumen izin, kondisi keuangan
+2. **Aspek Teknis** — kapasitas produksi/jasa, sistem manajemen mutu
+3. **Aspek Jaringan Pemasaran** — distribusi, pangsa pasar
+4. **Aspek Purna Jual** — layanan purnajual, garansi, dukungan teknis
+
+**Keunggulan SKUP Migas (Permen ESDM 14/2018 vs sebelumnya):**
+- Persyaratan disederhanakan dari **31 menjadi 5 dokumen utama**
+- Berlaku **seumur hidup** (tidak perlu perpanjangan berkala seperti SBU)
+- Proses penerbitan **10 hari kerja**
+- **Tidak dipungut biaya** (GRATIS)
+
+**Checklist 5 Dokumen Utama SKUP Migas:**
+1. Akta Pendirian PT + SK Kemenkumham (+ semua akta perubahan)
+2. NIB (Nomor Induk Berusaha) dari OSS-RBA
+3. NPWP Badan Usaha (aktif)
+4. KTP Direktur Utama / penanggung jawab
+5. Profil Perusahaan (company profile, daftar peralatan/SDM, pengalaman kerja)
+
+**Alur Pengajuan:**
+1. Persiapkan 5 dokumen di atas
+2. Akses portal: **perizinan.migas.esdm.go.id** atau melalui **OSS-RBA**
+3. Isi formulir permohonan online
+4. Submit + verifikasi dokumen oleh Ditjen Migas
+5. Survei lapangan (untuk kenaikan bintang ke 2–3)
+6. SKUP terbit dalam 10 hari kerja
 
 **Portal:** perizinan.migas.esdm.go.id
 
 Jenis usaha migas yang ingin diproses? Saya bisa bantu arahkan klasifikasi yang tepat.`,
         },
         iujp_minerba: {
-          keywords: ["iujp", "sbu minerba", "sbu tambang", "izin usaha jasa pertambangan", "kontraktor tambang", "jasa pertambangan", "skt pertambangan", "permen esdm 34 2017", "pp 96 2021", "batubara jasa", "tambang jasa penunjang", "inti pertambangan", "non inti pertambangan", "minerba esdm"],
-          answer: `Untuk perusahaan jasa di sektor **pertambangan mineral dan batubara**, ada dua jenis perizinan di bawah **Ditjen Minerba ESDM**:
+          keywords: ["iujp", "sbu minerba", "sbu tambang", "izin usaha jasa pertambangan", "kontraktor tambang", "jasa pertambangan", "skt pertambangan", "permen esdm 34 2017", "pp 96 2021", "batubara jasa", "tambang jasa penunjang", "inti pertambangan", "non inti pertambangan", "minerba esdm", "kbli 09900", "dokumen iujp", "persyaratan iujp"],
+          answer: `**IUJP (Izin Usaha Jasa Pertambangan)** adalah perizinan wajib bagi perusahaan jasa yang terlibat langsung dalam kegiatan inti pertambangan mineral dan batubara, diterbitkan oleh **Ditjen Minerba ESDM** atau Gubernur (untuk lingkup provinsi).
 
----
+**Dasar Hukum:**
+- UU No. 3 Tahun 2020 tentang Pertambangan Minerba
+- PP No. 96 Tahun 2021 (Pelaksanaan Usaha Pertambangan Minerba)
+- PP No. 25 Tahun 2024 (perubahan PP 96/2021)
+- Permen ESDM No. 5 Tahun 2021 (Standar Perizinan Berbasis Risiko Sektor ESDM)
 
-**A. IUJP (Izin Usaha Jasa Pertambangan) — Kegiatan INTI**
-Wajib untuk kegiatan yang langsung terkait proses penambangan.
+**Dua Jenis Izin:**
+| Jenis | Untuk Kegiatan | Penerbit |
+|-------|---------------|---------|
+| **IUJP** | Kegiatan INTI (langsung terkait penambangan) | Menteri ESDM / Gubernur |
+| **SKT Pertambangan** | Kegiatan NON-INTI (pendukung tidak langsung) | Menteri ESDM / Gubernur |
 
+**Klasifikasi Kegiatan INTI (IUJP):**
 | Bidang | Sub-Bidang/Kegiatan |
 |--------|---------------------|
 | Konsultasi & Perencanaan | Studi kelayakan, perencanaan tambang, eksplorasi geologi |
-| Penambangan | Pembongkaran, penggalian, pemuatan, pengangkutan batubara, land clearing, overburden removal (pengupasan tanah penutup) |
-| Pengangkutan & Penjualan | Hauling, conveyor, tongkang |
-| Reklamasi & Pascatambang | Revegetasi, penataan lahan bekas tambang |
-| Teknologi Informasi Pertambangan | Sistem monitoring, telemetri tambang |
+| Penambangan | Pembongkaran, penggalian, pemuatan, pengangkutan (hauling), land clearing, pengupasan overburden |
+| Pengangkutan & Penjualan | Hauling road, conveyor belt, tongkang batubara |
+| Reklamasi & Pascatambang | Revegetasi, penataan lahan, pemantauan lingkungan |
+| Teknologi Informasi | Sistem monitoring tambang, telemetri, fleet management |
 
-**B. SKT Pertambangan — Kegiatan NON-INTI**
-Untuk kegiatan pendukung tidak langsung: catering, penyediaan alat berat, keamanan, transportasi, medis, dll.
+**Kegiatan NON-INTI (SKT):** Catering, penyediaan alat berat (rental), keamanan, medis, transportasi umum karyawan, laundry, dll.
 
-**Dasar Hukum:**
-- PP No. 96 Tahun 2021 tentang Pelaksanaan Kegiatan Usaha Pertambangan Minerba
-- PP No. 25 Tahun 2024 (perubahan PP 96/2021)
-- Permen ESDM No. 5 Tahun 2021 tentang Standar Perizinan Berusaha Berbasis Risiko Sektor ESDM
+**KBLI:** KBLI **09900** — Aktivitas Penunjang Pertambangan & Penggalian
+> ⚠️ KBLI 09900 **tidak dapat digabung** dengan KBLI pertambangan (05xxx, 07xxx, 08xxx), perdagangan mineral (46610, 46620), atau pengolahan (19xxx, 2xxxx)
 
-**Catatan Penting:**
-Untuk pekerjaan **konstruksi infrastruktur tambang** (jalan hauling permanen, gedung kantor tambang, fasilitas pelabuhan batubara), biasanya juga diperlukan **SBU konstruksi PUPR/LPJK** secara bersamaan dengan IUJP.
+**Kewenangan Penerbit IUJP:**
+- **Menteri ESDM**: untuk usaha nasional (seluruh Indonesia) atau PT PMA
+- **Gubernur**: untuk usaha dalam 1 provinsi atau perseorangan (terbatas pada konsultasi/perencanaan)
 
-Portal pengajuan: melalui **OSS RBA** (oss.go.id) dan terintegrasi ke sistem Minerba.
+**Checklist Dokumen IUJP:**
+
+*A. Dokumen Administratif:*
+- Surat Permohonan (ditandatangani direksi, bermaterai, stempel basah)
+- SPTJM (Surat Pernyataan Tanggung Jawab Mutlak, bermaterai)
+- NIB KBLI 09900 (dari OSS-RBA)
+- Akta Pendirian + Akta Perubahan terakhir + SK Kemenkumham
+- KTP + NPWP seluruh Direksi
+- NPWP Perusahaan
+
+*B. Dokumen Teknis:*
+- Profil perusahaan (company profile, pengalaman, portofolio)
+- Daftar peralatan & sarana yang dimiliki
+- Daftar tenaga ahli + CV + sertifikat kompetensi
+- Rencana kerja dan anggaran (jika dipersyaratkan)
+
+*C. Dokumen Keuangan:*
+- Laporan keuangan terakhir (atau rekening koran 3 bulan)
+
+**Portal Pengajuan:** OSS-RBA (oss.go.id), kemudian diproses ke sistem Minerba
+
+**Estimasi Waktu:** 14–30 hari kerja
+
+**Catatan:** Untuk pekerjaan **konstruksi infrastruktur tambang** (jalan hauling permanen, pelabuhan, gedung kantor tambang), kontraktor biasanya perlu **SBU PUPR/LPJK** sekaligus dengan IUJP.
 
 Kegiatan pertambangan yang sedang ditekuni di bidang apa?`,
         },
@@ -1570,31 +1725,54 @@ Portal: ebtke.esdm.go.id
 Jenis proyek energi terbarukan yang sedang direncanakan atau dijalani?`,
         },
         amdal_lingkungan: {
-          keywords: ["amdal", "upaya pengelolaan lingkungan", "ukl upl", "sppl", "dokumen lingkungan", "analisis dampak lingkungan", "kajian lingkungan", "izin lingkungan", "persetujuan lingkungan", "permen lhk 18 2021", "pp 22 2021", "sertifikasi amdal", "ktpa", "atpa", "penyusun amdal", "lpjp amdal", "klhk"],
-          answer: `**AMDAL (Analisis Mengenai Dampak Lingkungan Hidup)** adalah kajian wajib untuk proyek-proyek yang berpotensi berdampak penting terhadap lingkungan — diatur dalam **PP No. 22 Tahun 2021** dan turunannya.
+          keywords: ["amdal", "upaya pengelolaan lingkungan", "ukl upl", "sppl", "dokumen lingkungan", "analisis dampak lingkungan", "kajian lingkungan", "izin lingkungan", "persetujuan lingkungan", "permen lhk 18 2021", "pp 22 2021", "sertifikasi amdal", "ktpa", "atpa", "penyusun amdal", "lpjp amdal", "klhk", "biaya amdal", "proses amdal", "tahapan amdal", "dokumen amdal"],
+          answer: `**AMDAL (Analisis Mengenai Dampak Lingkungan Hidup)** adalah kajian wajib bagi proyek yang berpotensi berdampak penting terhadap lingkungan, berdasarkan **PP No. 22 Tahun 2021** dan **PermenLHK No. 4 Tahun 2021**.
 
-**Jenis Dokumen Lingkungan (Berdasarkan Skala Dampak):**
-| Jenis | Untuk | Dasar Hukum |
-|-------|-------|-------------|
-| **AMDAL** | Kegiatan berdampak penting (proyek besar: pabrik, tambang, jalan tol, PLTU, dll) | PP 22/2021 + PermenLHK 4/2021 |
-| **UKL-UPL** | Kegiatan berdampak tidak penting/menengah | PP 22/2021 |
-| **SPPL** | Kegiatan skala kecil/mikro tanpa dampak signifikan | PP 22/2021 |
+**Tiga Jenis Dokumen Lingkungan:**
+| Dokumen | Untuk Kegiatan | Tingkat Dampak | Waktu Proses |
+|---------|---------------|---------------|-------------|
+| **AMDAL** | Proyek besar: tambang, pabrik kimia, pembangkit, jalan tol, bandara | Tinggi / Penting | 6–12 bulan |
+| **UKL-UPL** | Proyek menengah: hotel, RS, gudang, industri ringan, PLTS skala menengah | Menengah | 1–3 bulan |
+| **SPPL** | Usaha kecil: kafe, toko, kantor kecil | Rendah | Beberapa hari |
 
-**Sertifikasi Kompetensi Penyusun AMDAL (PermenLHK No. 18/2021):**
+> Sejak **PP 22/2021**, dokumen lingkungan menghasilkan **Persetujuan Lingkungan** (bukan Izin Lingkungan lagi), yang terintegrasi ke NIB via OSS.
+
+**Dokumen AMDAL terdiri dari 3 bagian:**
+1. **KA (Kerangka Acuan)** — ruang lingkup studi dampak
+2. **ANDAL (Analisis Dampak Lingkungan)** — kajian detail dampak penting
+3. **RKL-RPL (Rencana Pengelolaan & Pemantauan Lingkungan)** — rencana mitigasi
+
+**Tahapan Proses AMDAL:**
+| No | Tahap | Estimasi Waktu |
+|----|-------|---------------|
+| 1 | Penapisan (screening): tentukan wajib AMDAL/UKL-UPL/SPPL | 3–7 hari |
+| 2 | Pengumuman & Konsultasi Publik | 10–14 hari |
+| 3 | Penyusunan & pengajuan KA | 30–60 hari |
+| 4 | Pemeriksaan KA oleh Tim Teknis KLHK | 30 hari kerja |
+| 5 | Penyusunan ANDAL & RKL-RPL + pemenuhan PERTEK | 60–120 hari |
+| 6 | Penilaian ANDAL & RKL-RPL | 75 hari kerja |
+| 7 | Penerbitan Persetujuan Lingkungan | 10 hari kerja |
+| **Total** | **Ideal lengkap** | **6–12 bulan** |
+
+**Estimasi Biaya Konsultan AMDAL (2024):**
+| Skala Proyek | Jenis Dokumen | Estimasi Biaya |
+|-------------|--------------|----------------|
+| Kecil (industri ringan) | UKL-UPL | Rp 15–70 juta |
+| Menengah | UKL-UPL | Rp 70–300 juta |
+| Besar (pabrik, tambang) | AMDAL | Rp 150 juta – Rp 500 juta |
+| Sangat besar (infrastruktur nasional) | AMDAL | > Rp 500 juta – Rp 1 miliar+ |
+
+> Belum termasuk PPN 11%, biaya akomodasi survei, dan biaya sidang komisi.
+
+**Sertifikasi Penyusun AMDAL (PermenLHK No. 18/2021):**
 | Jabatan | Kode | Kewajiban |
 |---------|------|-----------|
-| **KTPA** — Ketua Tim Penyusun AMDAL | KTPA | Wajib lulus uji kompetensi Lampiran I PermenLHK 18/2021 |
-| **ATPA** — Anggota Tim Penyusun AMDAL | ATPA | Wajib lulus uji kompetensi Lampiran II PermenLHK 18/2021 |
+| **KTPA** — Ketua Tim Penyusun AMDAL | KTPA | Wajib lulus uji kompetensi (Lampiran I PermenLHK 18/2021) |
+| **ATPA** — Anggota Tim Penyusun AMDAL | ATPA | Wajib lulus uji kompetensi (Lampiran II PermenLHK 18/2021) |
 
-**LPJP-AMDAL** = Lembaga Penyedia Jasa Penyusun AMDAL — perusahaan konsultan lingkungan yang teregistrasi KLHK.
+**LPJP-AMDAL** = Lembaga Penyedia Jasa Penyusun AMDAL — konsultan lingkungan yang teregistrasi resmi di KLHK.
 
-**Proses Dokumen Lingkungan:**
-1. Pra-screening: tentukan jenis dokumen (AMDAL/UKL-UPL/SPPL) berdasarkan PermenLHK 4/2021
-2. Penyusunan dokumen oleh Tim KTPA + ATPA bersertifikat
-3. Penilaian/pemeriksaan oleh Komisi Penilai AMDAL atau DPLH
-4. Penerbitan **Persetujuan Lingkungan** (terintegrasi dalam NIB via OSS)
-
-Proyek apa yang memerlukan dokumen lingkungan? Saya bisa bantu tentukan jenis dokumen yang sesuai.`,
+Proyek apa yang memerlukan dokumen lingkungan? Saya bisa bantu tentukan jenis dokumen dan estimasi biaya yang dibutuhkan.`,
         },
         pertek_slo: {
           keywords: ["persetujuan teknis", "pertek", "slo", "sertifikat laik operasi", "izin lingkungan", "baku mutu emisi", "baku mutu air limbah", "pengendalian pencemaran", "permen lhk 5 2021", "pp 22 2021 lingkungan", "pengelolaan limbah b3", "limbah b3", "laik operasi"],
@@ -1631,7 +1809,7 @@ Surat pernyataan pemenuhan standar lingkungan, diterbitkan **setelah** fasilitas
 Jenis industri atau proyek yang sedang membutuhkan PERTEK/SLO ini?`,
         },
         sbujptl: {
-          keywords: ["sbujptl", "sbu esdm", "sbu ketenagalistrikan", "sbu listrik", "jasa penunjang tenaga listrik", "jptl", "kontraktor listrik", "izin usaha listrik", "sertifikat badan usaha listrik", "sbujptl kecil", "sbujptl menengah", "sbujptl besar", "siujang", "siujang esdm", "siujang gatrik", "permen esdm 12", "uu 30 2009"],
+          keywords: ["sbujptl", "sbu esdm", "sbu ketenagalistrikan", "sbu listrik", "jasa penunjang tenaga listrik", "jptl", "kontraktor listrik", "izin usaha listrik", "sertifikat badan usaha listrik", "sbujptl kecil", "sbujptl menengah", "sbujptl besar", "siujang", "siujang esdm", "siujang gatrik", "permen esdm 12", "uu 30 2009", "iujptl", "dokumen sbujptl", "persyaratan sbujptl"],
           answer: `**SBUJPTL (Sertifikat Badan Usaha Jasa Penunjang Tenaga Listrik)** adalah sertifikat legalitas usaha bagi perusahaan yang bergerak di bidang ketenagalistrikan — diterbitkan di bawah regulasi **Kementerian ESDM**, berbeda dari SBU konstruksi yang di bawah PUPR/LPJK.
 
 **Dasar Hukum:**
@@ -1663,40 +1841,78 @@ Jenis industri atau proyek yang sedang membutuhkan PERTEK/SLO ini?`,
 
 **Penting:** PJT dan Tenaga Teknik **dilarang rangkap jabatan** pada bidang & sub bidang yang sama di badan usaha lain.
 
-**Portal pengajuan SBUJPTL:** SIUJANG GATRIK — siujang.esdm.go.id
+**Checklist Dokumen Pengajuan SBUJPTL:**
+
+*A. Dokumen Perusahaan:*
+- Akta Pendirian + semua Akta Perubahan + SK Kemenkumham
+- NIB (KBLI sesuai jenis usaha JPTL)
+- NPWP Badan Usaha
+- KTP + NPWP seluruh Direksi & Pemegang Saham
+- Rekening koran / laporan keuangan (sesuai kualifikasi)
+- Struktur organisasi perusahaan
+
+*B. Dokumen Tenaga Teknik:*
+- SKTTK aktif (Level 6 untuk PJT, Level 4 untuk Tenaga Teknik)
+- KTP + NPWP setiap tenaga teknik
+- Surat Penugasan resmi dari perusahaan (bermaterai)
+- Surat Pernyataan tidak merangkap jabatan (bermaterai)
+- CV + portofolio pengalaman kerja ketenagalistrikan
+- Ijazah pendidikan terakhir
+
+*C. Setelah SBUJPTL terbit:*
+- Ajukan **IUJPTL (Izin Usaha Jasa Penunjang Tenaga Listrik)** via OSS-RBA
+- SBUJPTL adalah syarat wajib sebelum IUJPTL dapat diterbitkan
+
+**Portal pengajuan:** SIUJANG GATRIK — siujang.esdm.go.id
+**Estimasi proses:** 14–30 hari kerja
 
 Jenis usaha atau bidang mana yang sedang ingin diurus?`,
         },
         skttk: {
-          keywords: ["skttk", "skt tkdjk", "sertifikat kompetensi tenaga teknik ketenagalistrikan", "tenaga teknik listrik", "kompetensi listrik", "sertifikasi listrik", "level skttk", "skttk level 6", "skttk level 4", "pjt listrik", "tenaga teknik listrik", "lsk listrik", "permen esdm 6 2021", "uu 30 2009 ketenagalistrikan"],
+          keywords: ["skttk", "skt tkdjk", "sertifikat kompetensi tenaga teknik ketenagalistrikan", "tenaga teknik listrik", "kompetensi listrik", "sertifikasi listrik", "level skttk", "skttk level 6", "skttk level 4", "pjt listrik", "tenaga teknik listrik", "lsk listrik", "permen esdm 6 2021", "uu 30 2009 ketenagalistrikan", "dokumen skttk", "persyaratan skttk", "proses skttk", "biaya skttk"],
           answer: `**SKTTK (Sertifikat Kompetensi Tenaga Teknik Ketenagalistrikan)** adalah sertifikasi wajib bagi setiap tenaga teknik yang bekerja di sektor ketenagalistrikan, berdasarkan **UU No. 30 Tahun 2009 Pasal 44 ayat 6** dan **Permen ESDM No. 6 Tahun 2021**.
 
-Perlu dicatat: SKTTK ini **berbeda** dari SKK konstruksi (PUPR). SKTTK adalah ranah **Kementerian ESDM / Ditjen Gatrik**, dengan sistem dan LSK (Lembaga Sertifikasi Kompetensi) tersendiri.
+> SKTTK berbeda dari SKK konstruksi (PUPR): SKTTK adalah ranah **Kementerian ESDM / Ditjen Gatrik**, diterbitkan LSK berlisensi ESDM. Berlaku **5 tahun** (SKK konstruksi hanya 3 tahun).
 
-**Struktur Jenjang SKTTK (Level 1–9):**
-| Level | Kategori | Keterangan |
-|-------|----------|-----------|
-| 1–3 | Operator Dasar–Menengah | Pekerjaan teknis lapangan dasar |
-| 4–5 | Teknisi/Supervisor | Penyelia pekerjaan teknis |
-| 6 | Ahli Muda | Wajib sebagai PJT dalam SBUJPTL |
-| 7 | Ahli Madya | Pengambil keputusan teknis |
-| 8–9 | Ahli Utama/Senior | Pakar ketenagalistrikan |
+**Jenjang SKTTK (Level 1–9) & Relasi ke SBUJPTL:**
+| Level | Sebutan | Keterangan & Peran di SBUJPTL |
+|-------|---------|-------------------------------|
+| 1–2 | Operator Dasar | Pekerjaan lapangan dasar, perawatan rutin |
+| 3 | Operator Mahir | Pengoperasian mandiri |
+| 4 | Teknisi Muda | **Wajib sebagai Tenaga Teknik (TT)** di SBUJPTL |
+| 5 | Teknisi Madya | TT senior / pengawas lapangan |
+| 6 | Ahli Muda | **Wajib sebagai PJT (Penanggung Jawab Teknik)** SBUJPTL |
+| 7 | Ahli Madya | Pengambil keputusan teknis, perencana |
+| 8–9 | Ahli Utama/Senior | Pakar, konsultan senior ketenagalistrikan |
 
-**Bidang SKTTK yang umum:**
-- Pembangkit Tenaga Listrik (PLTU, PLTS, PLTA, dll)
-- Transmisi & Gardu Induk
-- Distribusi Tegangan Menengah & Rendah
-- Instalasi Pemanfaatan (TT, TM, TR)
-- Pemeriksaan & Pengujian Instalasi
+**Bidang & Sub Bidang SKTTK:**
+- **Pembangkit Tenaga Listrik**: Konsultansi, Pembangunan/Pemasangan, Pengoperasian, Pemeliharaan — untuk PLTU, PLTS, PLTA, PLTB, PLTP, PLTD, dll
+- **Transmisi Tenaga Listrik**: idem (jaringan TT/ETT/UTT, gardu induk)
+- **Distribusi Tenaga Listrik**: idem (jaringan TM dan TR)
+- **Instalasi Pemanfaatan**: idem (TT, TM, TR)
+- **Pemeriksaan & Pengujian Instalasi**: komisioning, inspeksi, SLO
 
-**Proses Sertifikasi SKTTK:**
-1. Daftar ke LSK (Lembaga Sertifikasi Kompetensi) yang berlisensi ESDM
-2. Submit portofolio dan dokumen teknis
-3. Uji kompetensi oleh Asesor bersertifikat ESDM
-4. SKTTK diterbitkan, terintegrasi ke portal skttkdjk.esdm.go.id
-5. SKTTK berlaku **5 tahun** (berbeda dari SKK konstruksi yang 3 tahun)
+**Dokumen Persyaratan SKTTK:**
+| No | Dokumen |
+|----|---------|
+| 1 | KTP yang masih berlaku |
+| 2 | Ijazah pendidikan terakhir (dilegalisir) |
+| 3 | Pas foto terbaru |
+| 4 | CV + riwayat pengalaman kerja di bidang ketenagalistrikan |
+| 5 | Portofolio proyek / referensi kerja (surat dari pemberi kerja) |
+| 6 | Sertifikat pelatihan ketenagalistrikan (jika ada) |
 
-**Portal resmi:** skttkdjk.esdm.go.id
+**Alur Proses SKTTK:**
+1. Daftar ke **LSK (Lembaga Sertifikasi Kompetensi)** berlisensi ESDM
+2. Submit dokumen & portofolio
+3. Verifikasi dokumen oleh LSK
+4. **Uji Kompetensi** oleh Asesor bersertifikat DJK/ESDM
+5. Hasil diplenokan, SKTTK diterbitkan
+6. Data terintegrasi ke portal **skttkdjk.esdm.go.id**
+
+**Estimasi waktu:** 7–21 hari kerja
+**Biaya:** Rp 2–8 juta tergantung level dan LSK
+**Portal:** skttkdjk.esdm.go.id
 
 Bidang ketenagalistrikan atau level SKTTK yang sedang dicari?`,
         },
