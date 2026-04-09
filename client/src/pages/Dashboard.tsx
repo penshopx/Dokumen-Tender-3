@@ -89,6 +89,9 @@ const moduleLinks: Record<string, string> = {
   "Surat Penawaran": "/doc-generator",
   "Template Dokumen": "/doc-generator",
   "AI Hub": "/agent-hub",
+  "TKDN & LPSE": "/ai-chat",
+  "Panduan TKDN": "/ai-chat",
+  "Addendum & Force Majeure": "/ai-chat",
   "Izin Bangunan": "/oss-rba",
   "Cari Kontraktor": "/verify",
   "Riwayat Dokumen": "/doc-generator",
@@ -103,19 +106,19 @@ const coreServices = [
   { icon: FileText, label: "Dokumen Tender", description: "Penawaran, BOQ, RAB", color: "bg-green-600", link: "/tender-generator" },
   { icon: FolderOpen, label: "Dokumen Proyek", description: "Kontrak, BA, Laporan", color: "bg-orange-600", link: "/proyek" },
   { icon: Zap, label: "Mini Apps", description: "Kalkulator & tools instan", color: "bg-teal-600", link: "/mini-apps" },
-  { icon: BookMarked, label: "Generator Dokumen", description: "9 template siap pakai", color: "bg-rose-600", link: "/doc-generator" },
+  { icon: BookMarked, label: "Generator Dokumen", description: "11 template siap pakai", color: "bg-rose-600", link: "/doc-generator" },
 ];
 
 const modulesByStakeholder: Record<string, Array<{icon: any, label: string, description: string, color: string}>> = {
   kontraktor: [
     { icon: Building2, label: "Legalitas", description: "PT/CV & NIB usaha", color: "bg-slate-600" },
-    { icon: ShieldCheck, label: "Perizinan", description: "SIUJK & izin operasional", color: "bg-blue-600" },
-    { icon: Award, label: "SBU", description: "Sertifikasi badan usaha", color: "bg-amber-500" },
-    { icon: FileText, label: "Tender", description: "Generate dok. penawaran", color: "bg-green-600" },
-    { icon: FolderOpen, label: "Proyek", description: "Kontrak & berita acara", color: "bg-orange-600" },
+    { icon: ShieldCheck, label: "Perizinan", description: "SIUJK, OSS-RBA PP 28/2025", color: "bg-blue-600" },
+    { icon: Award, label: "SBU", description: "Perpres 46/2025 compliant", color: "bg-amber-500" },
+    { icon: FileText, label: "Tender", description: "TKDN, LPSE, Evaluasi Penawaran", color: "bg-green-600" },
+    { icon: FolderOpen, label: "Proyek", description: "Kontrak, Addendum, Force Majeure", color: "bg-orange-600" },
     { icon: Zap, label: "Mini Apps", description: "Kalkulator & tools instan", color: "bg-teal-600" },
-    { icon: BookMarked, label: "Generator Dokumen", description: "9 template siap pakai", color: "bg-rose-600" },
-    { icon: Cpu, label: "AI Hub", description: "OpenClaw multi-agent", color: "bg-indigo-600" },
+    { icon: BookMarked, label: "Generator Dokumen", description: "11 template siap pakai", color: "bg-rose-600" },
+    { icon: Cpu, label: "AI Hub", description: "OpenClaw multi-agent AI", color: "bg-indigo-600" },
   ],
   konsultan: [
     { icon: Building2, label: "Legalitas", description: "PT/CV & NIB usaha", color: "bg-slate-600" },
@@ -183,8 +186,8 @@ const welcomeMessages: Record<string, string> = {
 const quickActionsByStakeholder: Record<string, Array<{icon: any, label: string, testId: string}>> = {
   kontraktor: [
     { icon: Award, label: "Urus SBU Baru", testId: "button-apply-sbu" },
-    { icon: FileText, label: "Buat Dokumen Tender", testId: "button-create-tender-doc" },
-    { icon: Building2, label: "Update Legalitas", testId: "button-update-legal" },
+    { icon: FileText, label: "Siapkan Dokumen Tender", testId: "button-create-tender-doc" },
+    { icon: Search, label: "Cek TKDN & Panduan LPSE", testId: "button-check-tkdn" },
     { icon: Cpu, label: "Tanya OpenClaw AI", testId: "button-ask-ai" },
   ],
   konsultan: [
@@ -411,7 +414,7 @@ export default function Dashboard() {
                     <Badge className="bg-amber-500 text-slate-900 border-0 text-xs">AI ENGINE</Badge>
                   </h3>
                   <p className="text-slate-400 text-sm mt-1">
-                    11 Agen Spesialis: Legalitas, Perizinan, SBU, SKK, ISO/SMK3, Tender, Proyek, Knowledge, Document Review, Sales & Intake, Document Generator
+                    13 Agen Spesialis: Legalitas, Perizinan, SBU, SKK, ISO/SMK3, Tender, Proyek, TKDN & LPSE, Evaluasi Penawaran, Addendum & Force Majeure, Knowledge, Document Review, Sales & Intake
                   </p>
                 </div>
               </div>
@@ -438,7 +441,7 @@ export default function Dashboard() {
               </div>
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
-              {["Agen Legalitas & Perizinan", "Agen SBU & SKK", "Agen ISO & SMK3", "Agen Tender", "Agen Proyek", "Agen Doc Review", "Agen Knowledge", "Agen Sales"].map((tag) => (
+              {["Agen Legalitas & Perizinan", "Agen SBU & SKK", "Agen ISO & SMK3", "Agen Tender", "Agen TKDN & LPSE", "Agen Evaluasi Penawaran", "Agen Proyek & Addendum", "Agen Doc Review", "Agen Knowledge", "Agen Sales"].map((tag) => (
                 <Badge key={tag} variant="secondary" className="bg-white/5 text-slate-400 border-slate-700/50 text-xs">
                   {tag}
                 </Badge>
@@ -534,27 +537,27 @@ export default function Dashboard() {
                     {[
                       { 
                         id: "SBU-2025-001", label: "SBU Kontraktor Gred B", service: "Sertifikasi SBU",
-                        status: "Proses LPJK", statusColor: "bg-blue-100 text-blue-700", 
+                        status: "Proses LSBU", statusColor: "bg-blue-100 text-blue-700", 
                         icon: Award, iconColor: "text-amber-500", progress: 65,
-                        note: "Sedang verifikasi asosiasi, estimasi selesai 7 hari"
+                        note: "Verifikasi asosiasi BUJK (Permen PU 6/2025), estimasi selesai 7 hari"
                       },
                       { 
-                        id: "ISO-2025-002", label: "ISO 9001:2015 Sertifikasi", service: "ISO & SMK3",
-                        status: "Review Dokumen", statusColor: "bg-amber-100 text-amber-700", 
-                        icon: Shield, iconColor: "text-indigo-500", progress: 40,
-                        note: "14 klausul diverifikasi, 3 klausul perlu revisi"
+                        id: "TDR-2025-002", label: "Tender Jalan Tol Ruas B — TKDN", service: "Dokumen Tender",
+                        status: "Cek TKDN", statusColor: "bg-amber-100 text-amber-700", 
+                        icon: FileText, iconColor: "text-green-600", progress: 55,
+                        note: "Menghitung komponen lokal (TKDN) wajib Perpres 46/2025 sebelum submit LPSE"
                       },
                       { 
-                        id: "TDR-2025-003", label: "Tender Jalan Tol Ruas B", service: "Dokumen Tender",
-                        status: "Siap Submit", statusColor: "bg-green-100 text-green-700", 
-                        icon: FileText, iconColor: "text-green-600", progress: 90,
-                        note: "Checklist 98% lengkap, deadline submit 3 hari lagi"
+                        id: "ADD-2025-003", label: "Addendum Kontrak Gedung Kantor", service: "Dokumen Proyek",
+                        status: "Draft Selesai", statusColor: "bg-green-100 text-green-700", 
+                        icon: FolderOpen, iconColor: "text-orange-600", progress: 90,
+                        note: "Addendum nilai +Rp 800 juta & perpanjangan waktu — siap TTD"
                       },
                       { 
                         id: "SKK-2025-004", label: "SKK Tenaga Ahli Sipil Madya", service: "Sertifikasi SKK",
                         status: "Menunggu Asesmen", statusColor: "bg-purple-100 text-purple-700", 
                         icon: GraduationCap, iconColor: "text-purple-600", progress: 75,
-                        note: "Jadwal uji kompetensi: 15 Jan 2026"
+                        note: "Jadwal uji kompetensi LSP: 15 Mei 2026 (SK Dirjen 114/2024)"
                       },
                     ].map((c) => {
                       const Icon = c.icon;
@@ -680,19 +683,19 @@ export default function Dashboard() {
                   {[
                     {
                       label: "SBU Kontraktor — Masa Berlaku", due: "30 Jan 2026", daysLeft: 22,
-                      type: "danger", icon: AlertTriangle, service: "Sertifikasi SBU"
+                      type: "danger", icon: AlertTriangle, service: "SBU (Permen PU 6/2025)"
                     },
                     {
                       label: "SKK Tenaga Ahli — Ir. Bambang", due: "15 Mar 2026", daysLeft: 66,
-                      type: "warning", icon: Clock, service: "Sertifikasi SKK"
+                      type: "warning", icon: Clock, service: "Sertifikasi SKK (SK Dirjen 114/2024)"
                     },
                     {
-                      label: "ISO 9001 Surveillance Audit", due: "20 Apr 2026", daysLeft: 102,
-                      type: "info", icon: Shield, service: "ISO & SMK3"
+                      label: "Addendum Kontrak — Deadline TTD", due: "30 Apr 2026", daysLeft: 22,
+                      type: "warning", icon: FileText, service: "Dokumen Proyek"
                     },
                     {
-                      label: "SIUJK Perpanjangan", due: "1 Jun 2026", daysLeft: 143,
-                      type: "ok", icon: CheckCircle2, service: "Perizinan"
+                      label: "SIUJK Perpanjangan (OSS-RBA)", due: "1 Jun 2026", daysLeft: 143,
+                      type: "ok", icon: CheckCircle2, service: "Perizinan PP 28/2025"
                     },
                   ].map((item, idx) => {
                     const Icon = item.icon;
@@ -788,15 +791,15 @@ export default function Dashboard() {
               <CardHeader className="pb-3">
                 <CardTitle className="flex items-center gap-2 text-sm text-slate-300">
                   <BarChart3 className="w-4 h-4 text-amber-400" />
-                  Insight Industri 2024
+                  Insight Industri 2025
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
                 {[
-                  { label: "Penolakan dok. tender", value: "68%", sub: "karena adm. tidak lengkap (LKPP)" },
-                  { label: "SBU tidak diperbarui", value: "57%", sub: "melebihi batas tepat waktu" },
-                  { label: "Anggaran infrastruktur", value: "Rp 515T", sub: "APBN 2024 (naik +13% YoY)" },
-                  { label: "BUJK aktif LPJK", value: "2,1 Jt+", sub: "data LPJK Q3 2024" },
+                  { label: "Penolakan dok. tender", value: "68%", sub: "karena adm. tidak lengkap (Perpres 46/2025)" },
+                  { label: "SBU tidak diperbarui", value: "57%", sub: "melebihi batas tepat waktu (Permen PU 6/2025)" },
+                  { label: "Anggaran infrastruktur", value: "Rp 400T", sub: "APBN 2025 — PSN & IKN tetap jalan" },
+                  { label: "Regulasi baru 2025", value: "3+", sub: "Perpres 46, Permen PU 6, PP 28/2025" },
                 ].map((ins, i) => (
                   <div key={i} className="flex items-start justify-between gap-2 pb-2 border-b border-slate-800 last:border-0">
                     <div>
@@ -818,12 +821,12 @@ export default function Dashboard() {
               </CardHeader>
               <CardContent className="space-y-2">
                 {[
-                  { icon: ShieldCheck, label: "Perizinan & OSS-RBA", href: "/oss-rba", testId: "button-action-oss" },
-                  { icon: Award, label: "Sertifikasi SBU (PP 28/2025)", href: "/sbu", testId: "button-action-sbu" },
+                  { icon: ShieldCheck, label: "Perizinan & OSS-RBA (PP 28/2025)", href: "/oss-rba", testId: "button-action-oss" },
+                  { icon: Award, label: "Sertifikasi SBU (Permen PU 6/2025)", href: "/sbu", testId: "button-action-sbu" },
                   { icon: GraduationCap, label: "Urus SKK Tenaga Ahli", href: "/skk", testId: "button-action-skk" },
-                  { icon: FileText, label: "Siapkan Dokumen Tender", href: "/tender-generator", testId: "button-action-tender" },
-                  { icon: BookMarked, label: "Generator Dokumen", href: "/doc-generator", testId: "button-action-docgen" },
-                  { icon: Zap, label: "Mini Apps & Kalkulator", href: "/mini-apps", testId: "button-action-miniapps" },
+                  { icon: FileText, label: "Siapkan Dokumen Tender (Perpres 46/2025)", href: "/tender-generator", testId: "button-action-tender" },
+                  { icon: Search, label: "Panduan TKDN & Daftar LPSE", href: "/ai-chat", testId: "button-action-tkdn" },
+                  { icon: BookMarked, label: "Generator Dokumen (11 Template)", href: "/doc-generator", testId: "button-action-docgen" },
                   { icon: Cpu, label: "Konsultasi OpenClaw AI", href: "/agent-hub", testId: "button-ask-ai" },
                   { icon: ShieldCheck, label: "Mulai ISO / SMK3", href: "/iso-smk3", testId: "button-action-iso" },
                 ].map((action) => (
@@ -925,13 +928,15 @@ export default function Dashboard() {
                   <SelectValue placeholder="Pilih jenis layanan..." />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="SBU">Sertifikasi SBU (Badan Usaha)</SelectItem>
+                  <SelectItem value="SBU">Sertifikasi SBU (Permen PU 6/2025)</SelectItem>
                   <SelectItem value="SKK">Sertifikasi SKK (Tenaga Ahli)</SelectItem>
                   <SelectItem value="ISO">Sertifikasi ISO / SMK3</SelectItem>
-                  <SelectItem value="Tender">Persiapan Dokumen Tender</SelectItem>
+                  <SelectItem value="Tender">Persiapan Dokumen Tender (Perpres 46/2025)</SelectItem>
+                  <SelectItem value="TKDN">Konsultasi TKDN & Panduan LPSE</SelectItem>
                   <SelectItem value="Legalitas">Legalitas (PT/CV/NIB/KBLI)</SelectItem>
-                  <SelectItem value="Perizinan">Perizinan (SIUJK/OSS)</SelectItem>
+                  <SelectItem value="Perizinan">Perizinan (SIUJK/OSS PP 28/2025)</SelectItem>
                   <SelectItem value="Proyek">Dokumen Proyek (Kontrak/BA)</SelectItem>
+                  <SelectItem value="Addendum">Addendum Kontrak & Force Majeure</SelectItem>
                   <SelectItem value="Konsultasi">Konsultasi Umum</SelectItem>
                 </SelectContent>
               </Select>
