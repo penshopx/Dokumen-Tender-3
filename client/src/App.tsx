@@ -20,6 +20,7 @@ import AgentHub from "@/pages/AgentHub";
 import OSSRBAPage from "@/pages/OSSRBAPage";
 import SBUPage from "@/pages/SBUPage";
 import SKKPage from "@/pages/SKKPage";
+import ISOSMKPage from "@/pages/ISOSMKPage";
 import NotFound from "@/pages/not-found";
 import { FloatingChatButton } from "@/components/FloatingChatButton";
 import { Chatbot } from "@/components/Chatbot";
@@ -68,6 +69,7 @@ function AuthenticatedRouter() {
         <Route path="/oss-rba" component={OSSRBAPage} />
         <Route path="/sbu" component={SBUPage} />
         <Route path="/skk" component={SKKPage} />
+        <Route path="/iso-smk3" component={ISOSMKPage} />
         <Route path="/analytics" component={Analytics} />
         <Route path="/verify" component={DocumentVerification} />
         <Route component={NotFound} />
@@ -83,6 +85,7 @@ function AuthenticatedRouter() {
       <Route path="/oss-rba" component={OSSRBAPage} />
       <Route path="/sbu" component={SBUPage} />
       <Route path="/skk" component={SKKPage} />
+      <Route path="/iso-smk3" component={ISOSMKPage} />
       <Route path="/verify" component={DocumentVerification} />
       <Route component={NotFound} />
     </Switch>

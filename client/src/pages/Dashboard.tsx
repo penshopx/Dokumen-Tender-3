@@ -64,6 +64,9 @@ const moduleLinks: Record<string, string> = {
   "Perizinan": "/oss-rba",
   "SBU": "/sbu",
   "SKK": "/skk",
+  "ISO": "/iso-smk3",
+  "SMK3": "/iso-smk3",
+  "ISO & SMK3": "/iso-smk3",
   "Tender": "/tender-generator",
   "Proyek": "/projects",
   "Dokumen Proyek": "/projects",
@@ -778,7 +781,7 @@ export default function Dashboard() {
                   { icon: GraduationCap, label: "Urus SKK Tenaga Ahli", href: "/skk", testId: "button-action-skk" },
                   { icon: FileText, label: "Siapkan Dokumen Tender", href: "/tender-generator", testId: "button-action-tender" },
                   { icon: Cpu, label: "Konsultasi OpenClaw AI", href: "/agent-hub", testId: "button-ask-ai" },
-                  { icon: ShieldCheck, label: "Mulai ISO / SMK3", href: "/agent-hub", testId: "button-action-iso" },
+                  { icon: ShieldCheck, label: "Mulai ISO / SMK3", href: "/iso-smk3", testId: "button-action-iso" },
                 ].map((action) => (
                   <Link key={action.testId} href={action.href}>
                     <Button 
