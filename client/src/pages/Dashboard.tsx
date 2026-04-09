@@ -71,6 +71,8 @@ const moduleLinks: Record<string, string> = {
   "Proyek": "/proyek",
   "Dokumen Proyek": "/proyek",
   "Laporan": "/projects",
+  "Mini Apps": "/mini-apps",
+  "Kalkulator": "/mini-apps",
   "AI Hub": "/agent-hub",
 };
 
