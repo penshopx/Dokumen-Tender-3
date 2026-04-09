@@ -28,14 +28,14 @@ function formatMarkdown(text: string): string {
 }
 
 const QUICK_PROMPTS = [
+  { icon: FileText, text: "Buatkan draft Surat Penawaran", color: "text-green-500" },
   { icon: Award, text: "Apa saja gred SBU kontraktor?", color: "text-amber-500" },
+  { icon: FolderOpen, text: "Buatkan template RK3K untuk proyek", color: "text-orange-500" },
   { icon: GraduationCap, text: "Cara urus SKK tenaga ahli?", color: "text-purple-500" },
-  { icon: Building2, text: "Syarat pendirian PT konstruksi?", color: "text-blue-500" },
+  { icon: BookMarked, text: "Buatkan draft Pakta Integritas", color: "text-rose-500" },
+  { icon: Building2, text: "Langkah pertama jadi kontraktor baru?", color: "text-blue-500" },
+  { icon: Zap, text: "Strategi menang tender konstruksi?", color: "text-teal-500" },
   { icon: Shield, text: "Bagaimana proses OSS-RBA?", color: "text-indigo-500" },
-  { icon: FileText, text: "Dokumen apa yang perlu untuk tender?", color: "text-green-500" },
-  { icon: FolderOpen, text: "Apa itu RK3K dan bagaimana membuatnya?", color: "text-orange-500" },
-  { icon: Zap, text: "Fitur Mini Apps apa saja?", color: "text-teal-500" },
-  { icon: BookMarked, text: "Template dokumen apa yang tersedia?", color: "text-rose-500" },
 ];
 
 const WELCOME_MESSAGE: Message = {
@@ -43,9 +43,14 @@ const WELCOME_MESSAGE: Message = {
   role: "assistant",
   content: `Halo! Senang bisa ngobrol dengan Anda di sini.
 
-Saya asisten AI dari DokumenTender.com. Saya cukup paham soal hal-hal seputar **SBU, SKK, legalitas usaha, perizinan OSS-RBA, ISO/SMK3, tender**, sampai **dokumen proyek** konstruksi.
+Saya asisten AI dari **DokumenTender.com**. Ada beberapa hal yang bisa saya bantu:
 
-Mau tanya apa dulu? Atau kalau bingung mulai dari mana, cerita saja situasi usahanya — nanti saya bantu arahkan ke langkah yang paling tepat.`,
+- **Tanya jawab** seputar SBU, SKK, Legalitas, Perizinan, ISO/SMK3, Tender, dan Proyek konstruksi
+- **Draft dokumen** siap pakai — surat penawaran, pakta integritas, RK3K, SPMK, berita acara, dan lainnya
+- **Saran dan strategi** mengikuti tender agar lebih kompetitif
+- **Meluruskan** jika ada informasi atau regulasi yang kurang tepat
+
+Mau tanya apa, atau butuh draft dokumen apa? Cerita saja — saya siap bantu.`,
   timestamp: new Date(),
 };
 

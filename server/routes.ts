@@ -718,7 +718,376 @@ export async function registerRoutes(
       const q = message.toLowerCase().trim();
       const rawMsg = message.trim();
 
-      // ─── Knowledge base humanis DokumenTender ─────────────────────────
+      // ─── Konteks dari riwayat percakapan ───────────────────────────────
+      const lastAssistant = [...history].reverse().find((h: any) => h.role === "assistant")?.content || "";
+      const lastUser = [...history].reverse().find((h: any) => h.role === "user")?.content?.toLowerCase() || "";
+      const historyTopics = (lastAssistant + " " + lastUser).toLowerCase();
+
+      // ─── Deteksi Intent Pembuatan Dokumen (TASK) ───────────────────────
+      const draftTriggers = ["buatkan", "bikinkan", "tolong buat", "tolong buatkan", "draft", "generate", "bisa buat", "bisa buatkan", "coba buat", "tulis", "tuliskan", "contoh surat", "contoh dokumen", "template", "format dokumen"];
+      const isDraftIntent = draftTriggers.some(t => q.includes(t));
+
+      // ─── Koreksi Umum (Misconception) ─────────────────────────────────
+      const corrections: Array<{ trigger: string[]; response: string }> = [
+        {
+          trigger: ["ska ", "perpanjang ska", "buat ska", "urus ska", "daftar ska"],
+          response: `Boleh saya luruskan sedikit, dengan hormat — istilah **SKA (Sertifikat Keahlian)** sudah tidak berlaku sejak diterbitkannya SK Dirjen Bina Konstruksi No. 114 Tahun 2024. Sekarang semua sertifikasi tenaga kerja konstruksi menggunakan satu nomenklatur saja, yaitu **SKK (Sertifikat Kompetensi Kerja)**.
+
+Jadi kalau yang dimaksud adalah sertifikasi untuk tenaga ahli (S1/D4 ke atas), itu sekarang disebut **SKK Tenaga Ahli** dengan jenjang 6 (Ahli Muda), 7 (Ahli Madya), atau 8 (Ahli Utama) — tergantung pendidikan dan pengalaman kerja.
+
+Apakah yang ingin diurus itu SKK untuk diri sendiri, atau SKK untuk kebutuhan pengurusan SBU perusahaan?`
+        },
+        {
+          trigger: ["skt ", "perpanjang skt", "buat skt", "urus skt", "daftar skt"],
+          response: `Izinkan saya meluruskan — istilah **SKT (Sertifikat Keterampilan)** sudah tidak berlaku lagi. Berdasarkan SK Dirjen Bina Konstruksi No. 114 Tahun 2024, semuanya kini menggunakan **SKK (Sertifikat Kompetensi Kerja)**.
+
+Untuk tenaga terampil (lulusan SMK/SMA), sekarang disebut **SKK Tenaga Terampil** dengan jenjang 1 sampai 5, tergantung bidang dan tingkat keahliannya — mulai dari operator dasar hingga supervisor lapangan.
+
+Bidang atau jabatan kerja apa yang ingin disertifikasi?`
+        },
+        {
+          trigger: ["tender di bawah 200", "tender 200 juta", "tender 150 juta", "tender 100 juta", "tender 50 juta"],
+          response: `Perlu saya luruskan sedikit — untuk pekerjaan konstruksi **di bawah atau sama dengan Rp 200 juta**, sesuai **Perpres 46/2025**, mekanismenya bukan tender, melainkan **Pengadaan Langsung**.
+
+Pengadaan Langsung bisa dilakukan tanpa lelang formal — cukup meminta penawaran dari satu atau beberapa penyedia yang dianggap mampu. Prosesnya jauh lebih sederhana.
+
+**Tender** baru dimulai untuk pekerjaan **di atas Rp 200 juta** dan memerlukan dokumen penawaran lengkap, BOQ, spesifikasi teknis, dan proses evaluasi.
+
+Apakah proyek yang sedang dikejar termasuk pengadaan langsung atau sudah masuk kategori tender?`
+        },
+        {
+          trigger: ["perpres 16", "perpres 12/2021", "perpres 12 2021"],
+          response: `Sedikit catatan — **Perpres 16/2018** dan **Perpres 12/2021** sudah tidak berlaku lagi. Regulasi pengadaan yang saat ini berlaku adalah **Perpres 46/2025**, yang resmi menggantikan keduanya.
+
+Beberapa perubahan penting di Perpres 46/2025 antara lain: batas pengadaan langsung naik ke Rp 200 juta, penguatan e-purchasing via katalog elektronik, dan penyederhanaan beberapa prosedur administrasi.
+
+Apakah ada ketentuan spesifik dari Perpres lama yang ingin dicek apakah masih berlaku atau sudah berubah?`
+        },
+        {
+          trigger: ["permen pupr 8/2022", "permen pupr no 8", "sbu permen pupr 8"],
+          response: `Perlu diinformasikan bahwa **Permen PUPR No. 8/2022** tentang SBU sudah digantikan oleh **Permen PU No. 6 Tahun 2025**. Regulasi inilah yang sekarang menjadi acuan untuk seluruh proses pengajuan, verifikasi, dan penerbitan SBU di LPJK.
+
+Jika ada dokumen atau proses yang masih mengacu ke Permen PUPR 8/2022, sebaiknya segera disesuaikan karena persyaratannya ada yang berubah.
+
+Ada hal spesifik terkait SBU yang ingin ditanyakan lebih lanjut?`
+        },
+        {
+          trigger: ["sbu dari asosiasi", "sbu dikeluarkan asosiasi", "sbu dari gapensi", "sbu dari inkindo"],
+          response: `Perlu saya klarifikasi — **SBU tidak diterbitkan oleh asosiasi**, melainkan oleh **LPJK (Lembaga Pengembangan Jasa Konstruksi)**. Peran asosiasi seperti GAPENSI, INKINDO, GAPEKSINDO, dll adalah sebagai **rekomendator** — mereka memverifikasi keanggotaan dan memberikan surat rekomendasi sebagai salah satu syarat pengajuan ke LPJK.
+
+Jadi alurnya: daftar ke asosiasi → dapat rekomendasi → ajukan ke portal LPJK → verifikasi LPJK → SBU terbit.
+
+Apakah sudah terdaftar di asosiasi BUJK yang terakreditasi LPJK?`
+        },
+      ];
+
+      // ─── Template Dokumen untuk Draft Intent ──────────────────────────
+      const draftTemplates: Record<string, { trigger: string[]; answer: string }> = {
+        surat_penawaran: {
+          trigger: ["surat penawaran", "penawaran harga", "draft penawaran", "template penawaran"],
+          answer: `Tentu, berikut **draft kerangka Surat Penawaran** yang bisa Anda sesuaikan:
+
+---
+**KOP SURAT PERUSAHAAN**
+
+*[Kota], [Tanggal]*
+
+Kepada Yth.
+**Kelompok Kerja Pengadaan / Panitia Tender**
+*[Nama Instansi/Proyek]*
+
+Perihal: **Penawaran Harga Pekerjaan [Nama Pekerjaan]**
+
+Dengan hormat,
+
+Yang bertanda tangan di bawah ini:
+- **Nama** : [Nama Direktur]
+- **Jabatan** : Direktur / Kuasa Direktur
+- **Perusahaan** : [Nama PT/CV]
+- **Alamat** : [Alamat Lengkap]
+- **No. Telp** : [Nomor]
+- **NPWP** : [Nomor NPWP]
+
+Dengan ini mengajukan penawaran untuk pekerjaan **[Nama Pekerjaan]** sebesar:
+
+> **Rp [Jumlah] ([Terbilang])**
+> *Sudah termasuk PPN 11%*
+
+Penawaran ini berlaku selama **[30/45/60] hari kalender** sejak tanggal pembukaan penawaran.
+
+Bersama surat ini kami lampirkan:
+1. Jaminan Penawaran dari [Nama Bank/Asuransi]
+2. Dokumen administrasi sesuai persyaratan
+3. Dokumen teknis (Metode Pelaksanaan, RK3K, Jadwal)
+4. Dokumen kualifikasi (SBU, NPWP, NIB, dll)
+
+Demikian penawaran ini kami sampaikan. Atas perhatian Bapak/Ibu, kami ucapkan terima kasih.
+
+Hormat kami,
+**[Nama Perusahaan]**
+
+*[Tanda Tangan & Stempel]*
+
+**[Nama Direktur]**
+Direktur Utama
+---
+
+Silakan isi bagian dalam tanda kurung siku [ ] dengan data yang sesuai. Butuh bagian tertentu yang diperjelas atau dimodifikasi?`
+        },
+        pakta_integritas: {
+          trigger: ["pakta integritas", "draft pakta", "template pakta"],
+          answer: `Berikut **draft Pakta Integritas** sesuai ketentuan Perpres 46/2025:
+
+---
+**PAKTA INTEGRITAS**
+
+Saya yang bertanda tangan di bawah ini:
+- **Nama** : [Nama Lengkap]
+- **Jabatan** : [Jabatan dalam Perusahaan]
+- **Bertindak untuk dan atas nama** : [Nama Perusahaan]
+
+Dalam rangka pengadaan **[Nama Pekerjaan/Paket]** pada **[Nama Satuan Kerja/Instansi]**, dengan ini menyatakan bahwa saya:
+
+1. **Tidak akan** melakukan praktik korupsi, kolusi, dan nepotisme (KKN);
+2. **Tidak akan** menawarkan, menerima, atau menjanjikan untuk memberi atau menerima hadiah, imbalan, komisi, rabat, dan berupa apa pun dari atau kepada siapapun yang diketahui atau patut diduga berkaitan dengan pengadaan ini;
+3. **Tidak akan** melakukan kecurangan dan/atau pemalsuan dokumen dalam proses pengadaan;
+4. **Tidak akan** melakukan praktik persaingan tidak sehat yang merugikan pihak lain;
+5. **Bersedia dikenakan sanksi** administratif, sanksi pencantuman dalam Daftar Hitam, gugatan secara perdata, dan/atau pelaporan secara pidana kepada pihak berwenang jika terbukti melanggar pernyataan ini.
+
+*[Kota], [Tanggal]*
+
+Yang membuat pernyataan,
+
+*(Materai Rp 10.000)*
+
+**[Nama Direktur]**
+[Jabatan]
+---
+
+Dokumen ini ditandatangani di atas materai Rp 10.000 oleh direktur atau penerima kuasa. Ada yang perlu disesuaikan?`
+        },
+        surat_pernyataan: {
+          trigger: ["surat pernyataan", "pernyataan tidak pailit", "pernyataan tidak blacklist", "pernyataan sanggup"],
+          answer: `Berikut **draft Surat Pernyataan** yang umum dibutuhkan dalam dokumen tender:
+
+---
+**SURAT PERNYATAAN**
+
+Yang bertanda tangan di bawah ini:
+- **Nama** : [Nama Direktur/Kuasa]
+- **Jabatan** : Direktur Utama / Direktur
+- **Perusahaan** : [Nama PT/CV]
+- **Alamat** : [Alamat Perusahaan]
+- **NPWP** : [Nomor NPWP]
+
+Dengan ini menyatakan dengan sesungguhnya bahwa perusahaan kami:
+
+1. ☑ **Tidak sedang dalam proses pailit** atau dalam pengawasan pengadilan;
+2. ☑ **Tidak sedang dihukum berdasarkan putusan pengadilan** yang berkekuatan hukum tetap;
+3. ☑ **Tidak masuk dalam Daftar Hitam** (blacklist) LKPP maupun instansi pemerintah manapun;
+4. ☑ **Tidak sedang dalam sengketa** hukum yang dapat mempengaruhi kemampuan usaha;
+5. ☑ **Seluruh dokumen dan data** yang kami sampaikan adalah benar dan dapat dipertanggungjawabkan;
+6. ☑ **Sanggup menyelesaikan pekerjaan** sesuai spesifikasi, waktu, dan nilai yang tertera dalam dokumen penawaran.
+
+Apabila pernyataan di atas terbukti tidak benar, kami bersedia menerima sanksi sesuai ketentuan yang berlaku.
+
+*[Kota], [Tanggal]*
+
+Yang membuat pernyataan,
+
+*(Materai Rp 10.000)*
+
+**[Nama Direktur]**
+Direktur Utama
+---
+
+Apakah perlu ditambahkan poin pernyataan lainnya sesuai syarat dokumen tender yang diikuti?`
+        },
+        metode_pelaksanaan: {
+          trigger: ["metode pelaksanaan", "draft metode", "template metode"],
+          answer: `Berikut **kerangka Metode Pelaksanaan** untuk pekerjaan konstruksi:
+
+---
+**METODE PELAKSANAAN PEKERJAAN**
+**[Nama Pekerjaan] — [Nama Perusahaan]**
+
+**1. PEMAHAMAN TERHADAP PEKERJAAN**
+Kami telah memahami ruang lingkup pekerjaan [nama pekerjaan] yang meliputi [uraian singkat]. Pekerjaan akan dilaksanakan di [lokasi] selama [durasi] hari kalender.
+
+**2. TAHAPAN PELAKSANAAN**
+
+*A. Persiapan (Minggu 1–2):*
+- Mobilisasi personel inti dan peralatan utama
+- Pemasangan papan nama proyek dan direksi keet
+- Pengukuran dan pematokan (setting out)
+- Pembuatan shop drawing
+
+*B. Pekerjaan Utama (Minggu 3–[X]):*
+- [Tahap 1]: [Uraian]
+- [Tahap 2]: [Uraian]
+- [Tahap 3]: [Uraian]
+
+*C. Finishing & Pembersihan (Minggu [X–Y]):*
+- Pekerjaan perapian dan finishing
+- Uji coba dan komisioning (jika ada)
+- Pembersihan lokasi
+
+**3. PERSONEL KUNCI**
+| Jabatan | Nama | SKK | Pengalaman |
+|---------|------|-----|------------|
+| PM | [Nama] | SKK Jenjang 7 | [X] tahun |
+| Site Manager | [Nama] | SKK Jenjang 6 | [X] tahun |
+| Ahli K3 | [Nama] | SKK K3 Jenjang 6 | [X] tahun |
+
+**4. PERALATAN UTAMA**
+- [Nama alat] — [jumlah] unit — [status: milik/sewa]
+
+**5. RENCANA K3**
+Akan mengacu pada RK3K yang terlampir. APD wajib digunakan seluruh pekerja. Safety briefing dilakukan setiap hari sebelum kerja dimulai.
+
+**6. PENGENDALIAN MUTU**
+Inspeksi pekerjaan dilakukan per tahap sesuai QA/QC plan. Material diuji sebelum digunakan.
+---
+
+Ingin saya bantu kembangkan salah satu bagiannya lebih detail?`
+        },
+        rk3k: {
+          trigger: ["rk3k", "rencana k3k", "rencana k3 kontrak", "draft rk3k", "template rk3k"],
+          answer: `Berikut **kerangka RK3K (Rencana Keselamatan Konstruksi Kontrak)** sesuai Permen PUPR 10/2021:
+
+---
+**RENCANA KESELAMATAN KONSTRUKSI KONTRAK (RK3K)**
+**Pekerjaan: [Nama Pekerjaan]**
+**Perusahaan: [Nama PT/CV]**
+
+**BAB I — KEBIJAKAN K3**
+Kami berkomitmen untuk melaksanakan pekerjaan dengan mengutamakan Keselamatan dan Kesehatan Kerja (K3) sesuai peraturan yang berlaku. Tidak ada pekerjaan yang begitu penting sehingga harus mengorbankan keselamatan.
+
+**BAB II — IDENTIFIKASI BAHAYA, PENILAIAN RISIKO & PENGENDALIAN**
+| No | Uraian Pekerjaan | Identifikasi Bahaya | Tingkat Risiko | Pengendalian |
+|----|-----------------|-------------------|----------------|--------------|
+| 1 | [Pekerjaan galian] | Longsor, tertimbun | Tinggi | Turap, SOP galian |
+| 2 | [Pekerjaan beton] | Terjatuh, terkena percikan | Sedang | APD, pengaman |
+| 3 | [Pekerjaan rangka baja] | Jatuh dari ketinggian | Tinggi | Harness, safety net |
+
+**BAB III — RENCANA TINDAK K3**
+- Safety briefing: setiap hari, pukul 07.00 sebelum mulai kerja
+- Inspeksi K3: mingguan oleh Ahli K3
+- Pelatihan K3: dilaksanakan di awal proyek
+
+**BAB IV — APD WAJIB**
+Helm ✓ | Sepatu safety ✓ | Rompi ✓ | Sarung tangan ✓ | Kacamata ✓
+
+**BAB V — PENANGANAN DARURAT**
+RS terdekat: [Nama RS] — [Jarak/waktu tempuh]
+Nomor darurat: [No. Polisi, Pemadam, RS]
+Koordinator K3: [Nama] — [No. HP]
+
+**BAB VI — PEMANTAUAN & EVALUASI**
+Laporan K3 dibuat mingguan. Near miss wajib dilaporkan dalam 24 jam.
+---
+
+Template ini bisa dikembangkan sesuai jenis dan risiko pekerjaan spesifik. Mau saya bantu lengkapi bagian risiko untuk pekerjaan tertentu?`
+        },
+        berita_acara: {
+          trigger: ["berita acara", "ba serah terima", "bast", "ba pho", "ba kemajuan", "draft berita acara"],
+          answer: `Berikut **draft Berita Acara Serah Terima Pertama (PHO)**:
+
+---
+**BERITA ACARA SERAH TERIMA PERTAMA (PHO)**
+**Nomor: [No. BA] / [Tahun]**
+
+Pada hari ini, **[Hari], [Tanggal]**, kami yang bertanda tangan di bawah ini:
+
+**Pihak Pertama (Pengguna Jasa / PPK):**
+- Nama : [Nama PPK]
+- Jabatan : Pejabat Pembuat Komitmen
+- Satuan Kerja : [Nama Satker]
+
+**Pihak Kedua (Penyedia Jasa / Kontraktor):**
+- Nama : [Nama Direktur]
+- Jabatan : Direktur Utama
+- Perusahaan : [Nama PT]
+
+Menyatakan bahwa **Pihak Kedua** telah menyelesaikan pekerjaan:
+
+> **Nama Pekerjaan** : [Nama Pekerjaan]
+> **Nomor Kontrak** : [No. Kontrak] tanggal [Tanggal]
+> **Nilai Kontrak** : Rp [Nilai] ([Terbilang])
+> **Tanggal Mulai** : [Tanggal SPMK]
+> **Tanggal Selesai** : [Tanggal Penyelesaian]
+
+Setelah dilakukan pemeriksaan bersama oleh Panitia Penerima Hasil Pekerjaan (PPHP), dinyatakan bahwa pekerjaan telah selesai **[100% / sesuai kontrak]** dan dapat diserahterimakan dengan catatan:
+- [Catatan jika ada, atau tulis "Tidak ada catatan"]
+
+Dengan ditandatanganinya berita acara ini, dimulailah **masa pemeliharaan** selama **[180/365] hari kalender** terhitung sejak tanggal ini.
+
+Demikian berita acara ini dibuat untuk dipergunakan sebagaimana mestinya.
+
+**Pihak Pertama,** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **Pihak Kedua,**
+
+*(Tanda tangan & Stempel)* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *(Tanda tangan & Stempel)*
+
+[Nama PPK] &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [Nama Direktur]
+---
+
+Perlu draft Berita Acara jenis lain — seperti BA Kemajuan Pekerjaan atau BA FHO (serah terima akhir)?`
+        },
+        spmk: {
+          trigger: ["spmk", "surat perintah mulai kerja", "draft spmk", "template spmk"],
+          answer: `Berikut **draft SPMK (Surat Perintah Mulai Kerja)**:
+
+---
+**SURAT PERINTAH MULAI KERJA (SPMK)**
+**Nomor: [No. SPMK] / [Kode Satker] / [Tahun]**
+
+Yang bertanda tangan di bawah ini:
+- **Nama** : [Nama PPK]
+- **NIP** : [NIP]
+- **Jabatan** : Pejabat Pembuat Komitmen
+- **Satuan Kerja** : [Nama Satker]
+
+Dengan ini memerintahkan kepada:
+- **Nama** : [Nama Direktur]
+- **Jabatan** : Direktur Utama
+- **Perusahaan** : [Nama PT]
+- **Alamat** : [Alamat]
+
+Untuk segera melaksanakan pekerjaan:
+
+> **Nama Pekerjaan** : [Nama Pekerjaan Lengkap]
+> **Nomor Kontrak** : [No. Kontrak] tanggal [Tanggal]
+> **Nilai Kontrak** : Rp [Nilai]
+> **Waktu Pelaksanaan** : **[X] hari kalender**
+> **Tanggal Mulai** : **[Tanggal]**
+> **Tanggal Selesai** : **[Tanggal]**
+
+Pelaksanaan pekerjaan agar mengacu pada:
+1. Dokumen kontrak dan lampirannya
+2. Spesifikasi teknis yang telah disepakati
+3. RK3K (Rencana K3 Kontrak) yang telah disetujui
+4. Peraturan perundang-undangan yang berlaku
+
+*[Kota], [Tanggal SPMK]*
+
+**Pejabat Pembuat Komitmen,**
+
+*(Tanda tangan & Stempel)*
+
+**[Nama PPK]**
+NIP. [NIP]
+
+Tembusan:
+1. Atasan PPK
+2. Bendahara Pengeluaran
+3. Arsip
+---
+
+SPMK ditandatangani PPK dan diserahkan kepada kontraktor sebelum mobilisasi dimulai. Ada pertanyaan lain soal dokumen kontrak?`
+        },
+      };
+
+      // ─── Knowledge Base Komprehensif DokumenTender ────────────────────
       const kb: Record<string, { keywords: string[]; answer: string }> = {
         sbu_gred: {
           keywords: ["gred sbu", "kualifikasi sbu", "k1 k2", "m1 m2", "b1 b2", "kecil menengah besar", "gred", "grednya", "sbu kontraktor", "klasifikasi sbu", "nilai paket sbu"],
@@ -884,88 +1253,356 @@ Ada yang ingin segera Anda konsultasikan?`,
           keywords: ["regulasi", "peraturan", "pp 28", "perpres 46", "permen pu", "permen pupr", "uujk", "hukum konstruksi", "sk dirjen", "114/2024"],
           answer: `Regulasi konstruksi di Indonesia cukup dinamis, dan 2024–2025 ini ada beberapa perubahan penting yang perlu diperhatikan.
 
-Untuk pengadaan, Perpres 46/2025 sudah menggantikan Perpres 16/2018 — salah satu perubahan utamanya adalah batas pengadaan langsung naik jadi Rp 200 juta.
+Untuk pengadaan, **Perpres 46/2025** sudah menggantikan Perpres 16/2018 — batas pengadaan langsung naik ke Rp 200 juta.
 
-Untuk perizinan usaha, PP 28/2025 mengatur OSS-RBA yang sekarang berbasis risiko.
+Untuk perizinan usaha, **PP 28/2025** mengatur OSS-RBA yang berbasis risiko.
 
-Di sisi SBU, Permen PU No. 6/2025 mengatur ulang tata cara sertifikasi, klasifikasi, dan subklasifikasi — menggantikan Permen PUPR No. 8/2022.
+Di sisi SBU, **Permen PU No. 6/2025** mengatur ulang sertifikasi, klasifikasi, dan subklasifikasi, menggantikan Permen PUPR 8/2022.
 
-Untuk SKK, ada perubahan penting: SK Dirjen Bina Konstruksi No. 114 Tahun 2024 menetapkan daftar jabatan kerja terbaru. Istilah SKA dan SKT sudah tidak berlaku — semuanya SKK.
+Untuk SKK, **SK Dirjen Bina Konstruksi No. 114 Tahun 2024** menetapkan daftar jabatan kerja terbaru. SKA dan SKT sudah tidak berlaku — semuanya SKK.
 
-Untuk kontrak konstruksi, Permen PUPR 22/2023 masih berlaku. Untuk K3, Permen PUPR 10/2021 mewajibkan RK3K di setiap proyek.
+Untuk kontrak, **Permen PUPR 22/2023** masih berlaku. Untuk K3, **Permen PUPR 10/2021** mewajibkan RK3K di setiap proyek.
 
 Ada regulasi tertentu yang ingin didalami lebih lanjut?`,
         },
+        strategi_tender: {
+          keywords: ["strategi tender", "tips tender", "menang tender", "evaluasi tender", "go no go", "analisis tender", "peluang tender", "persiapan tender"],
+          answer: `Menang tender itu bukan soal keberuntungan — ada strategi yang bisa dipelajari dan dilatih.
+
+**Pertama, analisis Go/No-Go dulu.** Sebelum memutuskan ikut, evaluasi 7 faktor: kesesuaian kualifikasi, ketersediaan tenaga ahli, lokasi proyek, persaingan, harga perkiraan vs kemampuan, track record, dan risiko teknis. Platform kami punya **Mini App Go/No-Go Analyzer** yang bisa membantu ini secara terstruktur.
+
+**Kedua, harga penawaran yang kompetitif tapi realistis.** Harga terlalu rendah berisiko merugi, terlalu tinggi kalah. Gunakan kalkulator HPP kami untuk estimasi yang akurat.
+
+**Ketiga, kelengkapan dan kualitas dokumen.** Banyak peserta gugur di tahap administrasi. Checklist compliance 30+ poin tersedia di Mini Apps.
+
+**Keempat, teknis yang kuat.** Metode Pelaksanaan dan RK3K yang detail dan realistis bisa jadi pembeda di evaluasi teknis.
+
+**Kelima, pahami aturan evaluasi.** Apakah paket ini sistem gugur, sistem nilai, atau EBLUP? Ini menentukan strategi harga.
+
+Di bagian mana yang paling ingin Anda perdalam?`
+        },
+        jaminan: {
+          keywords: ["jaminan", "jaminan penawaran", "jaminan pelaksanaan", "jaminan uang muka", "jaminan pemeliharaan", "bank garansi", "surety bond", "hitung jaminan"],
+          answer: `Jaminan dalam tender ada empat jenis yang berbeda fungsi dan besarannya.
+
+**Jaminan Penawaran**: 1–3% dari HPS, berlaku 60–90 hari. Wajib diserahkan bersama dokumen penawaran.
+
+**Jaminan Pelaksanaan**: 5% dari nilai kontrak (kalau harga penawaran lebih dari 80% HPS) atau 5% dari HPS (kalau harga di bawah 80% HPS). Diserahkan saat penandatanganan kontrak.
+
+**Jaminan Uang Muka**: Sama dengan nilai uang muka yang diterima — biasanya 20–30% dari nilai kontrak. Berlaku sampai uang muka lunas diperhitungkan.
+
+**Jaminan Pemeliharaan**: 5% dari nilai pekerjaan. Diserahkan saat PHO sebagai pengganti retensi.
+
+Jaminan bisa berupa Bank Garansi atau Surety Bond. Keduanya sah secara hukum, tapi beberapa instansi tertentu hanya menerima Bank Garansi — perlu dicek di dokumen lelang.
+
+Platform kami punya **Kalkulator Jaminan** di Mini Apps yang bisa menghitung otomatis keempat jenis jaminan sekaligus. Mau saya bantu hitung untuk kasus spesifik Anda?`
+        },
+        denda_keterlambatan: {
+          keywords: ["denda", "denda keterlambatan", "hitung denda", "denda kontrak", "keterlambatan proyek", "perhitungan denda"],
+          answer: `Denda keterlambatan diatur dalam dokumen kontrak, mengacu pada Permen PUPR 22/2023. Besarannya adalah **1/1000 (satu permil) per hari** dari nilai bagian pekerjaan yang terlambat — atau dari nilai kontrak keseluruhan, tergantung formulasi kontrak.
+
+Contoh sederhana: kalau nilai kontrak Rp 1 miliar dan terlambat 10 hari, dendanya = 1/1000 × Rp 1 M × 10 = Rp 10 juta.
+
+Denda maksimal biasanya 5% dari nilai kontrak. Setelah itu PPK bisa mempertimbangkan pemutusan kontrak.
+
+Ada perbedaan penting antara keterlambatan yang bisa diklaim sebagai **force majeure** (bencana alam, dll) dan yang tidak. Kalau ada kondisi force majeure, kontraktor bisa mengajukan addendum perpanjangan waktu tanpa denda.
+
+Platform kami punya **Kalkulator Denda** di Mini Apps — bisa menghitung secara otomatis dengan memasukkan nilai kontrak dan jumlah hari keterlambatan. Apakah ada kasus spesifik yang perlu dihitung?`
+        },
+        asosiasi: {
+          keywords: ["asosiasi", "gapensi", "inkindo", "gapeksindo", "kadin", "asosiasi bujk", "daftar asosiasi", "manfaat asosiasi"],
+          answer: `Keanggotaan asosiasi BUJK (Badan Usaha Jasa Konstruksi) itu wajib untuk bisa mengurus SBU lewat LPJK. Asosiasi yang terakreditasi LPJK antara lain:
+
+**Untuk Kontraktor (Pelaksana):** GAPENSI (umum sipil), GAPEKSINDO (elektrikal/mekanikal), ABGRI (bangunan gedung), APAKSINDO, dan beberapa lainnya.
+
+**Untuk Konsultan (Perencanaan & Pengawasan):** INKINDO (konsultan nasional), ASPEKINDO, PERKINDO.
+
+**Untuk Spesialis:** AKLINDO (listrik), ASPADIN (drainase), dan berbagai asosiasi bidang khusus.
+
+Proses pendaftaran ke asosiasi biasanya: isi formulir anggota, bayar iuran, dapat kartu anggota dan surat keterangan anggota yang jadi syarat pengajuan SBU ke LPJK.
+
+Pilihan asosiasi berpengaruh ke subklasifikasi SBU yang bisa diambil — jadi pastikan asosiasi yang dipilih sesuai bidang usaha. Apakah sudah tahu bidang konstruksi yang akan digeluti?`
+        },
+        kbli: {
+          keywords: ["kbli", "kode kbli", "kbli konstruksi", "klasifikasi usaha", "pilih kbli", "kbli 41", "kbli 42", "kbli 43"],
+          answer: `KBLI (Klasifikasi Baku Lapangan Usaha Indonesia) untuk sektor konstruksi ada di kelompok 41, 42, dan 43.
+
+**KBLI 41**: Konstruksi Gedung — bangunan residensial, komersial, perkantoran, dan fasilitas umum.
+
+**KBLI 42**: Konstruksi Bangunan Sipil — jalan, jembatan, rel, jaringan pipa, saluran irigasi, pelabuhan, bandara.
+
+**KBLI 43**: Konstruksi Khusus — instalasi listrik, mekanikal, HVAC, pekerjaan finishing, demolisi.
+
+Pemilihan KBLI sangat penting karena menentukan:
+- Jenis izin yang diperlukan dari OSS-RBA
+- Subklasifikasi SBU yang bisa diambil
+- Tender yang bisa diikuti
+
+Kalau KBLI tidak sesuai dengan pekerjaan yang diikuti tender, bisa kena gugur di tahap kualifikasi. Bidang pekerjaan yang Anda geluti apa? Saya bisa bantu tentukan KBLI yang paling tepat.`
+        },
+        perpanjangan_sbu: {
+          keywords: ["perpanjang sbu", "perpanjangan sbu", "sbu mau habis", "sbu kadaluarsa", "renewal sbu", "masa berlaku sbu"],
+          answer: `SBU berlaku **3 tahun** dan wajib diperpanjang sebelum habis masa berlakunya. Kalau sampai kedaluwarsa, SBU otomatis tidak aktif dan perusahaan tidak bisa ikut tender.
+
+Proses perpanjangan SBU serupa dengan pengajuan baru — tetap lewat portal SIKI LPJK, butuh verifikasi asosiasi, dan bayar PNBP. Yang berbeda, perusahaan sudah punya data historis di sistem jadi prosesnya sedikit lebih cepat.
+
+**Yang perlu disiapkan untuk perpanjangan:**
+- Dokumen perusahaan terbaru (akta perubahan jika ada, NIB, NPWP)
+- SKK tenaga ahli yang masih berlaku — ini sering jadi hambatan karena SKK juga punya masa berlaku 3 tahun
+- Laporan keuangan terbaru
+- Bukti anggota asosiasi yang masih aktif
+
+**Saran penting:** Mulai proses perpanjangan minimal 3 bulan sebelum SBU berakhir. Jangan tunggu mepet, karena kalau ada kendala dokumen, prosesnya bisa lebih lama.
+
+Kapan SBU yang sekarang habis masa berlakunya?`
+        },
+        laporan_proyek: {
+          keywords: ["laporan harian", "laporan mingguan", "laporan bulanan", "laporan proyek", "progress proyek", "dokumentasi proyek", "mutual check"],
+          answer: `Laporan proyek adalah kewajiban kontraktual yang juga jadi bukti hukum kemajuan pekerjaan.
+
+**Laporan Harian** dibuat setiap hari kerja, mencakup: cuaca, jumlah pekerja, material masuk, peralatan yang digunakan, pekerjaan yang dilakukan, dan dokumentasi foto. Ditandatangani Site Manager dan Direksi Lapangan.
+
+**Laporan Mingguan** merangkum kemajuan 7 hari — berapa persen yang sudah tercapai vs rencana. Jika ada deviasi, perlu ada penjelasan dan rencana kejar.
+
+**Laporan Bulanan** lebih komprehensif — termasuk kurva S, foto dokumentasi per item pekerjaan, realisasi vs rencana, isu dan risiko, rencana bulan berikutnya.
+
+**Berita Acara Kemajuan (Mutual Check)** adalah dasar pencairan termin pembayaran — biasanya dibuat per 25–30% kemajuan pekerjaan.
+
+Semua template laporan ini tersedia di **Generator Dokumen** platform kami. Apakah ada format laporan tertentu yang ingin dibuat atau ingin saya bantu draftkan?`
+        },
+        platform_fitur: {
+          keywords: ["fitur platform", "fitur dokumender", "apa saja fitur", "bisa apa", "platform ini bisa", "layanan platform", "apa yang ada di platform", "cara pakai platform"],
+          answer: `DokumenTender.com menyediakan ekosistem lengkap untuk kebutuhan dokumen dan sertifikasi konstruksi. Ini gambaran fitur utamanya:
+
+**1. Layanan Konsultasi & Pengurusan**
+Legalitas (PT/CV), Perizinan (OSS-RBA), SBU (K1–B2), SKK, ISO/SMK3, Tender, dan Proyek. Masing-masing ada halaman detail dengan konsultasi gratis.
+
+**2. OpenClaw Agent Hub**
+11 agen AI spesialis — dari legalitas, SBU, SKK, ISO, tender, proyek, sampai review dokumen. Akses di /agent-hub.
+
+**3. Generator Dokumen**
+9 template siap pakai: surat penawaran, pakta integritas, metode pelaksanaan, RK3K, SPMK, BAST, addendum kontrak, dll.
+
+**4. Mini Apps & Kalkulator (8 tools)**
+- Kalkulator Jaminan (penawaran, pelaksanaan, uang muka, pemeliharaan)
+- Kalkulator Denda Keterlambatan
+- Go/No-Go Tender Analyzer
+- Estimasi Biaya SBU & SKK
+- Compliance Checker (30+ poin)
+- Kalkulator HPP Material
+- Progress Tracker Proyek
+- Analisis Anggaran
+
+**5. Chat AI (di sini!)**
+Tanya jawab, konsultasi, saran, dan pembuatan draft dokumen langsung.
+
+Ada fitur yang ingin dicoba atau dijelaskan lebih detail?`
+        },
+        saran_mulai: {
+          keywords: ["mulai dari mana", "langkah pertama", "baru mulai", "baru berdiri", "perusahaan baru", "kontraktor baru", "mau jadi kontraktor", "cara jadi kontraktor"],
+          answer: `Kalau Anda baru memulai sebagai kontraktor konstruksi, ini urutan langkah yang paling logis dan efisien:
+
+**Langkah 1 — Dirikan Badan Usaha**
+PT lebih disarankan kalau mau ikut tender pemerintah. Urus akta notaris, pengesahan AHU, NIB lewat OSS, dan NPWP badan usaha. Estimasi 7–14 hari.
+
+**Langkah 2 — Daftar ke Asosiasi BUJK**
+Pilih asosiasi yang terakreditasi LPJK sesuai bidang pekerjaan. Ini syarat untuk mengurus SBU.
+
+**Langkah 3 — Siapkan SKK Tenaga Ahli**
+Minimal 1 PJT (Penanggung Jawab Teknis) dengan SKK jenjang sesuai gred yang ditarget. Ini yang sering jadi bottleneck.
+
+**Langkah 4 — Urus SBU**
+Lewat portal SIKI LPJK setelah punya NIB, asosiasi, dan SKK. Estimasi 14–21 hari kerja.
+
+**Langkah 5 — SIUJK (jika diperlukan)**
+Di beberapa daerah masih diminta sebagai pelengkap SBU.
+
+**Langkah 6 — Mulai Ikut Tender**
+Cek LPSE nasional atau LPSE daerah, analisis dengan Go/No-Go Analyzer, siapkan dokumen.
+
+Kami bisa bantu di setiap tahap. Sekarang posisinya sudah sampai mana?`
+        },
+        terima_kasih: {
+          keywords: ["terima kasih", "makasih", "thanks", "thx", "terimakasih", "tq", "helpful", "membantu"],
+          answer: `Sama-sama, senang bisa membantu! Semoga informasinya berguna untuk keperluan Anda.
+
+Kalau nanti ada pertanyaan lagi — soal SBU, SKK, legalitas, tender, atau butuh draft dokumen — jangan ragu untuk tanya kembali. Saya selalu siap.
+
+Semoga urusan bisnis konstruksinya lancar dan proyeknya sukses!`
+        },
       };
 
-      // Find best matching answer
+      // ─── Scoring KB ────────────────────────────────────────────────────
       let bestAnswer = "";
       let bestScore = 0;
 
-      for (const [, item] of Object.entries(kb)) {
+      // Boost score dengan konteks history — topik yang relevan dapat bonus
+      const historyBoostTopics: Record<string, string[]> = {
+        sbu_gred: ["sbu", "gred", "kualifikasi"],
+        sbu_proses: ["sbu", "lpjk", "siki"],
+        skk_info: ["skk", "tenaga ahli", "kompetensi"],
+        legalitas: ["pt", "cv", "badan usaha"],
+        perizinan: ["oss", "izin", "perizinan"],
+        iso_smk3: ["iso", "smk3", "k3"],
+        tender: ["tender", "pengadaan", "penawaran"],
+        proyek: ["proyek", "kontrak", "pelaksanaan"],
+        jaminan: ["jaminan", "bank garansi"],
+        denda_keterlambatan: ["denda", "keterlambatan"],
+      };
+
+      for (const [key, item] of Object.entries(kb)) {
         let score = 0;
         for (const kw of item.keywords) {
-          if (q.includes(kw)) {
-            score += kw.split(" ").length * 5;
-          }
+          if (q.includes(kw)) score += kw.split(" ").length * 5;
         }
-        // Partial word matching — only longer words, lower weight
         for (const kw of item.keywords) {
           const words = kw.split(" ");
           for (const word of words) {
             if (word.length > 4 && q.includes(word)) score += 1;
           }
         }
+        // Bonus jika topik ini relevan dengan history percakapan
+        const boostWords = historyBoostTopics[key] || [];
+        if (score > 0 && boostWords.some(w => historyTopics.includes(w))) score += 3;
+
         if (score > bestScore) {
           bestScore = score;
           bestAnswer = item.answer;
         }
       }
 
-      // Greeting detection
-      const greetings = ["halo", "hai", "hello", "hi", "selamat", "pagi", "siang", "malam", "sore", "permisi", "assalam", "selamat datang"];
-      const isGreeting = greetings.some(g => q.includes(g)) && q.length < 40;
+      // ─── Greeting detection ────────────────────────────────────────────
+      const greetings = ["halo", "hai", "hello", "hi ", "selamat", "pagi", "siang", "malam", "sore", "permisi", "assalam", "hei"];
+      const isGreeting = greetings.some(g => q.includes(g)) && q.length < 50;
 
-      // Off-topic detection — kata yang jelas di luar domain konstruksi
+      // ─── Off-topic detection ───────────────────────────────────────────
       const offTopicPatterns = [
-        "resep", "masak", "makanan", "makan", "restoran", "film", "musik", "lagu",
-        "cuaca", "berita", "politik", "olahraga", "bola", "sepak bola", "basket",
-        "crypto", "bitcoin", "saham", "forex", "investasi saham", "game", "gaming",
+        "resep", "masak", "makanan", "restoran", "film", "musik", "lagu",
+        "cuaca", "berita politik", "olahraga", "sepak bola", "basket",
+        "crypto", "bitcoin", "saham", "forex", "game", "gaming",
         "artis", "selebritis", "gosip", "drakor", "drama korea", "anime",
-        "kesehatan", "dokter", "obat", "medis", "rumah sakit", "penyakit",
-        "astrologi", "zodiak", "ramalan", "agama", "politik", "hukum pidana",
-        "programming", "coding", "aplikasi", "website", "teknologi",
-        "wisata", "liburan", "hotel", "travel", "penginapan"
+        "dokter", "obat", "medis", "rumah sakit", "penyakit",
+        "astrologi", "zodiak", "ramalan", "hukum pidana",
+        "wisata", "liburan", "hotel", "travel"
       ];
       const isOffTopic = offTopicPatterns.some(p => q.includes(p)) && bestScore < 3;
 
-      if (isGreeting) {
-        bestAnswer = `Halo! Senang bisa ngobrol dengan Anda.
-
-Saya asisten AI dari DokumenTender.com — platform khusus layanan dokumen dan sertifikasi untuk industri konstruksi Indonesia. Saya cukup paham soal SBU, SKK, legalitas usaha, perizinan OSS-RBA, ISO/SMK3, tender, sampai dokumen proyek.
-
-Mau tanya apa dulu? Atau kalau bingung mulai dari mana, cerita saja kondisi usahanya — nanti saya bantu arahkan ke langkah yang paling tepat.`;
-      } else if (isOffTopic) {
-        const offTopicReplies = [
-          `Wah, pertanyaan yang menarik — tapi jujur saja, itu di luar yang saya kuasai. Saya spesialisasi di dunia dokumen dan sertifikasi konstruksi Indonesia, jadi kalau ditanya soal "${rawMsg.slice(0, 40)}" saya bukan orang yang tepat.\n\nTapi kalau ada yang mau ditanyakan seputar SBU, SKK, legalitas usaha, tender, atau proyek — saya siap bantu!`,
-          `Hmm, sepertinya pertanyaan itu tidak masuk ke area yang saya tangani. Saya fokus di layanan dokumen konstruksi — SBU, SKK, perizinan, ISO, tender, dan proyek. Di luar itu, saya tidak ingin memberikan informasi yang tidak akurat.\n\nAda yang bisa saya bantu di bidang konstruksi?`,
-          `Maaf, untuk pertanyaan itu saya tidak bisa membantu dengan baik karena di luar bidang saya. Saya lebih paham soal dunia dokumen dan sertifikasi konstruksi.\n\nKalau ada pertanyaan seputar SBU, SKK, legalitas PT/CV, perizinan OSS-RBA, atau dokumen tender — itu justru yang saya suka!`
-        ];
-        bestAnswer = offTopicReplies[Math.floor(Math.random() * offTopicReplies.length)];
-      } else if (!bestAnswer || bestScore < 2) {
-        const fallbackReplies = [
-          `Hmm, saya belum bisa temukan jawaban yang pas untuk "${rawMsg.slice(0, 50)}${rawMsg.length > 50 ? "..." : ""}". Mungkin bisa Anda ceritakan lebih spesifik?\n\nKalau menyangkut SBU, SKK, legalitas usaha, perizinan, ISO/SMK3, tender, atau proyek konstruksi — saya pasti bisa bantu lebih jauh. Atau kalau butuh konsultasi mendalam, coba buka Agent Hub di menu utama.`,
-          `Pertanyaan Anda menarik, tapi saya butuh konteks lebih untuk bisa menjawab dengan tepat. Bisa diperjelas maksudnya ke arah mana?\n\nTopik yang saya kuasai antara lain: SBU (kualifikasi badan usaha), SKK (kompetensi tenaga ahli), legalitas PT/CV, perizinan OSS-RBA, sertifikasi ISO/SMK3, dokumen tender, dan dokumen proyek konstruksi.`,
-          `Saya belum bisa menjawab itu dengan baik dari informasi yang ada. Apakah pertanyaannya terkait sertifikasi, legalitas, tender, atau proyek konstruksi? Kalau iya, coba tanyakan lebih spesifik dan saya akan coba bantu sebaik mungkin.`
-        ];
-        bestAnswer = fallbackReplies[Math.floor(Math.random() * fallbackReplies.length)];
+      // ─── Koreksi Misconception (prioritas tinggi) ──────────────────────
+      let correctionAnswer = "";
+      for (const c of corrections) {
+        if (c.trigger.some(t => q.includes(t))) {
+          correctionAnswer = c.response;
+          break;
+        }
       }
 
-      // Simulate slight delay for natural feel
-      await new Promise(r => setTimeout(r, 200));
+      // ─── Draft/Task Intent ─────────────────────────────────────────────
+      let draftAnswer = "";
+      if (isDraftIntent) {
+        for (const [, tmpl] of Object.entries(draftTemplates)) {
+          if (tmpl.trigger.some(t => q.includes(t))) {
+            draftAnswer = tmpl.answer;
+            break;
+          }
+        }
+        // Kalau draft intent tapi tidak ada template spesifik, bantu arahkan
+        if (!draftAnswer) {
+          draftAnswer = `Baik, saya siap membantu membuat draft dokumen. Agar hasilnya tepat sasaran, bisa disebutkan lebih spesifik dokumen apa yang dibutuhkan?
+
+Dokumen yang bisa saya bantu draftkan langsung:
+- **Surat Penawaran** — untuk pengajuan penawaran tender
+- **Pakta Integritas** — dokumen wajib tender
+- **Surat Pernyataan** — tidak pailit, tidak blacklist, dll
+- **Metode Pelaksanaan** — narasi teknis cara mengerjakan proyek
+- **RK3K** — Rencana Keselamatan Konstruksi Kontrak
+- **SPMK** — Surat Perintah Mulai Kerja
+- **Berita Acara PHO/FHO** — serah terima pekerjaan
+
+Ketikkan nama dokumen yang dibutuhkan, saya siapkan kerangkanya.`;
+        }
+      }
+
+      // ─── Konteks lanjutan dari history — pertanyaan pendek tapi relevan ─
+      let contextAnswer = "";
+      if (!bestAnswer && !correctionAnswer && !draftAnswer && q.length < 30) {
+        // Pertanyaan sangat singkat seperti "berapa biayanya?" atau "berapa lama?"
+        if ((q.includes("berapa") || q.includes("berapa lama") || q.includes("biaya") || q.includes("harga")) && historyTopics.length > 50) {
+          if (historyTopics.includes("sbu")) {
+            contextAnswer = kb.harga?.answer || "";
+          } else if (historyTopics.includes("skk")) {
+            contextAnswer = `Untuk SKK, biaya bervariasi tergantung jenjang dan LSP yang dipilih. Secara umum:
+
+- **SKK Tenaga Terampil (Jenjang 1–5)**: Rp 1,5–4 juta
+- **SKK Tenaga Ahli Jenjang 6 (Muda)**: Rp 3–6 juta
+- **SKK Tenaga Ahli Jenjang 7 (Madya)**: Rp 5–10 juta
+- **SKK Tenaga Ahli Jenjang 8 (Utama)**: Rp 8–15 juta
+
+Biaya sudah termasuk pendampingan portofolio dan biaya LSP. PNBP ke BNSP sekitar Rp 300–500 ribu terpisah.
+
+Berapa orang yang ingin disertifikasi?`;
+          }
+        }
+        if ((q.includes("lama") || q.includes("waktu") || q.includes("proses")) && historyTopics.includes("sbu")) {
+          contextAnswer = `Untuk SBU, estimasi waktu dari dokumen lengkap sampai terbit sekitar **14–21 hari kerja**. Yang bisa memperlambat biasanya: SKK yang belum aktif di sistem, dokumen keuangan kurang, atau antrean verifikasi di asosiasi.
+
+Kalau dokumennya sudah rapi semua, bisa lebih cepat.`;
+        }
+      }
+
+      // ─── Pilih respons terbaik ─────────────────────────────────────────
+      let finalAnswer = "";
+
+      if (isGreeting) {
+        finalAnswer = `Halo! Senang bisa ngobrol dengan Anda.
+
+Saya asisten AI dari **DokumenTender.com** — platform layanan dokumen dan sertifikasi konstruksi Indonesia. Saya bisa membantu Anda dengan:
+
+- Informasi dan konsultasi seputar **SBU, SKK, Legalitas, Perizinan, ISO/SMK3**
+- Panduan lengkap **dokumen tender dan proyek**
+- **Draft dokumen** siap pakai (surat penawaran, pakta integritas, RK3K, SPMK, dll)
+- **Strategi dan tips** mengikuti tender
+- Meluruskan informasi jika ada yang kurang tepat
+
+Mau mulai dari mana? Ceritakan saja kondisi atau kebutuhan usahanya.`;
+
+      } else if (correctionAnswer) {
+        finalAnswer = correctionAnswer;
+
+      } else if (draftAnswer) {
+        finalAnswer = draftAnswer;
+
+      } else if (contextAnswer) {
+        finalAnswer = contextAnswer;
+
+      } else if (isOffTopic) {
+        const offTopicReplies = [
+          `Pertanyaan yang menarik — tapi jujur saja, itu di luar yang saya kuasai. Saya spesialisasi di dunia dokumen dan sertifikasi konstruksi Indonesia, jadi untuk topik "${rawMsg.slice(0, 40)}" saya tidak ingin memberikan jawaban yang tidak akurat.\n\nKalau ada yang mau ditanyakan seputar SBU, SKK, legalitas, tender, atau proyek konstruksi — saya siap bantu sepenuhnya.`,
+          `Hmm, sepertinya pertanyaan itu tidak masuk ke area yang saya tangani. Fokus saya di layanan dokumen konstruksi — SBU, SKK, perizinan, ISO, tender, dan proyek. Di luar itu, saya tidak ingin memberikan informasi yang tidak akurat.\n\nAda yang bisa saya bantu di bidang konstruksi?`,
+          `Untuk pertanyaan itu saya tidak bisa membantu dengan baik karena di luar bidang keahlian saya. Saya lebih paham soal dunia dokumen dan sertifikasi konstruksi.\n\nKalau ada pertanyaan seputar SBU, SKK, legalitas PT/CV, perizinan OSS-RBA, atau dokumen tender — itu yang saya suka!`
+        ];
+        finalAnswer = offTopicReplies[Math.floor(Math.random() * offTopicReplies.length)];
+
+      } else if (bestAnswer && bestScore >= 2) {
+        finalAnswer = bestAnswer;
+
+      } else {
+        // Fallback dengan konteks dari history jika ada
+        const topicHint = historyTopics.includes("sbu") ? " khususnya seputar SBU" 
+          : historyTopics.includes("skk") ? " seputar SKK"
+          : historyTopics.includes("tender") ? " soal tender"
+          : "";
+        const fallbackReplies = [
+          `Hmm, saya belum bisa menemukan jawaban yang pas untuk pertanyaan itu${topicHint}. Mungkin bisa Anda ceritakan lebih spesifik lagi?\n\nKalau menyangkut SBU, SKK, legalitas, perizinan, ISO/SMK3, tender, atau proyek konstruksi — saya pasti bisa bantu. Atau kalau butuh konsultasi mendalam, coba buka **Agent Hub** di menu utama.`,
+          `Pertanyaan Anda menarik, tapi saya butuh konteks lebih untuk bisa menjawab dengan tepat. Bisa diperjelas maksudnya ke arah mana?\n\nTopik yang saya kuasai: SBU, SKK, legalitas PT/CV, perizinan OSS-RBA, ISO/SMK3, dokumen tender, dan dokumen proyek konstruksi. Saya juga bisa **buatkan draft dokumen** kalau diperlukan.`,
+          `Saya belum bisa menjawab itu dengan tepat dari informasi yang ada. Apakah pertanyaannya terkait sertifikasi, legalitas, tender, atau proyek konstruksi? Kalau iya, coba tanyakan lebih spesifik — atau kalau perlu **draft dokumen** tertentu, sebutkan saja nama dokumennya.`
+        ];
+        finalAnswer = fallbackReplies[Math.floor(Math.random() * fallbackReplies.length)];
+      }
+
+      await new Promise(r => setTimeout(r, 180));
 
       res.json({ 
-        reply: bestAnswer,
+        reply: finalAnswer,
         timestamp: new Date().toISOString(),
       });
     } catch (err) {
