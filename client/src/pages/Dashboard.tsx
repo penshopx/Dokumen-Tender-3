@@ -57,19 +57,30 @@ import {
   Activity
 } from "lucide-react";
 import { Link, useLocation } from "wouter";
-import type { Opportunity, Product, UserProfile, Project, TenderDocument } from "@shared/schema";
+import type { Opportunity, Product, UserProfile, Project, TenderDocument, Consultation } from "@shared/schema";
 
 const moduleLinks: Record<string, string> = {
   "Legalitas": "/legalitas",
+  "Legalitas Usaha": "/legalitas",
   "Perizinan": "/oss-rba",
+  "Perizinan & OSS-RBA": "/oss-rba",
   "SBU": "/sbu",
+  "SBU Konsultan": "/sbu",
+  "Sertifikasi SBU": "/sbu",
+  "Verifikasi SBU": "/verify",
   "SKK": "/skk",
+  "Sertifikasi SKK": "/skk",
   "ISO": "/iso-smk3",
   "SMK3": "/iso-smk3",
   "ISO & SMK3": "/iso-smk3",
   "Tender": "/tender-generator",
+  "Dok. Tender": "/tender-generator",
+  "Dokumen Tender": "/tender-generator",
   "Proyek": "/proyek",
+  "Dok. Proyek": "/proyek",
   "Dokumen Proyek": "/proyek",
+  "Dok. Kontrak": "/proyek",
+  "Dok. Penawaran": "/tender-generator",
   "Laporan": "/projects",
   "Mini Apps": "/mini-apps",
   "Kalkulator": "/mini-apps",
@@ -78,6 +89,10 @@ const moduleLinks: Record<string, string> = {
   "Surat Penawaran": "/doc-generator",
   "Template Dokumen": "/doc-generator",
   "AI Hub": "/agent-hub",
+  "Izin Bangunan": "/oss-rba",
+  "Cari Kontraktor": "/verify",
+  "Riwayat Dokumen": "/doc-generator",
+  "Riwayat": "/doc-generator",
 };
 
 const coreServices = [
@@ -87,6 +102,8 @@ const coreServices = [
   { icon: GraduationCap, label: "Sertifikasi SKK", description: "SKA & SKT Tenaga Ahli", color: "bg-purple-600", link: "/skk" },
   { icon: FileText, label: "Dokumen Tender", description: "Penawaran, BOQ, RAB", color: "bg-green-600", link: "/tender-generator" },
   { icon: FolderOpen, label: "Dokumen Proyek", description: "Kontrak, BA, Laporan", color: "bg-orange-600", link: "/proyek" },
+  { icon: Zap, label: "Mini Apps", description: "Kalkulator & tools instan", color: "bg-teal-600", link: "/mini-apps" },
+  { icon: BookMarked, label: "Generator Dokumen", description: "9 template siap pakai", color: "bg-rose-600", link: "/doc-generator" },
 ];
 
 const modulesByStakeholder: Record<string, Array<{icon: any, label: string, description: string, color: string}>> = {
@@ -96,6 +113,8 @@ const modulesByStakeholder: Record<string, Array<{icon: any, label: string, desc
     { icon: Award, label: "SBU", description: "Sertifikasi badan usaha", color: "bg-amber-500" },
     { icon: FileText, label: "Tender", description: "Generate dok. penawaran", color: "bg-green-600" },
     { icon: FolderOpen, label: "Proyek", description: "Kontrak & berita acara", color: "bg-orange-600" },
+    { icon: Zap, label: "Mini Apps", description: "Kalkulator & tools instan", color: "bg-teal-600" },
+    { icon: BookMarked, label: "Generator Dokumen", description: "9 template siap pakai", color: "bg-rose-600" },
     { icon: Cpu, label: "AI Hub", description: "OpenClaw multi-agent", color: "bg-indigo-600" },
   ],
   konsultan: [
@@ -104,30 +123,38 @@ const modulesByStakeholder: Record<string, Array<{icon: any, label: string, desc
     { icon: GraduationCap, label: "SKK", description: "Sertifikat tenaga ahli", color: "bg-purple-600" },
     { icon: FileText, label: "Dok. Tender", description: "KAK & penawaran konsultan", color: "bg-green-600" },
     { icon: FolderOpen, label: "Dok. Proyek", description: "Laporan & berita acara", color: "bg-orange-600" },
+    { icon: BookMarked, label: "Generator Dokumen", description: "9 template siap pakai", color: "bg-rose-600" },
     { icon: Cpu, label: "AI Hub", description: "OpenClaw multi-agent", color: "bg-indigo-600" },
+    { icon: Zap, label: "Mini Apps", description: "Kalkulator & tools instan", color: "bg-teal-600" },
   ],
   vendor: [
     { icon: Building2, label: "Legalitas", description: "Legalitas badan usaha", color: "bg-slate-600" },
     { icon: ShieldCheck, label: "Perizinan", description: "Izin usaha & operasional", color: "bg-blue-600" },
     { icon: FileText, label: "Dok. Penawaran", description: "Dokumen penawaran harga", color: "bg-green-600" },
     { icon: FolderOpen, label: "Dok. Kontrak", description: "Kontrak & perjanjian", color: "bg-orange-600" },
+    { icon: BookMarked, label: "Generator Dokumen", description: "Buat dokumen instan", color: "bg-rose-600" },
+    { icon: Zap, label: "Mini Apps", description: "Kalkulator & tools", color: "bg-teal-600" },
     { icon: Cpu, label: "AI Hub", description: "Bantuan AI untuk dokumen", color: "bg-indigo-600" },
-    { icon: ClipboardList, label: "Riwayat Dokumen", description: "Semua dokumen Anda", color: "bg-teal-600" },
+    { icon: ClipboardList, label: "Riwayat Dokumen", description: "Semua dokumen Anda", color: "bg-slate-500" },
   ],
   supplier: [
     { icon: Building2, label: "Legalitas", description: "Legalitas badan usaha", color: "bg-slate-600" },
     { icon: ShieldCheck, label: "Perizinan", description: "Izin usaha & distribusi", color: "bg-blue-600" },
     { icon: FileText, label: "Dok. Penawaran", description: "Penawaran supply material", color: "bg-green-600" },
     { icon: FolderOpen, label: "Dok. Kontrak", description: "Perjanjian supply & MoU", color: "bg-orange-600" },
+    { icon: BookMarked, label: "Generator Dokumen", description: "Buat dokumen instan", color: "bg-rose-600" },
+    { icon: Zap, label: "Mini Apps", description: "Kalkulator & tools", color: "bg-teal-600" },
     { icon: Cpu, label: "AI Hub", description: "Bantuan AI untuk dokumen", color: "bg-indigo-600" },
-    { icon: ClipboardList, label: "Riwayat Dokumen", description: "Semua dokumen Anda", color: "bg-teal-600" },
+    { icon: ClipboardList, label: "Riwayat Dokumen", description: "Semua dokumen Anda", color: "bg-slate-500" },
   ],
   tenaga_kerja: [
     { icon: GraduationCap, label: "Sertifikasi SKK", description: "SKA & SKT tenaga ahli", color: "bg-purple-600" },
     { icon: BadgeCheck, label: "Portofolio", description: "Sertifikat & pengalaman", color: "bg-blue-600" },
     { icon: FileText, label: "Dok. Kontrak", description: "Kontrak kerja & BAST", color: "bg-green-600" },
+    { icon: BookMarked, label: "Generator Dokumen", description: "Buat dokumen instan", color: "bg-rose-600" },
+    { icon: Zap, label: "Mini Apps", description: "Kalkulator & tools", color: "bg-teal-600" },
     { icon: Cpu, label: "AI Hub", description: "Bantuan AI & konsultasi", color: "bg-indigo-600" },
-    { icon: ClipboardList, label: "Riwayat", description: "History proyek & dokumen", color: "bg-teal-600" },
+    { icon: ClipboardList, label: "Riwayat", description: "History proyek & dokumen", color: "bg-slate-500" },
     { icon: UserCheck, label: "Profil Ahli", description: "Update CV & keahlian", color: "bg-amber-500" },
   ],
   masyarakat: [
@@ -135,6 +162,8 @@ const modulesByStakeholder: Record<string, Array<{icon: any, label: string, desc
     { icon: FileText, label: "Dok. Kontrak", description: "Kontrak konstruksi", color: "bg-green-600" },
     { icon: Award, label: "Verifikasi SBU", description: "Cek legalitas kontraktor", color: "bg-amber-500" },
     { icon: FolderOpen, label: "Dok. Proyek", description: "Pantau progress proyek", color: "bg-orange-600" },
+    { icon: BookMarked, label: "Generator Dokumen", description: "Buat dokumen instan", color: "bg-rose-600" },
+    { icon: Zap, label: "Mini Apps", description: "Kalkulator konstruksi", color: "bg-teal-600" },
     { icon: Cpu, label: "AI Hub", description: "Konsultasi via AI", color: "bg-indigo-600" },
     { icon: ShieldCheck, label: "Izin Bangunan", description: "Panduan perizinan", color: "bg-blue-600" },
   ],
@@ -237,6 +266,11 @@ export default function Dashboard() {
 
   const { data: tenderDocs = [] } = useQuery<TenderDocument[]>({
     queryKey: ["/api/tender-documents"],
+  });
+
+  const { data: consultations = [] } = useQuery<Consultation[]>({
+    queryKey: ["/api/consultations/mine"],
+    enabled: !!user,
   });
 
   const createProjectMutation = useMutation({
@@ -348,12 +382,14 @@ export default function Dashboard() {
                 <div>
                   <h3 className="font-semibold text-amber-800 dark:text-amber-200">Lengkapi Profil Anda</h3>
                   <p className="text-sm text-amber-700 dark:text-amber-300">
-                    Isi profil untuk mendapatkan peluang yang sesuai dengan bisnis Anda
+                    Isi profil untuk mendapatkan akses penuh ke semua layanan dan fitur platform
                   </p>
                 </div>
-                <Button className="bg-amber-600 hover:bg-amber-700" data-testid="button-complete-profile">
-                  Lengkapi Profil
-                </Button>
+                <Link href="/setup">
+                  <Button className="bg-amber-600 hover:bg-amber-700" data-testid="button-complete-profile">
+                    Lengkapi Profil
+                  </Button>
+                </Link>
               </div>
             </CardContent>
           </Card>
@@ -786,6 +822,8 @@ export default function Dashboard() {
                   { icon: Award, label: "Sertifikasi SBU (PP 28/2025)", href: "/sbu", testId: "button-action-sbu" },
                   { icon: GraduationCap, label: "Urus SKK Tenaga Ahli", href: "/skk", testId: "button-action-skk" },
                   { icon: FileText, label: "Siapkan Dokumen Tender", href: "/tender-generator", testId: "button-action-tender" },
+                  { icon: BookMarked, label: "Generator Dokumen", href: "/doc-generator", testId: "button-action-docgen" },
+                  { icon: Zap, label: "Mini Apps & Kalkulator", href: "/mini-apps", testId: "button-action-miniapps" },
                   { icon: Cpu, label: "Konsultasi OpenClaw AI", href: "/agent-hub", testId: "button-ask-ai" },
                   { icon: ShieldCheck, label: "Mulai ISO / SMK3", href: "/iso-smk3", testId: "button-action-iso" },
                 ].map((action) => (
@@ -803,6 +841,67 @@ export default function Dashboard() {
             </Card>
           </div>
         </div>
+
+        {/* Konsultasi Saya */}
+        {consultations.length > 0 && (
+          <div className="mt-6">
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between gap-4 pb-4">
+                <CardTitle className="flex items-center gap-2">
+                  <MessageSquare className="w-5 h-5 text-primary" />
+                  Konsultasi Saya
+                  <Badge className="bg-primary/10 text-primary border-0 text-xs ml-1">{consultations.length}</Badge>
+                </CardTitle>
+                <Badge variant="secondary" className="text-xs">Riwayat Pengajuan</Badge>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  {(consultations as Consultation[]).slice(0, 5).map((c: Consultation) => {
+                    const serviceColorMap: Record<string, string> = {
+                      legalitas: "bg-slate-100 text-slate-700",
+                      perizinan: "bg-blue-100 text-blue-700",
+                      sbu: "bg-amber-100 text-amber-700",
+                      skk: "bg-purple-100 text-purple-700",
+                      iso: "bg-indigo-100 text-indigo-700",
+                      proyek: "bg-orange-100 text-orange-700",
+                      tender: "bg-green-100 text-green-700",
+                    };
+                    const statusMap: Record<string, { label: string; color: string }> = {
+                      pending: { label: "Menunggu", color: "bg-amber-100 text-amber-700" },
+                      in_progress: { label: "Diproses", color: "bg-blue-100 text-blue-700" },
+                      completed: { label: "Selesai", color: "bg-green-100 text-green-700" },
+                      cancelled: { label: "Dibatalkan", color: "bg-red-100 text-red-700" },
+                    };
+                    const statusInfo = statusMap[c.status] || { label: c.status, color: "bg-slate-100 text-slate-700" };
+                    const svcColor = serviceColorMap[c.serviceType] || "bg-teal-100 text-teal-700";
+                    return (
+                      <div key={c.id} className="flex items-start gap-3 p-3 rounded-xl border bg-white hover:shadow-sm transition-shadow" data-testid={`card-consultation-${c.id}`}>
+                        <div className="p-2 rounded-lg bg-teal-50 flex-shrink-0 text-teal-600">
+                          <MessageSquare className="w-4 h-4" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <Badge className={`text-[10px] border-0 ${svcColor} flex-shrink-0`}>{c.serviceType.toUpperCase()}</Badge>
+                              <p className="text-sm font-semibold truncate">{c.name}</p>
+                            </div>
+                            <Badge className={`text-xs border-0 flex-shrink-0 ${statusInfo.color}`}>{statusInfo.label}</Badge>
+                          </div>
+                          {c.message && (
+                            <p className="text-xs text-muted-foreground mt-1 line-clamp-1">{c.message}</p>
+                          )}
+                          <p className="text-[10px] text-slate-400 mt-1">
+                            {new Date(c.createdAt).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        )}
 
         <div className="mt-6">
           <ActivityTimeline limit={5} />

@@ -1,14 +1,17 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { Link as ScrollLink } from "react-scroll";
-import { Building2, Menu, X, Shield, Cpu } from "lucide-react";
+import { Building2, Menu, X, Shield, Cpu, LayoutDashboard, LogOut, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { useAuth } from "@/hooks/use-auth";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const { user, isLoading, logout } = useAuth();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -26,6 +29,9 @@ export function Navbar() {
     { name: "Tentang Kami", to: "tentang" },
     { name: "Kontak", to: "footer" },
   ];
+
+  const displayName = user?.firstName || user?.email?.split("@")[0] || "Pengguna";
+  const initials = displayName.substring(0, 2).toUpperCase();
 
   return (
     <nav
@@ -50,7 +56,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-6">
           {navLinks.map((link) => (
             <ScrollLink
               key={link.name}
@@ -99,18 +105,55 @@ export function Navbar() {
               Verifikasi
             </Button>
           </Link>
-          <Button 
-            className={cn(
-              "font-semibold shadow-lg transition-all",
-              isScrolled 
-                ? "bg-primary text-white" 
-                : "bg-white text-primary"
-            )}
-            onClick={() => window.location.href = "/api/login"}
-            data-testid="button-login-navbar"
-          >
-            Masuk / Daftar
-          </Button>
+
+          {!isLoading && (
+            user ? (
+              <div className="flex items-center gap-2 pl-3 border-l border-white/20">
+                <Link href="/">
+                  <Button
+                    size="sm"
+                    className={cn(
+                      "font-semibold gap-1.5",
+                      isScrolled ? "bg-primary text-white" : "bg-white text-primary"
+                    )}
+                    data-testid="button-dashboard-navbar"
+                  >
+                    <LayoutDashboard className="w-4 h-4" />
+                    Dashboard
+                  </Button>
+                </Link>
+                <Avatar className="h-8 w-8 cursor-pointer" data-testid="avatar-user-navbar">
+                  <AvatarImage src={user?.profileImageUrl || undefined} />
+                  <AvatarFallback className={cn(
+                    "text-xs font-bold",
+                    isScrolled ? "bg-primary text-white" : "bg-white/20 text-white"
+                  )}>{initials}</AvatarFallback>
+                </Avatar>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className={cn("h-8 w-8", isScrolled ? "text-slate-500 hover:text-red-500" : "text-white/70 hover:text-white")}
+                  onClick={() => logout()}
+                  data-testid="button-logout-navbar"
+                >
+                  <LogOut className="w-4 h-4" />
+                </Button>
+              </div>
+            ) : (
+              <Button 
+                className={cn(
+                  "font-semibold shadow-lg transition-all",
+                  isScrolled 
+                    ? "bg-primary text-white" 
+                    : "bg-white text-primary"
+                )}
+                onClick={() => window.location.href = "/api/login"}
+                data-testid="button-login-navbar"
+              >
+                Masuk / Daftar
+              </Button>
+            )
+          )}
         </div>
 
         {/* Mobile Nav */}
@@ -123,6 +166,18 @@ export function Navbar() {
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px] sm:w-[400px]">
               <div className="flex flex-col gap-6 mt-8">
+                {user && (
+                  <div className="flex items-center gap-3 pb-4 border-b">
+                    <Avatar className="h-10 w-10">
+                      <AvatarImage src={user?.profileImageUrl || undefined} />
+                      <AvatarFallback className="bg-primary text-white text-sm">{initials}</AvatarFallback>
+                    </Avatar>
+                    <div>
+                      <p className="font-semibold text-sm">{displayName}</p>
+                      <p className="text-xs text-muted-foreground">{user?.email}</p>
+                    </div>
+                  </div>
+                )}
                 {navLinks.map((link) => (
                   <ScrollLink
                     key={link.name}
@@ -145,13 +200,33 @@ export function Navbar() {
                     Verifikasi Dokumen
                   </Button>
                 </Link>
-                <Button 
-                  className="w-full mt-2 bg-primary text-white"
-                  onClick={() => window.location.href = "/api/login"}
-                  data-testid="button-login-mobile"
-                >
-                  Masuk / Daftar
-                </Button>
+                {user ? (
+                  <div className="flex flex-col gap-2">
+                    <Link href="/">
+                      <Button className="w-full" data-testid="button-dashboard-mobile">
+                        <LayoutDashboard className="w-4 h-4 mr-2" />
+                        Dashboard Saya
+                      </Button>
+                    </Link>
+                    <Button 
+                      variant="outline"
+                      className="w-full text-red-500 border-red-200 hover:bg-red-50"
+                      onClick={() => logout()}
+                      data-testid="button-logout-mobile"
+                    >
+                      <LogOut className="w-4 h-4 mr-2" />
+                      Keluar
+                    </Button>
+                  </div>
+                ) : (
+                  <Button 
+                    className="w-full mt-2 bg-primary text-white"
+                    onClick={() => window.location.href = "/api/login"}
+                    data-testid="button-login-mobile"
+                  >
+                    Masuk / Daftar
+                  </Button>
+                )}
               </div>
             </SheetContent>
           </Sheet>

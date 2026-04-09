@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { apiRequest, queryClient } from "@/lib/queryClient";
+import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -14,80 +17,50 @@ import {
   AlertCircle,
   CheckCircle,
   Clock,
-  Trash2
+  Trash2,
+  MessageSquare,
+  Award,
+  Shield,
+  GraduationCap
 } from "lucide-react";
 
 interface Notification {
   id: number;
-  type: 'tender' | 'payment' | 'order' | 'project' | 'equipment' | 'system';
+  type: string;
   title: string;
   message: string;
-  timestamp: Date;
+  createdAt: string;
   isRead: boolean;
 }
 
-const mockNotifications: Notification[] = [
-  {
-    id: 1,
-    type: 'tender',
-    title: 'Tender Baru',
-    message: 'Tender Renovasi Gedung Kantor telah dibuka',
-    timestamp: new Date(Date.now() - 1000 * 60 * 5),
-    isRead: false
-  },
-  {
-    id: 2,
-    type: 'payment',
-    title: 'Pembayaran Diterima',
-    message: 'Dana escrow Rp 25.000.000 telah masuk',
-    timestamp: new Date(Date.now() - 1000 * 60 * 30),
-    isRead: false
-  },
-  {
-    id: 3,
-    type: 'order',
-    title: 'Pesanan Dikirim',
-    message: 'Pesanan material semen telah dikirim',
-    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 2),
-    isRead: true
-  },
-  {
-    id: 4,
-    type: 'project',
-    title: 'Milestone Tercapai',
-    message: 'Proyek A mencapai milestone 50%',
-    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 5),
-    isRead: true
-  },
-  {
-    id: 5,
-    type: 'equipment',
-    title: 'Sewa Berakhir',
-    message: 'Sewa Excavator berakhir dalam 2 hari',
-    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24),
-    isRead: true
-  }
-];
-
-const iconByType = {
+const iconByType: Record<string, any> = {
   tender: FileText,
   payment: DollarSign,
   order: ShoppingCart,
   project: Briefcase,
   equipment: Truck,
-  system: AlertCircle
+  system: AlertCircle,
+  consultation: MessageSquare,
+  sbu: Award,
+  iso: Shield,
+  skk: GraduationCap,
 };
 
-const colorByType = {
+const colorByType: Record<string, string> = {
   tender: 'bg-amber-500',
   payment: 'bg-green-500',
   order: 'bg-purple-500',
   project: 'bg-blue-500',
   equipment: 'bg-orange-500',
-  system: 'bg-red-500'
+  system: 'bg-red-500',
+  consultation: 'bg-teal-500',
+  sbu: 'bg-amber-600',
+  iso: 'bg-indigo-500',
+  skk: 'bg-violet-500',
 };
 
-function formatTimeAgo(date: Date): string {
+function formatTimeAgo(dateStr: string): string {
+  const date = new Date(dateStr);
   const seconds = Math.floor((Date.now() - date.getTime()) / 1000);
   if (seconds < 60) return 'Baru saja';
   if (seconds < 3600) return `${Math.floor(seconds / 60)} menit lalu`;
@@ -97,23 +70,30 @@ function formatTimeAgo(date: Date): string {
 
 export function NotificationCenter() {
   const [isOpen, setIsOpen] = useState(false);
-  const [notifications, setNotifications] = useState<Notification[]>(mockNotifications);
+  const { user } = useAuth();
 
-  const unreadCount = notifications.filter(n => !n.isRead).length;
+  const { data: notifications = [], isLoading } = useQuery<Notification[]>({
+    queryKey: ["/api/notifications"],
+    enabled: !!user,
+    refetchInterval: 30000,
+  });
 
-  const markAsRead = (id: number) => {
-    setNotifications(prev => 
-      prev.map(n => n.id === id ? { ...n, isRead: true } : n)
-    );
-  };
+  const markReadMutation = useMutation({
+    mutationFn: (id: number) => apiRequest(`/api/notifications/${id}/read`, { method: "PATCH" }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["/api/notifications"] }),
+  });
 
-  const markAllAsRead = () => {
-    setNotifications(prev => prev.map(n => ({ ...n, isRead: true })));
-  };
+  const markAllReadMutation = useMutation({
+    mutationFn: () => apiRequest("/api/notifications/read-all", { method: "PATCH" }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["/api/notifications"] }),
+  });
 
-  const deleteNotification = (id: number) => {
-    setNotifications(prev => prev.filter(n => n.id !== id));
-  };
+  const deleteMutation = useMutation({
+    mutationFn: (id: number) => apiRequest(`/api/notifications/${id}`, { method: "DELETE" }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["/api/notifications"] }),
+  });
+
+  const unreadCount = notifications.filter((n: Notification) => !n.isRead).length;
 
   return (
     <>
@@ -127,7 +107,7 @@ export function NotificationCenter() {
         <Bell className="w-5 h-5" />
         {unreadCount > 0 && (
           <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-red-500 text-white text-xs flex items-center justify-center">
-            {unreadCount}
+            {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         )}
       </Button>
@@ -153,7 +133,8 @@ export function NotificationCenter() {
                   <Button 
                     variant="ghost" 
                     size="sm" 
-                    onClick={markAllAsRead}
+                    onClick={() => markAllReadMutation.mutate()}
+                    disabled={markAllReadMutation.isPending}
                     className="text-xs"
                     data-testid="button-mark-all-read"
                   >
@@ -173,21 +154,27 @@ export function NotificationCenter() {
             </div>
 
             <div className="overflow-y-auto flex-1">
-              {notifications.length === 0 ? (
+              {isLoading ? (
                 <div className="p-8 text-center text-muted-foreground">
-                  <Bell className="w-12 h-12 mx-auto mb-3 opacity-50" />
-                  <p>Tidak ada notifikasi</p>
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-3" />
+                  <p className="text-sm">Memuat notifikasi...</p>
+                </div>
+              ) : notifications.length === 0 ? (
+                <div className="p-8 text-center text-muted-foreground">
+                  <Bell className="w-12 h-12 mx-auto mb-3 opacity-30" />
+                  <p className="font-medium text-sm">Tidak ada notifikasi</p>
+                  <p className="text-xs mt-1">Notifikasi akan muncul saat ada update layanan Anda</p>
                 </div>
               ) : (
                 <div className="divide-y">
-                  {notifications.map((notif) => {
-                    const Icon = iconByType[notif.type];
-                    const color = colorByType[notif.type];
+                  {notifications.map((notif: Notification) => {
+                    const Icon = iconByType[notif.type] || AlertCircle;
+                    const color = colorByType[notif.type] || 'bg-slate-500';
                     
                     return (
                       <div 
                         key={notif.id}
-                        className={`p-3 hover-elevate transition-colors ${
+                        className={`p-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors ${
                           !notif.isRead ? 'bg-blue-50/50 dark:bg-blue-900/10' : ''
                         }`}
                         data-testid={`notification-${notif.id}`}
@@ -209,7 +196,7 @@ export function NotificationCenter() {
                             <div className="flex items-center justify-between mt-2">
                               <span className="text-xs text-muted-foreground flex items-center gap-1">
                                 <Clock className="w-3 h-3" />
-                                {formatTimeAgo(notif.timestamp)}
+                                {formatTimeAgo(notif.createdAt)}
                               </span>
                               <div className="flex gap-1">
                                 {!notif.isRead && (
@@ -217,7 +204,7 @@ export function NotificationCenter() {
                                     variant="ghost" 
                                     size="icon" 
                                     className="h-6 w-6"
-                                    onClick={() => markAsRead(notif.id)}
+                                    onClick={() => markReadMutation.mutate(notif.id)}
                                     data-testid={`button-mark-read-${notif.id}`}
                                   >
                                     <CheckCircle className="w-3 h-3" />
@@ -226,8 +213,8 @@ export function NotificationCenter() {
                                 <Button 
                                   variant="ghost" 
                                   size="icon" 
-                                  className="h-6 w-6 text-muted-foreground"
-                                  onClick={() => deleteNotification(notif.id)}
+                                  className="h-6 w-6 text-muted-foreground hover:text-red-500"
+                                  onClick={() => deleteMutation.mutate(notif.id)}
                                   data-testid={`button-delete-${notif.id}`}
                                 >
                                   <Trash2 className="w-3 h-3" />

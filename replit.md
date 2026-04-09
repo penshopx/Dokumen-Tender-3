@@ -23,7 +23,13 @@ DokumenTender.com adalah platform digital terpadu untuk layanan legalitas, periz
 
 ## Current State
 - Landing page dengan informasi lengkap tentang modul platform (multi-sektor, bundling, 3-pilar sertifikasi)
-- Sistem autentikasi terintegrasi (Replit Auth)
+- Sistem autentikasi terintegrasi (Replit Auth) — terhubung ke Navbar (login/logout/avatar), Dashboard, ProfileSetup
+- **Integrasi Lengkap (sinkronisasi terbaru)**:
+  - **Navbar** (`Navbar.tsx`): Menampilkan status login — tombol "Masuk/Daftar" untuk tamu; avatar + "Dashboard" + tombol logout untuk user terautentikasi; mobile menu responsif dengan profil user
+  - **NotificationCenter** (`NotificationCenter.tsx`): Terhubung ke backend `/api/notifications` (bukan mock data); mendukung mark-read, mark-all-read, delete; auto-refresh setiap 30 detik
+  - **Dashboard** (`Dashboard.tsx`): Module tiles + Aksi Cepat mencakup Mini Apps & Generator Dokumen; tombol "Lengkapi Profil" terhubung ke `/setup`; semua moduleLinks lengkap; section "Konsultasi Saya" menampilkan riwayat konsultasi dari database
+  - **ProfileSetup** (`ProfileSetup.tsx`): Redirect ke "/" setelah setup selesai (routing ke Dashboard secara otomatis)
+  - **ConsultationModal**: Terpasang di 6 halaman layanan (Legalitas, OSS-RBA, SBU, SKK, ISO-SMK3, Proyek) — tersimpan ke `/api/consultations`
 - Dashboard dinamis: case tracker real-time, statistik akun, modal "Ajukan Layanan Baru" (POST /api/projects)
 - **OSSRBAPage** (`/oss-rba`): Halaman lengkap OSS-RBA — 4 level risiko (Rendah/MR/MT/Tinggi) dengan persyaratan, tahapan, dokumen wajib per level; KBLI lookup (20 KBLI konstruksi terfilter); Checklist Interaktif dokumen dengan progress bar & salin clipboard; Alur OSS-RBA 6-langkah visual; Dasar hukum per level; akses publik & login
 - **SBUPage** (`/sbu`): Halaman SBU komprehensif per PP 28/2025 & Permen PU 6/2025 — 6 gred kualifikasi (K1/K2/M1/M2/B1/B2) dengan persyaratan SDM SKK, dokumen, modal, PNBP; Checklist interaktif per gred; Subklasifikasi lookup (20 subklasifikasi: Gedung/Sipil/ME/Spesialis/Konsultan); Alur 8 tahap digital LPJK; Dialog detail perubahan regulasi PP 28/2025 & Permen PU 6/2025; AgentHub flow SBU diperbarui dengan regulasi 2025
