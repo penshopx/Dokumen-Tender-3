@@ -1401,8 +1401,8 @@ Proses keanggotaan: isi formulir anggota, bayar iuran, dapat kartu anggota — i
 Pilihan asosiasi berpengaruh ke subklasifikasi SBU yang bisa diambil. Bidang usahanya apa? Saya bisa bantu tentukan asosiasi yang paling sesuai.`
         },
         kbli: {
-          keywords: ["kbli", "kode kbli", "kbli konstruksi", "klasifikasi usaha", "pilih kbli", "kbli 41", "kbli 42", "kbli 43"],
-          answer: `KBLI (Klasifikasi Baku Lapangan Usaha Indonesia) untuk sektor konstruksi ada di kelompok 41, 42, dan 43.
+          keywords: ["kbli", "kode kbli", "kbli konstruksi", "klasifikasi usaha", "pilih kbli", "kbli 41", "kbli 42", "kbli 43", "kbli 2025", "kbli 2020", "kbli terbaru"],
+          answer: `KBLI (Klasifikasi Baku Lapangan Usaha Indonesia) untuk sektor konstruksi ada di kelompok 41, 42, dan 43. Penting dicatat: **KBLI 2025 sudah menggantikan KBLI 2020** — pastikan menggunakan kode KBLI yang sesuai versi terbaru saat mendaftar di OSS.
 
 **KBLI 41**: Konstruksi Gedung — bangunan residensial, komersial, perkantoran, dan fasilitas umum.
 
@@ -1415,7 +1415,9 @@ Pemilihan KBLI sangat penting karena menentukan:
 - Subklasifikasi SBU yang bisa diambil
 - Tender yang bisa diikuti
 
-Kalau KBLI tidak sesuai dengan pekerjaan yang diikuti tender, bisa kena gugur di tahap kualifikasi. Bidang pekerjaan yang Anda geluti apa? Saya bisa bantu tentukan KBLI yang paling tepat.`
+Kalau KBLI tidak sesuai dengan pekerjaan yang diikuti tender, bisa kena gugur di tahap kualifikasi. Ada baiknya juga cek apakah kode KBLI yang sudah tercantum di NIB Anda sudah mengacu ke KBLI 2025 — jika belum, perlu diperbarui lewat OSS.
+
+Bidang pekerjaan yang digeluti apa? Saya bisa bantu tentukan KBLI yang paling tepat.`
         },
         perpanjangan_sbu: {
           keywords: ["perpanjang sbu", "perpanjangan sbu", "sbu mau habis", "sbu kadaluarsa", "renewal sbu", "masa berlaku sbu"],
