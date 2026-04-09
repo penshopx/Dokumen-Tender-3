@@ -366,52 +366,57 @@ Apakah SBU Anda sudah terbit? Kalau belum, Agen SBU saya koordinasikan agar dipr
     },
   ],
   sbu: [
-    { role: "orchestrator", content: "Permintaan SBU diterima. Menjalankan analisis persyaratan berdasarkan Permen PUPR 8/2022 dan data SIKI LPJK. Mendelegasikan ke Agen SBU.", delay: 800 },
+    { role: "orchestrator", content: "Permintaan SBU diterima. Memuat regulasi terbaru PP No. 28/2025 & Permen PU No. 6/2025. Mendelegasikan ke Agen SBU untuk analisis persyaratan.", delay: 800 },
     {
       role: "agent", agentId: "sbu",
-      content: `Saya bantu pengurusan SBU (Sertifikat Badan Usaha) Konstruksi dari LPJK, sesuai Permen PUPR No. 8/2022.
+      content: `Saya bantu pengurusan SBU (Sertifikat Badan Usaha) Konstruksi dari LPJK, sesuai regulasi terbaru **PP No. 28 Tahun 2025** dan **Permen PU No. 6 Tahun 2025**.
 
-**STRUKTUR KUALIFIKASI SBU KONSTRUKSI (Terbaru 2022):**
-Gred Kecil: K1 (s/d Rp 1M), K2 (s/d Rp 2,5M)
-Gred Menengah: M1 (s/d Rp 10M), M2 (s/d Rp 50M)  
-Gred Besar: B1 (s/d Rp 250M), B2 (tanpa batas)
-Spesialis (SP): untuk subklasifikasi khusus
+**🆕 PERUBAHAN UTAMA PP 28/2025 & PERMEN PU 6/2025:**
+→ Seluruh proses SBU kini 100% digital via portal LPJK (tidak ada pengajuan manual)
+→ Verifikasi LPJK dipercepat: maks. 14 hari kerja (sebelumnya 30 hari)
+→ Laporan keuangan sederhana cukup untuk gred K1 (tidak wajib audit KAP)
+→ Subklasifikasi baru: bidang EBT (Energi Baru Terbarukan) & infrastruktur digital
+→ Integrasi SIKI ↔ OSS-RBA ↔ SIPD otomatis & real-time
+→ Sanksi lebih tegas: beroperasi tanpa SBU = sanksi administratif + pidana
 
-**PERSYARATAN SBU KONTRAKTOR GRED MENENGAH (M1):**
+**STRUKTUR KUALIFIKASI SBU KONSTRUKSI (PP 28/2025):**
+├─ Kecil   : K1 (s/d Rp 1M) · K2 (s/d Rp 2,5M)
+├─ Menengah: M1 (s/d Rp 50M) · M2 (s/d Rp 250M)
+└─ Besar   : B1 (s/d Rp 1T) · B2 (tanpa batas nilai)
+
+**PERSYARATAN SBU KONTRAKTOR GRED MENENGAH (M1) — 2025:**
 
 📋 Dokumen Badan Usaha:
-□ Akta pendirian + perubahan terakhir + SK Kemenkumham
-□ NIB aktif (KBLI sesuai bidang)
-□ NPWP Perusahaan (tidak dalam pembekuan)
-□ Laporan keuangan 2 tahun terakhir (WAJIB diaudit KAP)
-□ Rekening koran 3 bulan terakhir
-□ Bukti modal disetor min. Rp 750 juta (untuk M1)
+□ Akta PT + SK Kemenkumham + AD terbaru
+□ NIB aktif dengan KBLI konstruksi yang sesuai (terintegrasi OSS-RBA)
+□ NPWP Badan Usaha aktif (taat pajak)
+□ Laporan keuangan 2 tahun terakhir
+□ Modal disetor terverifikasi min. Rp 500 juta (M1, PP 28/2025)
 
-👷 Persyaratan Personel:
-□ Min. 1 Penanggung Jawab Badan Usaha (PJBU) — Direktur
-□ Min. 1 Penanggung Jawab Teknis (PJT) ber-SKK Ahli Madya
-□ Min. 2 Tenaga Ahli ber-SKK sesuai subklasifikasi
-□ CV + ijazah + SKK yang MASIH BERLAKU (bukan expired)
+👷 Persyaratan SDM Bersertifikat SKK:
+□ Min. 1 Penanggung Jawab Teknis (PJT) — SKK jenjang 7 (Ahli Madya)
+□ Min. 1 Penanggung Jawab Bidang (PJB) — SKK jenjang 6
+□ Min. 2 Tenaga Teknis bersertifikat SKK sesuai bidang
+□ SKK harus MASIH BERLAKU & tidak boleh diklaim 2 perusahaan
 
-📊 Persyaratan Pengalaman:
-□ Portofolio proyek ≥ 50% nilai kualifikasi (untuk M1: min. Rp 375 juta)
-□ Kontrak / SPK proyek sebagai referensi
-□ Berita Acara Serah Terima (untuk verifikasi)
+📊 Persyaratan Pengalaman & Peralatan:
+□ Referensi proyek selesai + Berita Acara Serah Terima (BAST)
+□ Daftar peralatan konstruksi (milik/sewa) + bukti kepemilikan
 
-**ALUR PROSES SIKI LPJK:**
-1. Daftar/login portal SIKI (siki.pu.go.id)
-2. Isi data badan usaha & upload semua dokumen
-3. Verifikasi oleh Asosiasi Konstruksi (7–14 hari)
-4. Rekomendasi asosiasi → verifikasi LPJK (3–7 hari)
-5. Penerbitan SBU digital (3–5 hari)
-⏱️ Total estimasi: 3–4 minggu | Biaya: Rp 2,5–5 juta
+**ALUR PROSES PORTAL LPJK (Permen PU 6/2025):**
+1. Registrasi akun portal LPJK (portal.lpjk.go.id)
+2. Pilih subklasifikasi & gred yang ditargetkan
+3. Daftar dan rekomendasi dari Asosiasi BUJK terakreditasi (max 7 hari)
+4. Upload semua dokumen persyaratan via portal
+5. Verifikasi LPJK — max 14 hari kerja
+6. Bayar PNBP via Simponi/bank persepsi
+7. SBU digital terbit & terintegrasi ke SIKI + OSS otomatis
 
-**⚠️ PERUBAHAN BESAR PASCA PERMEN PUPR 8/2022:**
-→ SBU tidak lagi dikeluarkan asosiasi — sekarang oleh LPJK langsung
-→ SKK tenaga ahli WAJIB aktif, tidak boleh digunakan oleh 2 perusahaan
-→ Laporan keuangan WAJIB audit KAP (bukan hanya audit internal)
+⏱️ Total estimasi: 14–21 hari kerja | Biaya PNBP: Rp 2–3,5 juta (M1)
 
-SKK Tenaga Ahli sudah tersedia? Kalau belum, saya koordinasikan dengan Agen SKK untuk proses paralel.`,
+📌 Lihat detail lengkap, checklist interaktif per gred, dan subklasifikasi di halaman SBU Platform (/sbu)
+
+SKK PJT sudah ada? Saya koordinasikan dengan Agen SKK untuk proses paralel agar lebih efisien.`,
       delay: 2500,
     },
   ],
@@ -798,8 +803,9 @@ Untuk draft yang lebih presisi, ceritakan: dokumen apa, untuk proyek / layanan a
 🏗️ Jasa Konstruksi:
 • UU No. 2/2017 — Jasa Konstruksi (UUJK)
 • PP No. 22/2020 — Pelaksanaan UUJK
-• Permen PUPR No. 8/2022 — SBU Tata Cara & Persyaratan
-• SE LPJK No. xx/2023 — Update teknis SBU
+• PP No. 28/2025 — Peraturan Pelaksanaan Jasa Konstruksi (terbaru)
+• Permen PU No. 6/2025 — Tata Cara Sertifikasi SBU (menggantikan Permen PUPR 8/2022)
+• SE LPJK tentang Teknis Pengajuan SBU 2025
 
 🎓 Kompetensi & SKK:
 • PerBNSP No. 2/2017 — Pedoman Pengembangan SKKNI

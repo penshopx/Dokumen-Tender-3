@@ -62,7 +62,7 @@ import type { Opportunity, Product, UserProfile, Project, TenderDocument } from 
 const moduleLinks: Record<string, string> = {
   "Legalitas": "/tender-generator",
   "Perizinan": "/oss-rba",
-  "SBU": "/tender-generator",
+  "SBU": "/sbu",
   "SKK": "/tender-generator",
   "Tender": "/tender-generator",
   "Proyek": "/projects",
@@ -74,7 +74,7 @@ const moduleLinks: Record<string, string> = {
 const coreServices = [
   { icon: Building2, label: "Legalitas Usaha", description: "PT, CV, NIB, NPWP", color: "bg-slate-600", link: "/tender-generator" },
   { icon: ShieldCheck, label: "Perizinan & OSS-RBA", description: "SIUJK, IUJK, NIB, OSS", color: "bg-blue-600", link: "/oss-rba" },
-  { icon: Award, label: "Sertifikasi SBU", description: "SBU Kontraktor & Konsultan", color: "bg-amber-500", link: "/tender-generator" },
+  { icon: Award, label: "Sertifikasi SBU", description: "SBU Kontraktor & Konsultan", color: "bg-amber-500", link: "/sbu" },
   { icon: GraduationCap, label: "Sertifikasi SKK", description: "SKA & SKT Tenaga Ahli", color: "bg-purple-600", link: "/tender-generator" },
   { icon: FileText, label: "Dokumen Tender", description: "Penawaran, BOQ, RAB", color: "bg-green-600", link: "/tender-generator" },
   { icon: FolderOpen, label: "Dokumen Proyek", description: "Kontrak, BA, Laporan", color: "bg-orange-600", link: "/projects" },
@@ -774,7 +774,7 @@ export default function Dashboard() {
               <CardContent className="space-y-2">
                 {[
                   { icon: ShieldCheck, label: "Perizinan & OSS-RBA", href: "/oss-rba", testId: "button-action-oss" },
-                  { icon: Award, label: "Urus SBU / Upgrade", href: "/agent-hub", testId: "button-action-sbu" },
+                  { icon: Award, label: "Sertifikasi SBU (PP 28/2025)", href: "/sbu", testId: "button-action-sbu" },
                   { icon: GraduationCap, label: "Urus SKK Tenaga Ahli", href: "/agent-hub", testId: "button-action-skk" },
                   { icon: FileText, label: "Siapkan Dokumen Tender", href: "/tender-generator", testId: "button-action-tender" },
                   { icon: Cpu, label: "Konsultasi OpenClaw AI", href: "/agent-hub", testId: "button-ask-ai" },
