@@ -22,6 +22,7 @@ import SBUPage from "@/pages/SBUPage";
 import SKKPage from "@/pages/SKKPage";
 import ISOSMKPage from "@/pages/ISOSMKPage";
 import LegalitasPage from "@/pages/LegalitasPage";
+import ProyekPage from "@/pages/ProyekPage";
 import NotFound from "@/pages/not-found";
 import { FloatingChatButton } from "@/components/FloatingChatButton";
 import { Chatbot } from "@/components/Chatbot";
@@ -72,6 +73,7 @@ function AuthenticatedRouter() {
         <Route path="/skk" component={SKKPage} />
         <Route path="/iso-smk3" component={ISOSMKPage} />
         <Route path="/legalitas" component={LegalitasPage} />
+        <Route path="/proyek" component={ProyekPage} />
         <Route path="/analytics" component={Analytics} />
         <Route path="/verify" component={DocumentVerification} />
         <Route component={NotFound} />
@@ -89,6 +91,7 @@ function AuthenticatedRouter() {
       <Route path="/skk" component={SKKPage} />
       <Route path="/iso-smk3" component={ISOSMKPage} />
       <Route path="/legalitas" component={LegalitasPage} />
+      <Route path="/proyek" component={ProyekPage} />
       <Route path="/verify" component={DocumentVerification} />
       <Route component={NotFound} />
     </Switch>

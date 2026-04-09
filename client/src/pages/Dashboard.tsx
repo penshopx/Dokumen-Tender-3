@@ -68,8 +68,8 @@ const moduleLinks: Record<string, string> = {
   "SMK3": "/iso-smk3",
   "ISO & SMK3": "/iso-smk3",
   "Tender": "/tender-generator",
-  "Proyek": "/projects",
-  "Dokumen Proyek": "/projects",
+  "Proyek": "/proyek",
+  "Dokumen Proyek": "/proyek",
   "Laporan": "/projects",
   "AI Hub": "/agent-hub",
 };
@@ -80,7 +80,7 @@ const coreServices = [
   { icon: Award, label: "Sertifikasi SBU", description: "SBU Kontraktor & Konsultan", color: "bg-amber-500", link: "/sbu" },
   { icon: GraduationCap, label: "Sertifikasi SKK", description: "SKA & SKT Tenaga Ahli", color: "bg-purple-600", link: "/skk" },
   { icon: FileText, label: "Dokumen Tender", description: "Penawaran, BOQ, RAB", color: "bg-green-600", link: "/tender-generator" },
-  { icon: FolderOpen, label: "Dokumen Proyek", description: "Kontrak, BA, Laporan", color: "bg-orange-600", link: "/projects" },
+  { icon: FolderOpen, label: "Dokumen Proyek", description: "Kontrak, BA, Laporan", color: "bg-orange-600", link: "/proyek" },
 ];
 
 const modulesByStakeholder: Record<string, Array<{icon: any, label: string, description: string, color: string}>> = {
