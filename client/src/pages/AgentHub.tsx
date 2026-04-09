@@ -307,7 +307,7 @@ Dasar hukum: UU No. 40/2007 tentang PT + PP No. 8/2021 (PTPerseorangan)
 ⏱️ Estimasi: 5–10 hari kerja | Biaya notaris: Rp 3–8 juta
 
 **TAHAP 2 — NIB & Perizinan Dasar via OSS-RBA**
-Sistem: oss.go.id (berbasis Risk Based Approach sejak PP 5/2021)
+Sistem: oss.go.id (berbasis Risk Based Approach — PP No. 28/2025)
 • NIB (Nomor Induk Berusaha) — berlaku seumur hidup
 • KBLI yang tepat untuk konstruksi (pilihan KBLI 41, 42, 43)
 • NPWP Badan Usaha — via DJP Online atau KPP terdekat
@@ -337,7 +337,7 @@ Saya siapkan checklist dokumen lengkap sesuai bidang usaha Anda?`,
 **DASAR HUKUM SIUJK**
 • UU No. 2/2017 tentang Jasa Konstruksi
 • Permen PUPR No. 8/2022 tentang Tata Cara Sertifikasi SBU
-• OSS-RBA (berlaku sejak PP 5/2021)
+• OSS-RBA (PP No. 28/2025 — terbaru)
 
 **PERSYARATAN SIUJK — Checklist Lengkap:**
 □ NIB aktif dengan KBLI konstruksi (41xxx / 42xxx / 43xxx)
@@ -797,7 +797,7 @@ Untuk draft yang lebih presisi, ceritakan: dokumen apa, untuk proyek / layanan a
 
 📋 Legalitas & Perizinan:
 • UU No. 40/2007 — Perseroan Terbatas
-• PP No. 5/2021 — OSS berbasis Risiko (OSS-RBA)
+• PP No. 28/2025 — OSS berbasis Risiko (OSS-RBA) — menggantikan PP 5/2021
 • PP No. 8/2021 — Modal Dasar PT
 
 🏗️ Jasa Konstruksi:

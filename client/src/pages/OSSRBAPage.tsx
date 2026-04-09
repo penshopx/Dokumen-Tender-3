@@ -71,7 +71,7 @@ const risikoConfig = {
       { no: 3, judul: "Penerbitan NIB", detail: "NIB diterbitkan langsung oleh sistem OSS setelah data lengkap dan valid." },
       { no: 4, judul: "Aktivasi & Penggunaan", detail: "NIB berlaku sebagai identitas berusaha, TDP, API, dan akses BPJS Ketenagakerjaan & Kesehatan." },
     ],
-    regulasi: ["PP No. 5/2021 tentang Penyelenggaraan Perizinan Berusaha Berbasis Risiko", "Permenperin terkait KBLI sektor usaha"],
+    regulasi: ["PP No. 28/2025 tentang Penyelenggaraan Perizinan Berusaha Berbasis Risiko", "Permenperin terkait KBLI sektor usaha"],
   },
   "menengah-rendah": {
     label: "Risiko Menengah Rendah",
@@ -104,7 +104,7 @@ const risikoConfig = {
       { no: 4, judul: "Upload Dokumen Pendukung", detail: "Upload bukti lokasi, pernyataan K3, dan dokumen lain yang dipersyaratkan sesuai bidang usaha." },
       { no: 5, judul: "Penggunaan Sertifikat Standar", detail: "Kegiatan usaha dapat dimulai dengan Sertifikat Standar self-declare yang sudah diterbitkan OSS." },
     ],
-    regulasi: ["PP No. 5/2021 tentang Penyelenggaraan Perizinan Berusaha Berbasis Risiko", "Permen PUPR terkait standar konstruksi", "Peraturan daerah terkait izin lokasi"],
+    regulasi: ["PP No. 28/2025 tentang Penyelenggaraan Perizinan Berusaha Berbasis Risiko", "Permen PUPR terkait standar konstruksi", "Peraturan daerah terkait izin lokasi"],
   },
   "menengah-tinggi": {
     label: "Risiko Menengah Tinggi",
@@ -147,7 +147,7 @@ const risikoConfig = {
       { no: 6, judul: "Penerbitan Sertifikat Standar", detail: "Sertifikat Standar yang sudah terverifikasi diterbitkan. Kegiatan usaha dapat dimulai secara resmi." },
     ],
     regulasi: [
-      "PP No. 5/2021 tentang Penyelenggaraan Perizinan Berusaha Berbasis Risiko",
+      "PP No. 28/2025 tentang Penyelenggaraan Perizinan Berusaha Berbasis Risiko",
       "UU No. 2/2017 tentang Jasa Konstruksi",
       "PP No. 22/2020 tentang Peraturan Pelaksanaan UUJK",
       "Permen PUPR No. 6/2021 tentang Standar Kegiatan Usaha BUJK",
@@ -200,7 +200,7 @@ const risikoConfig = {
       { no: 7, judul: "Penerbitan Izin Usaha", detail: "Setelah semua persyaratan terpenuhi dan diverifikasi, Izin Usaha diterbitkan. Kegiatan usaha boleh dimulai." },
     ],
     regulasi: [
-      "PP No. 5/2021 tentang Penyelenggaraan Perizinan Berusaha Berbasis Risiko",
+      "PP No. 28/2025 tentang Penyelenggaraan Perizinan Berusaha Berbasis Risiko",
       "UU No. 2/2017 tentang Jasa Konstruksi",
       "PP No. 22/2020 tentang Peraturan Pelaksanaan UUJK",
       "PP No. 50/2012 tentang SMK3",
@@ -280,7 +280,7 @@ export default function OSSRBAPage() {
           <div className="flex items-center gap-2">
             <Globe className="w-5 h-5 text-primary" />
             <span className="font-bold text-slate-800">OSS-RBA</span>
-            <Badge variant="secondary" className="text-xs">PP 5/2021</Badge>
+            <Badge variant="secondary" className="text-xs">PP 28/2025</Badge>
           </div>
           <div className="ml-auto">
             <Link href="/agent-hub">
@@ -305,7 +305,7 @@ export default function OSSRBAPage() {
               <span className="text-primary">Konstruksi & Jasa Teknis</span>
             </h1>
             <p className="text-slate-600 leading-relaxed mb-4">
-              OSS-RBA adalah sistem perizinan berusaha berbasis risiko yang berlaku sejak <strong>PP No. 5/2021</strong>.
+              OSS-RBA adalah sistem perizinan berusaha berbasis risiko yang diperbarui melalui <strong>PP No. 28/2025</strong> (menggantikan PP No. 5/2021).
               Setiap kegiatan usaha diklasifikasikan ke dalam 4 tingkat risiko yang menentukan jenis izin yang diterbitkan —
               dari NIB saja hingga NIB + Izin Penuh dari pemerintah.
             </p>
