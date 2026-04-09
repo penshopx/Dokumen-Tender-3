@@ -10,13 +10,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 import { Link } from "wouter";
+import { RelatedServices } from "@/components/ServiceNav";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import {
   ArrowLeft, FileText, Download, Copy, CheckCircle2, RefreshCw,
   Eye, Zap, BookOpen, FolderOpen, ChevronRight, Printer, Star,
   PenLine, FileBadge, Gavel, ScrollText, Shield, Clock, Users,
   CheckCheck, Search, LayoutTemplate, Sparkles, History,
-  ArrowRight, Save, Trash2, CloudDownload
+  ArrowRight, Save, Trash2, CloudDownload, Award
 } from "lucide-react";
 
 // ─── Tipe & Helper ────────────────────────────────────────────────────────
@@ -1217,6 +1218,18 @@ export default function DocGeneratorPage() {
             </div>
           </div>
         )}
+
+      {/* Layanan Terkait */}
+      <RelatedServices
+        subtitle="Dokumen sudah siap? Lanjutkan proses tender dan proyek Anda:"
+        services={[
+          { href: "/tender-generator", icon: FileText, label: "Generator Dokumen Tender", desc: "Buat dokumen penawaran, spesifikasi teknis & RK3K lengkap", color: "bg-green-600", badge: "Tools" },
+          { href: "/mini-apps", icon: Zap, label: "Kalkulator & Mini Apps", desc: "Hitung jaminan, TKDN, anggaran proyek & tools konstruksi lainnya", color: "bg-teal-600" },
+          { href: "/proyek", icon: FolderOpen, label: "Manajemen Proyek", desc: "Pantau progress proyek, fase pekerjaan & dokumen kontrak aktif", color: "bg-orange-600" },
+          { href: "/ai-chat", icon: Sparkles, label: "Konsultasi AI Dokumen", desc: "Tanya AI soal klausul kontrak, format dokumen & regulasi terbaru", color: "bg-indigo-600", badge: "AI" },
+        ]}
+        nextStep={{ href: "/tender-generator", label: "Buka Generator Tender →", icon: FileText }}
+      />
       </main>
     </div>
   );

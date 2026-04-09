@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
+import { RelatedServices } from "@/components/ServiceNav";
 import { ConsultationModal } from "@/components/ConsultationModal";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -738,6 +739,18 @@ export default function SKKPage() {
             </div>
           </CardContent>
         </Card>
+
+        {/* Layanan Terkait */}
+        <RelatedServices
+          subtitle="SKK sudah beres? Dorong kompetensi perusahaan ke level berikutnya:"
+          services={[
+            { href: "/sbu", icon: Award, label: "SBU Konstruksi", desc: "Sertifikasi badan usaha LPJK — wajib untuk semua tender pemerintah", color: "bg-amber-600", badge: "LPJK" },
+            { href: "/iso-smk3", icon: Shield, label: "ISO / SMK3", desc: "Tunjukkan sistem manajemen K3 & mutu yang terakreditasi", color: "bg-emerald-600" },
+            { href: "/tender-generator", icon: FileText, label: "Dokumen Tender", desc: "Siapkan dokumen penawaran lengkap setelah sertifikasi selesai", color: "bg-green-600" },
+            { href: "/ai-chat", icon: Cpu, label: "Tanya AI OpenClaw", desc: "Konsultasi jalur karir SKK, sub-klasifikasi, dan strategi naik jenjang", color: "bg-indigo-600", badge: "AI" },
+          ]}
+          nextStep={{ href: "/sbu", label: "Lengkapi SBU Perusahaan →", icon: Award }}
+        />
       </main>
 
       {/* Regulasi Detail Dialog */}

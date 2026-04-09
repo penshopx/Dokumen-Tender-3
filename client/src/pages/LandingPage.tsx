@@ -520,19 +520,39 @@ export default function LandingPage() {
             </div>
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {modules.map((mod) => (
-                <div key={mod.id} id={mod.anchorId || undefined}>
-                  <FeatureCard 
-                    featured={mod.type === "featured"}
-                    type={mod.type === "safety" ? "safety" : mod.type === "circular" ? "circular" : "default"}
-                    featuredLabel={mod.featuredLabel || undefined}
-                    icon={getIcon(mod.icon)}
-                    title={mod.title}
-                    description={mod.description}
-                    features={mod.features}
-                  />
-                </div>
-              ))}
+              {modules.map((mod) => {
+                const anchorToPath: Record<string, string> = {
+                  "mod-legalitas": "/legalitas",
+                  "mod-perizinan": "/oss-rba",
+                  "mod-sbu": "/sbu",
+                  "mod-skk": "/skk",
+                  "mod-tender": "/tender-generator",
+                  "mod-proyek": "/proyek",
+                };
+                const pagePath = mod.anchorId ? anchorToPath[mod.anchorId] : undefined;
+                return (
+                  <div key={mod.id} id={mod.anchorId || undefined} className="group">
+                    <FeatureCard 
+                      featured={mod.type === "featured"}
+                      type={mod.type === "safety" ? "safety" : mod.type === "circular" ? "circular" : "default"}
+                      featuredLabel={mod.featuredLabel || undefined}
+                      icon={getIcon(mod.icon)}
+                      title={mod.title}
+                      description={mod.description}
+                      features={mod.features}
+                    />
+                    {pagePath && (
+                      <div className="mt-2 px-1">
+                        <Link href={pagePath}>
+                          <button className="w-full text-xs text-primary font-semibold py-2 px-4 rounded-lg border border-primary/20 bg-primary/5 hover:bg-primary/10 hover:border-primary/40 transition-all flex items-center justify-center gap-1.5" data-testid={`button-explore-${mod.anchorId}`}>
+                            Buka Tools & Info Interaktif <ArrowRight className="w-3.5 h-3.5" />
+                          </button>
+                        </Link>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           )}
 

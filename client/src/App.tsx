@@ -28,6 +28,7 @@ import DocGeneratorPage from "@/pages/DocGeneratorPage";
 import NotFound from "@/pages/not-found";
 import { FloatingChatButton } from "@/components/FloatingChatButton";
 import { Chatbot } from "@/components/Chatbot";
+import { ServiceNav } from "@/components/ServiceNav";
 import type { UserProfile } from "@shared/schema";
 
 function AuthenticatedRouter() {
@@ -104,14 +105,24 @@ function AuthenticatedRouter() {
   );
 }
 
+function AppInner() {
+  const { user } = useAuth();
+  return (
+    <>
+      <Toaster />
+      <AuthenticatedRouter />
+      {user && <ServiceNav />}
+      <FloatingChatButton />
+      <Chatbot />
+    </>
+  );
+}
+
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <Toaster />
-        <AuthenticatedRouter />
-        <FloatingChatButton />
-        <Chatbot />
+        <AppInner />
       </TooltipProvider>
     </QueryClientProvider>
   );

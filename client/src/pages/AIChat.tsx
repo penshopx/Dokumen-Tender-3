@@ -30,16 +30,16 @@ function formatMarkdown(text: string): string {
 }
 
 const QUICK_PROMPTS = [
-  { icon: FileText, text: "Buatkan draft Surat Penawaran", color: "text-green-500" },
-  { icon: Award, text: "Apa saja gred SBU kontraktor?", color: "text-amber-500" },
-  { icon: FolderOpen, text: "Cara daftar dan ikut tender di LPSE?", color: "text-orange-500" },
-  { icon: GraduationCap, text: "Cara urus SKK tenaga ahli?", color: "text-purple-500" },
-  { icon: BookMarked, text: "Apa itu TKDN dan cara memenuhinya?", color: "text-rose-500" },
-  { icon: Building2, text: "Langkah pertama jadi kontraktor baru?", color: "text-blue-500" },
-  { icon: Zap, text: "Perubahan apa saja di Perpres 46/2025?", color: "text-teal-500" },
-  { icon: Shield, text: "Bagaimana proses OSS-RBA PP 28/2025?", color: "text-indigo-500" },
-  { icon: FileText, text: "Buatkan draft Addendum Kontrak", color: "text-cyan-500" },
-  { icon: Sparkles, text: "Evaluasi penawaran sistem gugur itu apa?", color: "text-yellow-500" },
+  { icon: FileText, text: "Buatkan draft Surat Penawaran Harga lengkap", color: "text-green-500" },
+  { icon: Award, text: "Langkah lengkap mengurus SBU Konstruksi LPJK", color: "text-amber-500" },
+  { icon: FolderOpen, text: "Cara daftar LPSE dan ikut tender pemerintah", color: "text-orange-500" },
+  { icon: GraduationCap, text: "Cara urus SKK tenaga ahli dan terampil konstruksi", color: "text-purple-500" },
+  { icon: BookMarked, text: "Apa itu TKDN dan cara memenuhi ambang batas?", color: "text-rose-500" },
+  { icon: Building2, text: "Roadmap lengkap mendirikan perusahaan kontraktor", color: "text-blue-500" },
+  { icon: Zap, text: "Perubahan penting Perpres 46/2025 untuk pengadaan", color: "text-teal-500" },
+  { icon: Shield, text: "Cara urus NIB dan SBUJK via OSS-RBA PP 28/2025", color: "text-indigo-500" },
+  { icon: FileText, text: "Buatkan draft Addendum Kontrak karena force majeure", color: "text-cyan-500" },
+  { icon: Sparkles, text: "Strategi menang tender dengan harga paling kompetitif", color: "text-yellow-500" },
 ];
 
 const WELCOME_MESSAGE: Message = {
@@ -181,23 +181,53 @@ export default function AIChat() {
 
           {/* Quick prompts — shown only at start */}
           {messages.length === 1 && (
-            <div>
-              <p className="text-slate-500 text-xs text-center mb-3">Coba pertanyaan populer:</p>
-              <div className="grid grid-cols-2 gap-2">
-                {QUICK_PROMPTS.map((p, i) => {
-                  const Icon = p.icon;
-                  return (
-                    <button
-                      key={i}
-                      onClick={() => sendMessage(p.text)}
-                      className="flex items-center gap-2 p-3 rounded-xl bg-slate-800/60 border border-slate-700/50 text-left hover:bg-slate-700/60 hover:border-slate-600 transition-all group"
-                      data-testid={`button-quick-${i}`}
-                    >
-                      <Icon className={cn("w-4 h-4 flex-shrink-0", p.color)} />
-                      <span className="text-slate-300 text-xs leading-snug">{p.text}</span>
-                    </button>
-                  );
-                })}
+            <div className="space-y-4">
+              {/* Service Page Shortcuts */}
+              <div>
+                <p className="text-slate-500 text-xs text-center mb-2">Akses langsung layanan interaktif:</p>
+                <div className="flex flex-wrap gap-2 justify-center">
+                  {[
+                    { href: "/legalitas", icon: Building2, label: "Legalitas", color: "text-slate-400 border-slate-700 hover:border-slate-500" },
+                    { href: "/oss-rba", icon: Shield, label: "Perizinan OSS", color: "text-blue-400 border-blue-900/50 hover:border-blue-700" },
+                    { href: "/sbu", icon: Award, label: "SBU", color: "text-amber-400 border-amber-900/50 hover:border-amber-700" },
+                    { href: "/skk", icon: GraduationCap, label: "SKK", color: "text-purple-400 border-purple-900/50 hover:border-purple-700" },
+                    { href: "/iso-smk3", icon: Zap, label: "ISO/SMK3", color: "text-emerald-400 border-emerald-900/50 hover:border-emerald-700" },
+                    { href: "/tender-generator", icon: FileText, label: "Tender", color: "text-green-400 border-green-900/50 hover:border-green-700" },
+                    { href: "/doc-generator", icon: BookMarked, label: "Dokumen", color: "text-rose-400 border-rose-900/50 hover:border-rose-700" },
+                    { href: "/mini-apps", icon: Sparkles, label: "Mini Apps", color: "text-teal-400 border-teal-900/50 hover:border-teal-700" },
+                  ].map((svc) => {
+                    const Icon = svc.icon;
+                    return (
+                      <Link key={svc.href} href={svc.href}>
+                        <div className={cn("flex items-center gap-1.5 px-3 py-1.5 rounded-lg border bg-slate-800/50 cursor-pointer transition-all text-xs font-medium", svc.color)} data-testid={`link-service-${svc.label.toLowerCase()}`}>
+                          <Icon className="w-3.5 h-3.5" />
+                          {svc.label}
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Quick prompts */}
+              <div>
+                <p className="text-slate-500 text-xs text-center mb-3">Atau coba pertanyaan populer:</p>
+                <div className="grid grid-cols-2 gap-2">
+                  {QUICK_PROMPTS.map((p, i) => {
+                    const Icon = p.icon;
+                    return (
+                      <button
+                        key={i}
+                        onClick={() => sendMessage(p.text)}
+                        className="flex items-center gap-2 p-3 rounded-xl bg-slate-800/60 border border-slate-700/50 text-left hover:bg-slate-700/60 hover:border-slate-600 transition-all group"
+                        data-testid={`button-quick-${i}`}
+                      >
+                        <Icon className={cn("w-4 h-4 flex-shrink-0", p.color)} />
+                        <span className="text-slate-300 text-xs leading-snug">{p.text}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           )}

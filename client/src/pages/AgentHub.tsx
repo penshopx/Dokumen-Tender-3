@@ -27,6 +27,7 @@ interface Agent {
   description: string;
   capabilities: string[];
   status: AgentStatus;
+  pageLink?: string;
 }
 
 interface Message {
@@ -50,6 +51,7 @@ const AGENTS: Agent[] = [
     description: "Pendirian PT/CV, NIB OSS, KBLI, NPWP Badan Usaha, AHU, perubahan data usaha.",
     capabilities: ["Pendirian PT, CV & Firma", "NIB via OSS", "NPWP & KBLI Badan Usaha", "Perubahan Akta & AHU"],
     status: "idle",
+    pageLink: "/legalitas",
   },
   {
     id: "perizinan",
@@ -62,6 +64,7 @@ const AGENTS: Agent[] = [
     description: "Izin operasional sektoral, SIUJK/IUJK konstruksi, izin lingkungan, perizinan OSS.",
     capabilities: ["SIUJK & IUJK Konstruksi", "Izin lingkungan & AMDAL", "Perizinan OSS sektoral", "Perpanjangan izin usaha"],
     status: "idle",
+    pageLink: "/oss-rba",
   },
   {
     id: "sbu",
@@ -74,6 +77,7 @@ const AGENTS: Agent[] = [
     description: "SBU LPJK untuk kontraktor dan konsultan — klasifikasi, kualifikasi, renewal, upgrade.",
     capabilities: ["SBU Kontraktor (Sipil, ME, Arsitektur)", "SBU Konsultan Perencana & Pengawas", "Upgrade & perpanjangan SBU", "Integrasi data SIKI LPJK"],
     status: "idle",
+    pageLink: "/sbu",
   },
   {
     id: "skk",
@@ -86,6 +90,7 @@ const AGENTS: Agent[] = [
     description: "SKK untuk tenaga ahli dan terampil sesuai SK Dirjen BK No. 114/2024 — uji kompetensi, resertifikasi, BNSP.",
     capabilities: ["SKK Tenaga Ahli (jenjang 6–9)", "SKK Tenaga Terampil (jenjang 1–5)", "Uji kompetensi LSP/BNSP", "Perpanjangan & upgrade SKK"],
     status: "idle",
+    pageLink: "/skk",
   },
   {
     id: "iso",
@@ -98,6 +103,7 @@ const AGENTS: Agent[] = [
     description: "ISO 9001, 14001, 45001, 37001, SMK3, gap analysis, implementasi, dan audit readiness.",
     capabilities: ["Gap Analysis ISO & SMK3", "Penyusunan dokumen sistem", "Pendampingan audit sertifikasi", "Surveillance & resertifikasi"],
     status: "idle",
+    pageLink: "/iso-smk3",
   },
   {
     id: "tender",
@@ -110,6 +116,7 @@ const AGENTS: Agent[] = [
     description: "Tender eligibility, compliance matrix, review administrasi/teknis/harga, pendampingan submit.",
     capabilities: ["Go / No-Go Scoring", "Compliance Matrix Builder", "Review Adm, Teknis, Harga", "Final Submission Checklist"],
     status: "idle",
+    pageLink: "/tender-generator",
   },
   {
     id: "proyek",
@@ -122,6 +129,7 @@ const AGENTS: Agent[] = [
     description: "Administrasi proyek dari kontrak, pelaksanaan, submittal, perubahan, hingga serah terima.",
     capabilities: ["Kontrak kerja & addendum", "Berita acara & laporan progress", "Submittal & RFI register", "Close-out & arsip proyek"],
     status: "idle",
+    pageLink: "/proyek",
   },
   {
     id: "knowledge",
@@ -134,6 +142,7 @@ const AGENTS: Agent[] = [
     description: "Tanya jawab regulasi, FAQ layanan, drafting surat/checklist/email, penjelasan persyaratan.",
     capabilities: ["Tanya jawab regulasi konstruksi", "Draft surat & email bisnis", "FAQ & panduan persyaratan", "Penjelasan istilah teknis"],
     status: "idle",
+    pageLink: "/ai-chat",
   },
   {
     id: "docreview",
@@ -146,6 +155,7 @@ const AGENTS: Agent[] = [
     description: "OCR & ekstraksi dokumen, identifikasi mismatch data, expiry tracking, versi & validasi format.",
     capabilities: ["OCR & ekstraksi isi dokumen", "Deteksi mismatch & data tidak sinkron", "Expiry tracking & alert perpanjangan", "Validasi format & kelengkapan file"],
     status: "idle",
+    pageLink: "/doc-generator",
   },
   {
     id: "intake",
@@ -158,6 +168,7 @@ const AGENTS: Agent[] = [
     description: "Lead qualification, konsultasi awal, rekomendasi layanan, estimasi biaya & waktu pengurusan.",
     capabilities: ["Chatbot konsultasi awal & FAQ layanan", "Lead qualification & scoring", "Rekomendasi paket layanan", "Estimasi biaya & timeline proses"],
     status: "idle",
+    pageLink: "/ai-chat",
   },
   {
     id: "docgen",
@@ -170,6 +181,7 @@ const AGENTS: Agent[] = [
     description: "Drafting dokumen legalitas, perizinan, sertifikasi, tender, dan proyek — template-based, siap review pusat.",
     capabilities: ["Draft dokumen tender & penawaran", "Draft kontrak & dokumen proyek", "Generator checklist & matriks kepatuhan", "Sinkronisasi ke alur review pusat"],
     status: "idle",
+    pageLink: "/doc-generator",
   },
 ];
 
@@ -227,6 +239,15 @@ function AgentCard({ agent, isActive }: { agent: Agent; isActive: boolean }) {
           <p className="text-[10px] text-slate-500 leading-tight mt-0.5 truncate">{agent.role}</p>
         </div>
       </div>
+      {agent.pageLink && (
+        <div className="mt-2 pt-2 border-t border-current/10">
+          <Link href={agent.pageLink}>
+            <div className={cn("flex items-center gap-1 text-[10px] font-semibold cursor-pointer hover:underline", agent.color)} data-testid={`link-agent-page-${agent.id}`}>
+              <ChevronRight className="w-3 h-3" /> Buka Halaman Layanan
+            </div>
+          </Link>
+        </div>
+      )}
     </motion.div>
   );
 }

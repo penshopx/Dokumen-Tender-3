@@ -10,12 +10,13 @@ import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 import { apiRequest } from "@/lib/queryClient";
 import { Link } from "wouter";
+import { RelatedServices } from "@/components/ServiceNav";
 import {
   ArrowLeft, Calculator, FileText, FolderOpen, Plus, Trash2,
   CheckCircle2, Copy, Zap, TrendingUp, AlertTriangle, Info,
   BarChart3, Clock, DollarSign, Layers, RefreshCw, CheckCheck,
   Package, Star, Activity, Percent, Scale, Calendar, Grid3x3,
-  Save, Loader2
+  Save, Loader2, Award, Shield, BookOpen
 } from "lucide-react";
 
 // ── Shared Save Button ────────────────────────────────────────────────
@@ -877,6 +878,18 @@ export default function MiniAppsPage() {
             </Card>
           </div>
         )}
+
+        {/* Layanan Terkait */}
+        <RelatedServices
+          subtitle="Setelah kalkulasi selesai, lanjutkan ke dokumen dan sertifikasi:"
+          services={[
+            { href: "/tender-generator", icon: FileText, label: "Generator Dokumen Tender", desc: "Buat dokumen penawaran lengkap setelah kalkulasi HPS & jaminan", color: "bg-green-600", badge: "Tools" },
+            { href: "/doc-generator", icon: BookOpen, label: "Generator Dokumen Hukum", desc: "Buat addendum kontrak, SPK, PKS & dokumen hukum proyek", color: "bg-rose-600" },
+            { href: "/sbu", icon: Award, label: "SBU Konstruksi LPJK", desc: "Cek sertifikasi badan usaha — syarat ikut tender pemerintah", color: "bg-amber-600" },
+            { href: "/ai-chat", icon: Zap, label: "Konsultasi AI Tender", desc: "Tanya strategi kalkulasi biaya, markup & analisis HPS", color: "bg-indigo-600", badge: "AI" },
+          ]}
+          nextStep={{ href: "/tender-generator", label: "Buat Dokumen Tender →", icon: FileText }}
+        />
       </main>
     </div>
   );

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
+import { RelatedServices } from "@/components/ServiceNav";
 import { ConsultationModal } from "@/components/ConsultationModal";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -16,7 +17,7 @@ import {
   Clock, ChevronRight, Copy, Info, Building2, Zap, AlertTriangle,
   BookOpen, ClipboardList, Globe, FileCheck, ArrowRight,
   Users, RefreshCw, Star, TrendingUp, Shield, Layers,
-  GraduationCap, CheckCheck, XCircle, Sparkles, BarChart3
+  GraduationCap, CheckCheck, XCircle, Sparkles, BarChart3, ShieldCheck
 } from "lucide-react";
 
 // ─── Regulasi Terbaru ──────────────────────────────────────────────────────
@@ -805,6 +806,18 @@ export default function SBUPage() {
             </div>
           </CardContent>
         </Card>
+
+        {/* Layanan Terkait */}
+        <RelatedServices
+          subtitle="SBU sudah? Lengkapi persyaratan tender dengan sertifikasi berikut:"
+          services={[
+            { href: "/skk", icon: GraduationCap, label: "SKK Tenaga Ahli", desc: "Sertifikasi Kompetensi Kerja — wajib untuk BUJK Gred M hingga B2", color: "bg-purple-600", badge: "Wajib" },
+            { href: "/tender-generator", icon: FileText, label: "Generator Dokumen Tender", desc: "Buat dokumen penawaran, metode pelaksanaan & rencana K3", color: "bg-green-600" },
+            { href: "/iso-smk3", icon: ShieldCheck, label: "ISO / SMK3", desc: "Sertifikasi sistem manajemen mutu & K3 untuk tender besar", color: "bg-emerald-600" },
+            { href: "/legalitas", icon: Building2, label: "Legalitas Badan Usaha", desc: "Pastikan PT/CV/Koperasi sudah terdaftar dengan benar di AHU", color: "bg-slate-700" },
+          ]}
+          nextStep={{ href: "/skk", label: "Lanjut ke SKK Tenaga Ahli →", icon: GraduationCap }}
+        />
       </main>
 
       {/* Regulasi Detail Dialog */}

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
+import { RelatedServices } from "@/components/ServiceNav";
 import { ConsultationModal } from "@/components/ConsultationModal";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -731,6 +732,18 @@ export default function ISOSMKPage() {
             </div>
           </CardContent>
         </Card>
+
+        {/* Layanan Terkait */}
+        <RelatedServices
+          subtitle="ISO/SMK3 selesai? Manfaatkan keunggulan sertifikasi untuk memenangkan tender:"
+          services={[
+            { href: "/tender-generator", icon: FileText, label: "Generator Dokumen Tender", desc: "Buat dokumen penawaran, RK3K & metode pelaksanaan pekerjaan", color: "bg-green-600", badge: "Rekomendasi" },
+            { href: "/sbu", icon: Award, label: "SBU Konstruksi", desc: "Sertifikasi badan usaha LPJK — syarat wajib ikut tender pemerintah", color: "bg-amber-600" },
+            { href: "/mini-apps", icon: Zap, label: "Kalkulator & Tools", desc: "Hitung biaya sertifikasi, audit gap & jadwal re-sertifikasi ISO", color: "bg-teal-600" },
+            { href: "/ai-chat", icon: Cpu, label: "Konsultasi AI", desc: "Tanya strategi implementasi ISO 9001/14001 dan audit internal", color: "bg-indigo-600", badge: "AI" },
+          ]}
+          nextStep={{ href: "/tender-generator", label: "Mulai Buat Dokumen Tender →", icon: FileText }}
+        />
       </main>
 
       {/* Dialog Regulasi */}

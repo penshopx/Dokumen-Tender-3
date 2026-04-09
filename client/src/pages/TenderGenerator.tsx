@@ -14,12 +14,14 @@ import { Progress } from "@/components/ui/progress";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { Link } from "wouter";
+import { RelatedServices } from "@/components/ServiceNav";
 import {
   Plus, FileText, ArrowLeft, Download, Eye, Calendar, Building2,
   MapPin, FileCheck, Loader2, Copy, CheckCircle2, BookOpen, Zap,
   ClipboardList, ChevronRight, AlertTriangle, Info, Shield,
   TrendingUp, Award, Layers, Star, RefreshCw, Clock, BarChart3,
-  CheckCheck, Search, HardHat, Users, Globe, Activity, Target
+  CheckCheck, Search, HardHat, Users, Globe, Activity, Target,
+  GraduationCap, Cpu
 } from "lucide-react";
 import type { TenderDocument, UserProfile } from "@shared/schema";
 
@@ -803,6 +805,18 @@ export default function TenderGenerator() {
             </Card>
           </TabsContent>
         </Tabs>
+
+        {/* Layanan Terkait */}
+        <RelatedServices
+          subtitle="Lengkapi persiapan tender Anda dengan tools dan sertifikasi berikut:"
+          services={[
+            { href: "/mini-apps", icon: Zap, label: "Kalkulator Jaminan & TKDN", desc: "Hitung jaminan penawaran, pelaksanaan, uang muka & skor TKDN", color: "bg-teal-600", badge: "Tools" },
+            { href: "/doc-generator", icon: ClipboardList, label: "Generator Dokumen Hukum", desc: "Draft addendum kontrak, surat kuasa, PKS, BAST & SPK proyek", color: "bg-rose-600" },
+            { href: "/sbu", icon: Award, label: "SBU Konstruksi", desc: "Pastikan sertifikasi LPJK aktif sebelum memasukkan penawaran", color: "bg-amber-600", badge: "Wajib" },
+            { href: "/ai-chat", icon: Cpu, label: "Konsultasi AI Tender", desc: "Tanya strategi harga, evaluasi HPS, dan analisis dokumen lelang", color: "bg-indigo-600", badge: "AI" },
+          ]}
+          nextStep={{ href: "/mini-apps", label: "Hitung Jaminan Tender →", icon: Zap }}
+        />
       </main>
 
       {/* Dialog Regulasi */}
