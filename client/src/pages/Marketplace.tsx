@@ -86,7 +86,7 @@ export default function Marketplace() {
   });
 
   const createProductMutation = useMutation({
-    mutationFn: async (data: any) => apiRequest("/api/products", { method: "POST", body: JSON.stringify(data), headers: { "Content-Type": "application/json" } }),
+    mutationFn: async (data: any) => apiRequest("POST", "/api/products", data),
     onSuccess: () => {
       toast({ title: "Produk berhasil ditambahkan" });
       queryClient.invalidateQueries({ queryKey: ["/api/products"] });
@@ -100,7 +100,7 @@ export default function Marketplace() {
   });
 
   const createOrderMutation = useMutation({
-    mutationFn: async (data: any) => apiRequest("/api/orders", { method: "POST", body: JSON.stringify(data), headers: { "Content-Type": "application/json" } }),
+    mutationFn: async (data: any) => apiRequest("POST", "/api/orders", data),
     onSuccess: () => {
       toast({ title: "Pesanan berhasil dibuat! Pembayaran akan masuk ke Escrow." });
       queryClient.invalidateQueries({ queryKey: ["/api/my-orders"] });
@@ -115,7 +115,7 @@ export default function Marketplace() {
 
   const updateOrderMutation = useMutation({
     mutationFn: async ({ id, status, escrowReleased }: { id: number; status: string; escrowReleased?: boolean }) =>
-      apiRequest(`/api/orders/${id}/status`, { method: "PATCH", body: JSON.stringify({ status, escrowReleased }), headers: { "Content-Type": "application/json" } }),
+      apiRequest("PATCH", `/api/orders/${id}/status`, { status, escrowReleased }),
     onSuccess: () => {
       toast({ title: "Status pesanan diperbarui" });
       queryClient.invalidateQueries({ queryKey: ["/api/my-orders"] });

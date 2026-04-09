@@ -82,11 +82,7 @@ export default function ProfileSetup() {
 
   const mutation = useMutation({
     mutationFn: async (data: any) => {
-      return await apiRequest("/api/profile", {
-        method: "POST",
-        body: JSON.stringify(data),
-        headers: { "Content-Type": "application/json" },
-      });
+      return await apiRequest("POST", "/api/profile", data);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/profile"] });

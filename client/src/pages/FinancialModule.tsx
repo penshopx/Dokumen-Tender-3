@@ -81,11 +81,7 @@ export default function FinancialModule() {
   });
 
   const createMutation = useMutation({
-    mutationFn: async (data: any) => apiRequest("/api/transactions", { 
-      method: "POST", 
-      body: JSON.stringify(data), 
-      headers: { "Content-Type": "application/json" } 
-    }),
+    mutationFn: async (data: any) => apiRequest("POST", "/api/transactions", data),
     onSuccess: () => {
       toast({ title: "Transaksi berhasil ditambahkan" });
       queryClient.invalidateQueries({ queryKey: ["/api/transactions"] });

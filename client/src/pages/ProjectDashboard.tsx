@@ -87,11 +87,7 @@ export default function ProjectDashboard() {
   });
 
   const createProjectMutation = useMutation({
-    mutationFn: async (data: any) => apiRequest("/api/projects", { 
-      method: "POST", 
-      body: JSON.stringify(data), 
-      headers: { "Content-Type": "application/json" } 
-    }),
+    mutationFn: async (data: any) => apiRequest("POST", "/api/projects", data),
     onSuccess: () => {
       toast({ title: "Proyek berhasil dibuat" });
       queryClient.invalidateQueries({ queryKey: ["/api/projects"] });
@@ -113,11 +109,7 @@ export default function ProjectDashboard() {
   });
 
   const createUpdateMutation = useMutation({
-    mutationFn: async (data: any) => apiRequest(`/api/projects/${selectedProject?.id}/updates`, { 
-      method: "POST", 
-      body: JSON.stringify(data), 
-      headers: { "Content-Type": "application/json" } 
-    }),
+    mutationFn: async (data: any) => apiRequest("POST", `/api/projects/${selectedProject?.id}/updates`, data),
     onSuccess: () => {
       toast({ title: "Update berhasil ditambahkan" });
       queryClient.invalidateQueries({ queryKey: ["/api/projects"] });
@@ -131,11 +123,7 @@ export default function ProjectDashboard() {
   });
 
   const updateProjectMutation = useMutation({
-    mutationFn: async ({ id, data }: { id: number; data: any }) => apiRequest(`/api/projects/${id}`, { 
-      method: "PATCH", 
-      body: JSON.stringify(data), 
-      headers: { "Content-Type": "application/json" } 
-    }),
+    mutationFn: async ({ id, data }: { id: number; data: any }) => apiRequest("PATCH", `/api/projects/${id}`, data),
     onSuccess: () => {
       toast({ title: "Proyek diperbarui" });
       queryClient.invalidateQueries({ queryKey: ["/api/projects"] });

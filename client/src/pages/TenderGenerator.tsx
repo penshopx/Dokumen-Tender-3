@@ -281,9 +281,10 @@ export default function TenderGenerator() {
   }) as { data: TenderDocument[]; isLoading: boolean };
 
   const createMutation = useMutation({
-    mutationFn: async (data: any) => apiRequest("/api/tender-documents", {
-      method: "POST", body: JSON.stringify(data), headers: { "Content-Type": "application/json" }
-    }),
+    mutationFn: async (data: any) => {
+      const res = await apiRequest("POST", "/api/tender-documents", data);
+      return res.json();
+    },
     onSuccess: () => {
       toast({ title: "Dokumen tender berhasil dibuat" });
       queryClient.invalidateQueries({ queryKey: ["/api/tender-documents"] });
@@ -294,13 +295,14 @@ export default function TenderGenerator() {
   });
 
   const generateMutation = useMutation({
-    mutationFn: async (id: number) => apiRequest(`/api/tender-documents/${id}/generate`, {
-      method: "POST", headers: { "Content-Type": "application/json" }
-    }),
+    mutationFn: async (id: number) => {
+      const res = await apiRequest("POST", `/api/tender-documents/${id}/generate`);
+      return res.json() as Promise<TenderDocument>;
+    },
     onSuccess: (data) => {
       toast({ title: "Dokumen berhasil di-generate!" });
       queryClient.invalidateQueries({ queryKey: ["/api/tender-documents"] });
-      setSelectedDoc(data as TenderDocument);
+      setSelectedDoc(data);
       setShowViewDialog(true);
     },
     onError: () => toast({ title: "Gagal generate dokumen", variant: "destructive" }),

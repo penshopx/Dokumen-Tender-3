@@ -52,11 +52,7 @@ export function ConsultationModal({
   });
 
   const mutation = useMutation({
-    mutationFn: async () => apiRequest("/api/consultations", {
-      method: "POST",
-      body: JSON.stringify({ serviceType, ...form }),
-      headers: { "Content-Type": "application/json" },
-    }),
+    mutationFn: async () => apiRequest("POST", "/api/consultations", { serviceType, ...form }),
     onSuccess: () => {
       setSubmitted(true);
       toast({ title: "Permintaan konsultasi terkirim!", description: "Tim kami akan menghubungi Anda dalam 1x24 jam" });

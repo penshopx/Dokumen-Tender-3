@@ -869,7 +869,10 @@ export default function DocGeneratorPage() {
 
   // Backend: save generated doc mutation
   const saveDocMutation = useMutation({
-    mutationFn: async (payload: any) => apiRequest("/api/generated-docs", { method: "POST", body: JSON.stringify(payload), headers: { "Content-Type": "application/json" } }),
+    mutationFn: async (payload: any) => {
+      const res = await apiRequest("POST", "/api/generated-docs", payload);
+      return res.json();
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/generated-docs"] });
       toast({ title: "Dokumen disimpan ke akun Anda" });
@@ -878,7 +881,7 @@ export default function DocGeneratorPage() {
 
   // Backend: delete saved doc
   const deleteDocMutation = useMutation({
-    mutationFn: async (id: number) => apiRequest(`/api/generated-docs/${id}`, { method: "DELETE" }),
+    mutationFn: async (id: number) => apiRequest("DELETE", `/api/generated-docs/${id}`),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["/api/generated-docs"] }),
   });
 
