@@ -60,7 +60,7 @@ import { Link, useLocation } from "wouter";
 import type { Opportunity, Product, UserProfile, Project, TenderDocument } from "@shared/schema";
 
 const moduleLinks: Record<string, string> = {
-  "Legalitas": "/tender-generator",
+  "Legalitas": "/legalitas",
   "Perizinan": "/oss-rba",
   "SBU": "/sbu",
   "SKK": "/skk",
@@ -75,7 +75,7 @@ const moduleLinks: Record<string, string> = {
 };
 
 const coreServices = [
-  { icon: Building2, label: "Legalitas Usaha", description: "PT, CV, NIB, NPWP", color: "bg-slate-600", link: "/tender-generator" },
+  { icon: Building2, label: "Legalitas Usaha", description: "PT, CV, NIB, NPWP", color: "bg-slate-600", link: "/legalitas" },
   { icon: ShieldCheck, label: "Perizinan & OSS-RBA", description: "SIUJK, IUJK, NIB, OSS", color: "bg-blue-600", link: "/oss-rba" },
   { icon: Award, label: "Sertifikasi SBU", description: "SBU Kontraktor & Konsultan", color: "bg-amber-500", link: "/sbu" },
   { icon: GraduationCap, label: "Sertifikasi SKK", description: "SKA & SKT Tenaga Ahli", color: "bg-purple-600", link: "/skk" },
