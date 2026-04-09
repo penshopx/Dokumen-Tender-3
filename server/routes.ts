@@ -706,6 +706,372 @@ export async function registerRoutes(
     }
   });
 
+  // ─── CONSULTATIONS ──────────────────────────────────────────────────────────
+
+  // Submit consultation request (public – works with or without login)
+  app.post("/api/consultations", async (req: any, res) => {
+    try {
+      const { serviceType, name, email, phone, companyName, message } = req.body;
+      if (!serviceType || !name || !email || !message) {
+        return res.status(400).json({ message: "serviceType, name, email, dan message wajib diisi" });
+      }
+      const validServices = ["legalitas", "perizinan", "sbu", "skk", "iso-smk3", "tender", "proyek", "umum"];
+      if (!validServices.includes(serviceType)) {
+        return res.status(400).json({ message: "serviceType tidak valid" });
+      }
+      const userId = req.user?.claims?.sub || null;
+      const c = await storage.createConsultation({ serviceType, name, email, phone: phone || null, companyName: companyName || null, message, userId, status: "pending", adminNotes: null });
+      res.status(201).json(c);
+    } catch (err) {
+      res.status(500).json({ message: "Gagal menyimpan permintaan konsultasi" });
+    }
+  });
+
+  // Get current user's consultations
+  app.get("/api/consultations/mine", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const list = await storage.getConsultationsByUser(userId);
+      res.json(list);
+    } catch (err) {
+      res.status(500).json({ message: "Gagal memuat konsultasi" });
+    }
+  });
+
+  // Get all consultations (admin)
+  app.get("/api/consultations", isAuthenticated, async (req: any, res) => {
+    try {
+      const { serviceType } = req.query;
+      const list = serviceType ? await storage.getConsultationsByService(serviceType as string) : await storage.getConsultations();
+      res.json(list);
+    } catch (err) {
+      res.status(500).json({ message: "Gagal memuat konsultasi" });
+    }
+  });
+
+  // Update consultation status
+  app.patch("/api/consultations/:id/status", isAuthenticated, async (req: any, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const { status, adminNotes } = req.body;
+      const validStatuses = ["pending", "contacted", "in_progress", "completed", "cancelled"];
+      if (!validStatuses.includes(status)) return res.status(400).json({ message: "Status tidak valid" });
+      const updated = await storage.updateConsultationStatus(id, status, adminNotes);
+      if (!updated) return res.status(404).json({ message: "Konsultasi tidak ditemukan" });
+      res.json(updated);
+    } catch (err) {
+      res.status(500).json({ message: "Gagal update status konsultasi" });
+    }
+  });
+
+  // ─── GENERATED DOCUMENTS ────────────────────────────────────────────────────
+
+  app.get("/api/generated-docs", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const docs = await storage.getGeneratedDocumentsByUser(userId);
+      res.json(docs);
+    } catch (err) {
+      res.status(500).json({ message: "Gagal memuat dokumen" });
+    }
+  });
+
+  app.get("/api/generated-docs/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const doc = await storage.getGeneratedDocument(parseInt(req.params.id));
+      if (!doc) return res.status(404).json({ message: "Dokumen tidak ditemukan" });
+      res.json(doc);
+    } catch (err) {
+      res.status(500).json({ message: "Gagal memuat dokumen" });
+    }
+  });
+
+  app.post("/api/generated-docs", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { templateId, templateName, kategori, formData, generatedContent } = req.body;
+      if (!templateId || !templateName || !kategori || !generatedContent) {
+        return res.status(400).json({ message: "templateId, templateName, kategori, dan generatedContent wajib diisi" });
+      }
+      const doc = await storage.createGeneratedDocument({
+        userId, templateId, templateName, kategori,
+        formData: typeof formData === "string" ? formData : JSON.stringify(formData || {}),
+        generatedContent,
+      });
+      res.status(201).json(doc);
+    } catch (err) {
+      res.status(500).json({ message: "Gagal menyimpan dokumen" });
+    }
+  });
+
+  app.delete("/api/generated-docs/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const doc = await storage.getGeneratedDocument(parseInt(req.params.id));
+      if (!doc) return res.status(404).json({ message: "Dokumen tidak ditemukan" });
+      if (doc.userId !== userId) return res.status(403).json({ message: "Tidak diizinkan" });
+      await storage.deleteGeneratedDocument(doc.id);
+      res.json({ success: true });
+    } catch (err) {
+      res.status(500).json({ message: "Gagal menghapus dokumen" });
+    }
+  });
+
+  // ─── NOTIFICATIONS ───────────────────────────────────────────────────────────
+
+  app.get("/api/notifications", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const list = await storage.getNotificationsByUser(userId);
+      res.json(list);
+    } catch (err) {
+      res.status(500).json({ message: "Gagal memuat notifikasi" });
+    }
+  });
+
+  app.get("/api/notifications/unread-count", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const count = await storage.getUnreadCount(userId);
+      res.json({ count });
+    } catch (err) {
+      res.status(500).json({ message: "Gagal memuat jumlah notifikasi" });
+    }
+  });
+
+  app.post("/api/notifications", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { title, message, type, link } = req.body;
+      if (!title || !message) return res.status(400).json({ message: "title dan message wajib diisi" });
+      const n = await storage.createNotification({ userId, title, message, type: type || "info", isRead: false, link: link || null });
+      res.status(201).json(n);
+    } catch (err) {
+      res.status(500).json({ message: "Gagal membuat notifikasi" });
+    }
+  });
+
+  app.patch("/api/notifications/:id/read", isAuthenticated, async (req: any, res) => {
+    try {
+      const updated = await storage.markNotificationRead(parseInt(req.params.id));
+      if (!updated) return res.status(404).json({ message: "Notifikasi tidak ditemukan" });
+      res.json(updated);
+    } catch (err) {
+      res.status(500).json({ message: "Gagal update notifikasi" });
+    }
+  });
+
+  app.patch("/api/notifications/read-all", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      await storage.markAllNotificationsRead(userId);
+      res.json({ success: true });
+    } catch (err) {
+      res.status(500).json({ message: "Gagal update notifikasi" });
+    }
+  });
+
+  app.delete("/api/notifications/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      await storage.deleteNotification(parseInt(req.params.id));
+      res.json({ success: true });
+    } catch (err) {
+      res.status(500).json({ message: "Gagal menghapus notifikasi" });
+    }
+  });
+
+  // ─── AGENT SESSIONS & MESSAGES ──────────────────────────────────────────────
+
+  app.get("/api/agent-sessions", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const sessions = await storage.getAgentSessionsByUser(userId);
+      res.json(sessions);
+    } catch (err) {
+      res.status(500).json({ message: "Gagal memuat sesi" });
+    }
+  });
+
+  app.post("/api/agent-sessions", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { title, activeAgents } = req.body;
+      const session = await storage.createAgentSession({
+        userId, title: title || "Sesi Konsultasi Baru",
+        activeAgents: activeAgents || [],
+        status: "active",
+      });
+      res.status(201).json(session);
+    } catch (err) {
+      res.status(500).json({ message: "Gagal membuat sesi" });
+    }
+  });
+
+  app.patch("/api/agent-sessions/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const id = parseInt(req.params.id);
+      const session = await storage.getAgentSession(id);
+      if (!session) return res.status(404).json({ message: "Sesi tidak ditemukan" });
+      if (session.userId !== userId) return res.status(403).json({ message: "Tidak diizinkan" });
+      const updated = await storage.updateAgentSession(id, req.body);
+      res.json(updated);
+    } catch (err) {
+      res.status(500).json({ message: "Gagal update sesi" });
+    }
+  });
+
+  app.delete("/api/agent-sessions/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const id = parseInt(req.params.id);
+      const session = await storage.getAgentSession(id);
+      if (!session) return res.status(404).json({ message: "Sesi tidak ditemukan" });
+      if (session.userId !== userId) return res.status(403).json({ message: "Tidak diizinkan" });
+      await storage.deleteAgentSession(id);
+      res.json({ success: true });
+    } catch (err) {
+      res.status(500).json({ message: "Gagal menghapus sesi" });
+    }
+  });
+
+  app.get("/api/agent-sessions/:id/messages", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const id = parseInt(req.params.id);
+      const session = await storage.getAgentSession(id);
+      if (!session) return res.status(404).json({ message: "Sesi tidak ditemukan" });
+      if (session.userId !== userId) return res.status(403).json({ message: "Tidak diizinkan" });
+      const messages = await storage.getAgentMessages(id);
+      res.json(messages);
+    } catch (err) {
+      res.status(500).json({ message: "Gagal memuat pesan" });
+    }
+  });
+
+  app.post("/api/agent-sessions/:id/messages", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const sessionId = parseInt(req.params.id);
+      const session = await storage.getAgentSession(sessionId);
+      if (!session) return res.status(404).json({ message: "Sesi tidak ditemukan" });
+      if (session.userId !== userId) return res.status(403).json({ message: "Tidak diizinkan" });
+
+      const { role, agentId, content } = req.body;
+      if (!role || !content) return res.status(400).json({ message: "role dan content wajib diisi" });
+
+      const msg = await storage.createAgentMessage({ sessionId, role, agentId: agentId || null, content });
+
+      // Update session timestamp
+      await storage.updateAgentSession(sessionId, { updatedAt: new Date() } as any);
+
+      res.status(201).json(msg);
+    } catch (err) {
+      res.status(500).json({ message: "Gagal menyimpan pesan" });
+    }
+  });
+
+  // ─── DOCUMENT VERIFICATIONS ──────────────────────────────────────────────────
+
+  app.get("/api/verifications", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const list = await storage.getVerificationsByUser(userId);
+      res.json(list);
+    } catch (err) {
+      res.status(500).json({ message: "Gagal memuat verifikasi" });
+    }
+  });
+
+  app.post("/api/verifications", async (req: any, res) => {
+    try {
+      const { documentType, documentNumber, holderName, issuerName, requestNotes } = req.body;
+      if (!documentType || !documentNumber || !holderName) {
+        return res.status(400).json({ message: "documentType, documentNumber, dan holderName wajib diisi" });
+      }
+      const validTypes = ["sbu", "skk", "nib", "npwp", "kontrak", "lainnya"];
+      if (!validTypes.includes(documentType)) {
+        return res.status(400).json({ message: "documentType tidak valid" });
+      }
+      const userId = req.user?.claims?.sub || null;
+      const v = await storage.createVerification({
+        documentType, documentNumber, holderName,
+        issuerName: issuerName || null,
+        requestNotes: requestNotes || null,
+        userId,
+        status: "pending",
+        verificationResult: null,
+      });
+
+      // Auto-simulate verification after 2s (mock logic for now)
+      setTimeout(async () => {
+        const mockStatus = ["verified", "not_found", "expired"][Math.floor(Math.random() * 3)];
+        const mockResults: Record<string, string> = {
+          verified: `Dokumen ${documentType.toUpperCase()} No. ${documentNumber} VALID — terdaftar atas nama ${holderName}. Diterbitkan oleh ${issuerName || "Lembaga terkait"}.`,
+          not_found: `Dokumen ${documentType.toUpperCase()} No. ${documentNumber} TIDAK DITEMUKAN dalam database. Pastikan nomor dokumen sudah benar.`,
+          expired: `Dokumen ${documentType.toUpperCase()} No. ${documentNumber} KADALUARSA. Masa berlaku telah habis. Silakan perpanjang melalui layanan terkait.`,
+        };
+        await storage.updateVerificationStatus(v.id, mockStatus, mockResults[mockStatus]);
+      }, 3000);
+
+      res.status(201).json(v);
+    } catch (err) {
+      res.status(500).json({ message: "Gagal membuat permintaan verifikasi" });
+    }
+  });
+
+  app.get("/api/verifications/:id", async (req: any, res) => {
+    try {
+      const v = await storage.getVerification(parseInt(req.params.id));
+      if (!v) return res.status(404).json({ message: "Verifikasi tidak ditemukan" });
+      res.json(v);
+    } catch (err) {
+      res.status(500).json({ message: "Gagal memuat verifikasi" });
+    }
+  });
+
+  // ─── SAVED CALCULATIONS ──────────────────────────────────────────────────────
+
+  app.get("/api/saved-calculations", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const list = await storage.getSavedCalculationsByUser(userId);
+      res.json(list);
+    } catch (err) {
+      res.status(500).json({ message: "Gagal memuat kalkulasi" });
+    }
+  });
+
+  app.post("/api/saved-calculations", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { calcType, title, inputData, resultSummary } = req.body;
+      if (!calcType || !title || !resultSummary) {
+        return res.status(400).json({ message: "calcType, title, dan resultSummary wajib diisi" });
+      }
+      const calc = await storage.createSavedCalculation({
+        userId, calcType, title, resultSummary,
+        inputData: typeof inputData === "string" ? inputData : JSON.stringify(inputData || {}),
+      });
+      res.status(201).json(calc);
+    } catch (err) {
+      res.status(500).json({ message: "Gagal menyimpan kalkulasi" });
+    }
+  });
+
+  app.delete("/api/saved-calculations/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const calcs = await storage.getSavedCalculationsByUser(userId);
+      const calc = calcs.find(c => c.id === parseInt(req.params.id));
+      if (!calc) return res.status(404).json({ message: "Kalkulasi tidak ditemukan atau bukan milik Anda" });
+      await storage.deleteSavedCalculation(calc.id);
+      res.json({ success: true });
+    } catch (err) {
+      res.status(500).json({ message: "Gagal menghapus kalkulasi" });
+    }
+  });
+
   return httpServer;
 }
 

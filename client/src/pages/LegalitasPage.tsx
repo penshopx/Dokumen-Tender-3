@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
+import { ConsultationModal } from "@/components/ConsultationModal";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -257,8 +258,9 @@ export default function LegalitasPage() {
             <Button variant="outline" size="sm" onClick={() => setShowReg(true)} data-testid="button-reg-legalitas">
               <BookOpen className="w-4 h-4 mr-1" /> Regulasi
             </Button>
+            <ConsultationModal serviceType="legalitas" serviceLabel="Legalitas Usaha" triggerSize="sm" data-testid="button-konsultasi-legalitas" />
             <Link href="/agent-hub">
-              <Button size="sm" data-testid="button-konsultasi-legalitas">
+              <Button size="sm" variant="outline" data-testid="button-ai-legalitas">
                 <Zap className="w-4 h-4 mr-1" /> Konsultasi AI
               </Button>
             </Link>

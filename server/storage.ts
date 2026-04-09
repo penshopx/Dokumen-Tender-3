@@ -46,7 +46,28 @@ import {
   type InsertEquipment,
   equipmentRentals,
   type EquipmentRental,
-  type InsertEquipmentRental
+  type InsertEquipmentRental,
+  consultations,
+  type Consultation,
+  type InsertConsultation,
+  generatedDocuments,
+  type GeneratedDocument,
+  type InsertGeneratedDocument,
+  notifications,
+  type Notification,
+  type InsertNotification,
+  agentSessions,
+  type AgentSession,
+  type InsertAgentSession,
+  agentMessages,
+  type AgentMessage,
+  type InsertAgentMessage,
+  documentVerifications,
+  type DocumentVerification,
+  type InsertDocumentVerification,
+  savedCalculations,
+  type SavedCalculation,
+  type InsertSavedCalculation,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, asc, desc } from "drizzle-orm";
@@ -131,6 +152,51 @@ export interface IStorage {
   getRentalsByOwner(ownerId: string): Promise<EquipmentRental[]>;
   createRental(rental: InsertEquipmentRental): Promise<EquipmentRental>;
   updateRentalStatus(id: number, status: string): Promise<EquipmentRental | null>;
+
+  // Consultations
+  getConsultations(): Promise<Consultation[]>;
+  getConsultationsByUser(userId: string): Promise<Consultation[]>;
+  getConsultationsByService(serviceType: string): Promise<Consultation[]>;
+  getConsultation(id: number): Promise<Consultation | null>;
+  createConsultation(consultation: InsertConsultation): Promise<Consultation>;
+  updateConsultationStatus(id: number, status: string, adminNotes?: string): Promise<Consultation | null>;
+
+  // Generated Documents
+  getGeneratedDocumentsByUser(userId: string): Promise<GeneratedDocument[]>;
+  getGeneratedDocument(id: number): Promise<GeneratedDocument | null>;
+  createGeneratedDocument(doc: InsertGeneratedDocument): Promise<GeneratedDocument>;
+  deleteGeneratedDocument(id: number): Promise<boolean>;
+
+  // Notifications
+  getNotificationsByUser(userId: string): Promise<Notification[]>;
+  getUnreadCount(userId: string): Promise<number>;
+  createNotification(notification: InsertNotification): Promise<Notification>;
+  markNotificationRead(id: number): Promise<Notification | null>;
+  markAllNotificationsRead(userId: string): Promise<void>;
+  deleteNotification(id: number): Promise<boolean>;
+
+  // Agent Sessions
+  getAgentSessionsByUser(userId: string): Promise<AgentSession[]>;
+  getAgentSession(id: number): Promise<AgentSession | null>;
+  createAgentSession(session: InsertAgentSession): Promise<AgentSession>;
+  updateAgentSession(id: number, data: Partial<InsertAgentSession>): Promise<AgentSession | null>;
+  deleteAgentSession(id: number): Promise<boolean>;
+
+  // Agent Messages
+  getAgentMessages(sessionId: number): Promise<AgentMessage[]>;
+  createAgentMessage(message: InsertAgentMessage): Promise<AgentMessage>;
+  clearAgentMessages(sessionId: number): Promise<void>;
+
+  // Document Verifications
+  getVerificationsByUser(userId: string): Promise<DocumentVerification[]>;
+  getVerification(id: number): Promise<DocumentVerification | null>;
+  createVerification(verification: InsertDocumentVerification): Promise<DocumentVerification>;
+  updateVerificationStatus(id: number, status: string, result?: string): Promise<DocumentVerification | null>;
+
+  // Saved Calculations
+  getSavedCalculationsByUser(userId: string): Promise<SavedCalculation[]>;
+  createSavedCalculation(calc: InsertSavedCalculation): Promise<SavedCalculation>;
+  deleteSavedCalculation(id: number): Promise<boolean>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -519,6 +585,174 @@ export class DatabaseStorage implements IStorage {
       .where(eq(equipmentRentals.id, id))
       .returning();
     return updated || null;
+  }
+
+  // ─── Consultations ───────────────────────────────────────────────────────
+
+  async getConsultations(): Promise<Consultation[]> {
+    return await db.select().from(consultations).orderBy(desc(consultations.createdAt));
+  }
+
+  async getConsultationsByUser(userId: string): Promise<Consultation[]> {
+    return await db.select().from(consultations).where(eq(consultations.userId, userId)).orderBy(desc(consultations.createdAt));
+  }
+
+  async getConsultationsByService(serviceType: string): Promise<Consultation[]> {
+    return await db.select().from(consultations).where(eq(consultations.serviceType, serviceType)).orderBy(desc(consultations.createdAt));
+  }
+
+  async getConsultation(id: number): Promise<Consultation | null> {
+    const [c] = await db.select().from(consultations).where(eq(consultations.id, id));
+    return c || null;
+  }
+
+  async createConsultation(consultation: InsertConsultation): Promise<Consultation> {
+    const [newC] = await db.insert(consultations).values(consultation).returning();
+    return newC;
+  }
+
+  async updateConsultationStatus(id: number, status: string, adminNotes?: string): Promise<Consultation | null> {
+    const [updated] = await db
+      .update(consultations)
+      .set({ status, ...(adminNotes !== undefined ? { adminNotes } : {}), updatedAt: new Date() })
+      .where(eq(consultations.id, id))
+      .returning();
+    return updated || null;
+  }
+
+  // ─── Generated Documents ─────────────────────────────────────────────────
+
+  async getGeneratedDocumentsByUser(userId: string): Promise<GeneratedDocument[]> {
+    return await db.select().from(generatedDocuments).where(eq(generatedDocuments.userId, userId)).orderBy(desc(generatedDocuments.createdAt));
+  }
+
+  async getGeneratedDocument(id: number): Promise<GeneratedDocument | null> {
+    const [doc] = await db.select().from(generatedDocuments).where(eq(generatedDocuments.id, id));
+    return doc || null;
+  }
+
+  async createGeneratedDocument(doc: InsertGeneratedDocument): Promise<GeneratedDocument> {
+    const [newDoc] = await db.insert(generatedDocuments).values(doc).returning();
+    return newDoc;
+  }
+
+  async deleteGeneratedDocument(id: number): Promise<boolean> {
+    const result = await db.delete(generatedDocuments).where(eq(generatedDocuments.id, id));
+    return true;
+  }
+
+  // ─── Notifications ───────────────────────────────────────────────────────
+
+  async getNotificationsByUser(userId: string): Promise<Notification[]> {
+    return await db.select().from(notifications).where(eq(notifications.userId, userId)).orderBy(desc(notifications.createdAt));
+  }
+
+  async getUnreadCount(userId: string): Promise<number> {
+    const rows = await db.select().from(notifications)
+      .where(eq(notifications.userId, userId));
+    return rows.filter(n => !n.isRead).length;
+  }
+
+  async createNotification(notification: InsertNotification): Promise<Notification> {
+    const [newN] = await db.insert(notifications).values(notification).returning();
+    return newN;
+  }
+
+  async markNotificationRead(id: number): Promise<Notification | null> {
+    const [updated] = await db.update(notifications).set({ isRead: true }).where(eq(notifications.id, id)).returning();
+    return updated || null;
+  }
+
+  async markAllNotificationsRead(userId: string): Promise<void> {
+    await db.update(notifications).set({ isRead: true }).where(eq(notifications.userId, userId));
+  }
+
+  async deleteNotification(id: number): Promise<boolean> {
+    await db.delete(notifications).where(eq(notifications.id, id));
+    return true;
+  }
+
+  // ─── Agent Sessions ──────────────────────────────────────────────────────
+
+  async getAgentSessionsByUser(userId: string): Promise<AgentSession[]> {
+    return await db.select().from(agentSessions).where(eq(agentSessions.userId, userId)).orderBy(desc(agentSessions.updatedAt));
+  }
+
+  async getAgentSession(id: number): Promise<AgentSession | null> {
+    const [s] = await db.select().from(agentSessions).where(eq(agentSessions.id, id));
+    return s || null;
+  }
+
+  async createAgentSession(session: InsertAgentSession): Promise<AgentSession> {
+    const [newS] = await db.insert(agentSessions).values(session).returning();
+    return newS;
+  }
+
+  async updateAgentSession(id: number, data: Partial<InsertAgentSession>): Promise<AgentSession | null> {
+    const [updated] = await db.update(agentSessions).set({ ...data, updatedAt: new Date() }).where(eq(agentSessions.id, id)).returning();
+    return updated || null;
+  }
+
+  async deleteAgentSession(id: number): Promise<boolean> {
+    await db.delete(agentMessages).where(eq(agentMessages.sessionId, id));
+    await db.delete(agentSessions).where(eq(agentSessions.id, id));
+    return true;
+  }
+
+  // ─── Agent Messages ──────────────────────────────────────────────────────
+
+  async getAgentMessages(sessionId: number): Promise<AgentMessage[]> {
+    return await db.select().from(agentMessages).where(eq(agentMessages.sessionId, sessionId)).orderBy(asc(agentMessages.createdAt));
+  }
+
+  async createAgentMessage(message: InsertAgentMessage): Promise<AgentMessage> {
+    const [newM] = await db.insert(agentMessages).values(message).returning();
+    return newM;
+  }
+
+  async clearAgentMessages(sessionId: number): Promise<void> {
+    await db.delete(agentMessages).where(eq(agentMessages.sessionId, sessionId));
+  }
+
+  // ─── Document Verifications ──────────────────────────────────────────────
+
+  async getVerificationsByUser(userId: string): Promise<DocumentVerification[]> {
+    return await db.select().from(documentVerifications).where(eq(documentVerifications.userId, userId)).orderBy(desc(documentVerifications.createdAt));
+  }
+
+  async getVerification(id: number): Promise<DocumentVerification | null> {
+    const [v] = await db.select().from(documentVerifications).where(eq(documentVerifications.id, id));
+    return v || null;
+  }
+
+  async createVerification(verification: InsertDocumentVerification): Promise<DocumentVerification> {
+    const [newV] = await db.insert(documentVerifications).values(verification).returning();
+    return newV;
+  }
+
+  async updateVerificationStatus(id: number, status: string, result?: string): Promise<DocumentVerification | null> {
+    const [updated] = await db
+      .update(documentVerifications)
+      .set({ status, ...(result !== undefined ? { verificationResult: result } : {}), verifiedAt: new Date() })
+      .where(eq(documentVerifications.id, id))
+      .returning();
+    return updated || null;
+  }
+
+  // ─── Saved Calculations ──────────────────────────────────────────────────
+
+  async getSavedCalculationsByUser(userId: string): Promise<SavedCalculation[]> {
+    return await db.select().from(savedCalculations).where(eq(savedCalculations.userId, userId)).orderBy(desc(savedCalculations.createdAt));
+  }
+
+  async createSavedCalculation(calc: InsertSavedCalculation): Promise<SavedCalculation> {
+    const [newC] = await db.insert(savedCalculations).values(calc).returning();
+    return newC;
+  }
+
+  async deleteSavedCalculation(id: number): Promise<boolean> {
+    await db.delete(savedCalculations).where(eq(savedCalculations.id, id));
+    return true;
   }
 }
 

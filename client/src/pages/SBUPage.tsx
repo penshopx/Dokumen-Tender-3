@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
+import { ConsultationModal } from "@/components/ConsultationModal";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -439,8 +440,9 @@ export default function SBUPage() {
             <Button variant="outline" size="sm" onClick={() => { setShowRegulasi(true); setSelectedReg(0); }} data-testid="button-regulasi-pp28">
               <BookOpen className="w-4 h-4 mr-1" /> PP 28/2025
             </Button>
+            <ConsultationModal serviceType="sbu" serviceLabel="Sertifikasi SBU" triggerSize="sm" data-testid="button-konsultasi-sbu" />
             <Link href="/agent-hub">
-              <Button size="sm" data-testid="button-konsultasi-sbu">
+              <Button size="sm" variant="outline" data-testid="button-ai-sbu">
                 <Zap className="w-4 h-4 mr-1" /> Konsultasi AI
               </Button>
             </Link>

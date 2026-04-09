@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
+import { ConsultationModal } from "@/components/ConsultationModal";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -282,9 +283,10 @@ export default function OSSRBAPage() {
             <span className="font-bold text-slate-800">OSS-RBA</span>
             <Badge variant="secondary" className="text-xs">PP 28/2025</Badge>
           </div>
-          <div className="ml-auto">
+          <div className="ml-auto flex gap-2">
+            <ConsultationModal serviceType="perizinan" serviceLabel="OSS-RBA & Perizinan" triggerSize="sm" data-testid="button-konsultasi-oss" />
             <Link href="/agent-hub">
-              <Button size="sm" data-testid="button-konsultasi-oss">
+              <Button size="sm" variant="outline" data-testid="button-ai-oss">
                 <Zap className="w-4 h-4 mr-1" /> Konsultasi AI
               </Button>
             </Link>

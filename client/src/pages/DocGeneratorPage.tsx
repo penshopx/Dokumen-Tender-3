@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -7,13 +8,15 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/use-auth";
 import { Link } from "wouter";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import {
   ArrowLeft, FileText, Download, Copy, CheckCircle2, RefreshCw,
   Eye, Zap, BookOpen, FolderOpen, ChevronRight, Printer, Star,
   PenLine, FileBadge, Gavel, ScrollText, Shield, Clock, Users,
   CheckCheck, Search, LayoutTemplate, Sparkles, History,
-  ArrowRight
+  ArrowRight, Save, Trash2, CloudDownload
 } from "lucide-react";
 
 // ─── Tipe & Helper ────────────────────────────────────────────────────────
@@ -848,6 +851,7 @@ type GenHistory = { id: string; nama: string; waktu: string; content: string };
 
 export default function DocGeneratorPage() {
   const { toast } = useToast();
+  const { user } = useAuth();
   const [filterTab, setFilterTab] = useState("semua");
   const [selectedTemplate, setSelectedTemplate] = useState<Template | null>(null);
   const [formData, setFormData] = useState<Record<string, string>>({});
@@ -856,6 +860,27 @@ export default function DocGeneratorPage() {
   const [history, setHistory] = useState<GenHistory[]>([]);
   const [showHistory, setShowHistory] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  // Backend: load saved docs when authenticated
+  const { data: savedDocs = [], refetch: refetchSaved } = useQuery<any[]>({
+    queryKey: ["/api/generated-docs"],
+    enabled: !!user,
+  });
+
+  // Backend: save generated doc mutation
+  const saveDocMutation = useMutation({
+    mutationFn: async (payload: any) => apiRequest("/api/generated-docs", { method: "POST", body: JSON.stringify(payload), headers: { "Content-Type": "application/json" } }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/generated-docs"] });
+      toast({ title: "Dokumen disimpan ke akun Anda" });
+    },
+  });
+
+  // Backend: delete saved doc
+  const deleteDocMutation = useMutation({
+    mutationFn: async (id: number) => apiRequest(`/api/generated-docs/${id}`, { method: "DELETE" }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["/api/generated-docs"] }),
+  });
 
   const filtered = useMemo(() => templates.filter(t => {
     const matchTab = filterTab === "semua" || t.kategori === filterTab;
@@ -878,6 +903,16 @@ export default function DocGeneratorPage() {
     const entry: GenHistory = { id: Date.now().toString(), nama: selectedTemplate.nama, waktu: today(), content };
     setHistory(prev => [entry, ...prev.slice(0, 9)]);
     toast({ title: "Dokumen berhasil digenerate!" });
+    // Auto-save to backend if authenticated
+    if (user) {
+      saveDocMutation.mutate({
+        templateId: selectedTemplate.id,
+        templateName: selectedTemplate.nama,
+        kategori: selectedTemplate.kategori,
+        formData: JSON.stringify(formData),
+        generatedContent: content,
+      });
+    }
   }
 
   function copyDoc() {
@@ -1007,24 +1042,68 @@ export default function DocGeneratorPage() {
             </div>
 
             {/* History Panel */}
-            {showHistory && history.length > 0 && (
+            {showHistory && (
               <Card>
-                <CardHeader className="pb-2"><CardTitle className="text-sm flex items-center gap-2"><History className="w-4 h-4 text-violet-600" /> Riwayat Generate Terakhir</CardTitle></CardHeader>
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-sm flex items-center gap-2">
+                    <History className="w-4 h-4 text-violet-600" />
+                    {user ? "Dokumen Tersimpan di Akun" : "Riwayat Sesi Ini"}
+                    {user && savedDocs.length > 0 && <Badge variant="secondary">{savedDocs.length}</Badge>}
+                  </CardTitle>
+                </CardHeader>
                 <CardContent>
-                  <div className="space-y-2">
-                    {history.map(h => (
-                      <div key={h.id} className="flex items-center gap-3 p-2.5 rounded-xl border hover:bg-slate-50 cursor-pointer" onClick={() => { setGeneratedDoc(h.content); const t = templates.find(x => x.nama === h.nama); if (t) setSelectedTemplate(t); }} data-testid={`history-item-${h.id}`}>
-                        <FileText className="w-4 h-4 text-muted-foreground" />
-                        <div className="flex-1">
-                          <div className="text-sm font-semibold">{h.nama}</div>
-                          <div className="text-[10px] text-muted-foreground">{h.waktu}</div>
-                        </div>
-                        <Button variant="ghost" size="sm" className="text-xs h-7" onClick={e => { e.stopPropagation(); navigator.clipboard.writeText(h.content); toast({ title: "Disalin!" }); }}>
-                          <Copy className="w-3.5 h-3.5" />
-                        </Button>
+                  {user ? (
+                    savedDocs.length > 0 ? (
+                      <div className="space-y-2">
+                        {savedDocs.map((h: any) => (
+                          <div key={h.id} className="flex items-center gap-3 p-2.5 rounded-xl border hover:bg-slate-50 group" data-testid={`saved-doc-${h.id}`}>
+                            <FileText className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+                            <div className="flex-1 min-w-0 cursor-pointer" onClick={() => { setGeneratedDoc(h.generatedContent); const t = templates.find(x => x.id === h.templateId); if (t) setSelectedTemplate(t); }}>
+                              <div className="text-sm font-semibold truncate">{h.templateName}</div>
+                              <div className="text-[10px] text-muted-foreground">{new Date(h.createdAt).toLocaleDateString("id-ID")}</div>
+                            </div>
+                            <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                              <Button variant="ghost" size="sm" className="h-7 w-7 p-0" onClick={() => { navigator.clipboard.writeText(h.generatedContent); toast({ title: "Disalin!" }); }}>
+                                <Copy className="w-3 h-3" />
+                              </Button>
+                              <Button variant="ghost" size="sm" className="h-7 w-7 p-0 text-red-500 hover:text-red-700" onClick={() => deleteDocMutation.mutate(h.id)} data-testid={`delete-doc-${h.id}`}>
+                                <Trash2 className="w-3 h-3" />
+                              </Button>
+                            </div>
+                          </div>
+                        ))}
                       </div>
-                    ))}
-                  </div>
+                    ) : (
+                      <div className="text-center py-6 text-muted-foreground text-sm">
+                        <CloudDownload className="w-8 h-8 mx-auto mb-2 opacity-30" />
+                        <p>Belum ada dokumen tersimpan</p>
+                        <p className="text-xs">Generate dokumen untuk menyimpannya secara otomatis</p>
+                      </div>
+                    )
+                  ) : (
+                    history.length > 0 ? (
+                      <div className="space-y-2">
+                        {history.map(h => (
+                          <div key={h.id} className="flex items-center gap-3 p-2.5 rounded-xl border hover:bg-slate-50 cursor-pointer" onClick={() => { setGeneratedDoc(h.content); const t = templates.find(x => x.nama === h.nama); if (t) setSelectedTemplate(t); }} data-testid={`history-item-${h.id}`}>
+                            <FileText className="w-4 h-4 text-muted-foreground" />
+                            <div className="flex-1">
+                              <div className="text-sm font-semibold">{h.nama}</div>
+                              <div className="text-[10px] text-muted-foreground">{h.waktu}</div>
+                            </div>
+                            <Button variant="ghost" size="sm" className="text-xs h-7" onClick={e => { e.stopPropagation(); navigator.clipboard.writeText(h.content); toast({ title: "Disalin!" }); }}>
+                              <Copy className="w-3.5 h-3.5" />
+                            </Button>
+                          </div>
+                        ))}
+                        <p className="text-xs text-center text-muted-foreground pt-1">Login untuk menyimpan dokumen secara permanen</p>
+                      </div>
+                    ) : (
+                      <div className="text-center py-6 text-muted-foreground text-sm">
+                        <History className="w-8 h-8 mx-auto mb-2 opacity-30" />
+                        <p>Belum ada riwayat di sesi ini</p>
+                      </div>
+                    )
+                  )}
                 </CardContent>
               </Card>
             )}

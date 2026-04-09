@@ -307,3 +307,118 @@ export const equipmentRentals = pgTable("equipment_rentals", {
 export const insertEquipmentRentalSchema = createInsertSchema(equipmentRentals).omit({ id: true, createdAt: true });
 export type InsertEquipmentRental = z.infer<typeof insertEquipmentRentalSchema>;
 export type EquipmentRental = typeof equipmentRentals.$inferSelect;
+
+// ─── Consultations ─────────────────────────────────────────────────────────
+export const consultations = pgTable("consultations", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id"),
+  serviceType: text("service_type").notNull(), // legalitas | perizinan | sbu | skk | iso-smk3 | tender | proyek
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  phone: text("phone"),
+  companyName: text("company_name"),
+  message: text("message").notNull(),
+  status: text("status").default("pending"), // pending | contacted | in_progress | completed | cancelled
+  adminNotes: text("admin_notes"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertConsultationSchema = createInsertSchema(consultations).omit({ id: true, createdAt: true, updatedAt: true });
+export type InsertConsultation = z.infer<typeof insertConsultationSchema>;
+export type Consultation = typeof consultations.$inferSelect;
+
+// ─── Generated Documents ───────────────────────────────────────────────────
+export const generatedDocuments = pgTable("generated_documents", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull(),
+  templateId: text("template_id").notNull(),
+  templateName: text("template_name").notNull(),
+  kategori: text("kategori").notNull(), // tender | proyek | umum
+  formData: text("form_data").notNull(), // JSON string
+  generatedContent: text("generated_content").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertGeneratedDocumentSchema = createInsertSchema(generatedDocuments).omit({ id: true, createdAt: true });
+export type InsertGeneratedDocument = z.infer<typeof insertGeneratedDocumentSchema>;
+export type GeneratedDocument = typeof generatedDocuments.$inferSelect;
+
+// ─── Notifications ─────────────────────────────────────────────────────────
+export const notifications = pgTable("notifications", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull(),
+  title: text("title").notNull(),
+  message: text("message").notNull(),
+  type: text("type").default("info"), // info | warning | success | error
+  isRead: boolean("is_read").default(false),
+  link: text("link"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertNotificationSchema = createInsertSchema(notifications).omit({ id: true, createdAt: true });
+export type InsertNotification = z.infer<typeof insertNotificationSchema>;
+export type Notification = typeof notifications.$inferSelect;
+
+// ─── Agent Chat Sessions ───────────────────────────────────────────────────
+export const agentSessions = pgTable("agent_sessions", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull(),
+  title: text("title").notNull(),
+  activeAgents: text("active_agents").array(),
+  status: text("status").default("active"), // active | archived
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertAgentSessionSchema = createInsertSchema(agentSessions).omit({ id: true, createdAt: true, updatedAt: true });
+export type InsertAgentSession = z.infer<typeof insertAgentSessionSchema>;
+export type AgentSession = typeof agentSessions.$inferSelect;
+
+// ─── Agent Chat Messages ───────────────────────────────────────────────────
+export const agentMessages = pgTable("agent_messages", {
+  id: serial("id").primaryKey(),
+  sessionId: integer("session_id").notNull(),
+  role: text("role").notNull(), // user | orchestrator | agent
+  agentId: text("agent_id"),
+  content: text("content").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertAgentMessageSchema = createInsertSchema(agentMessages).omit({ id: true, createdAt: true });
+export type InsertAgentMessage = z.infer<typeof insertAgentMessageSchema>;
+export type AgentMessage = typeof agentMessages.$inferSelect;
+
+// ─── Document Verifications ────────────────────────────────────────────────
+export const documentVerifications = pgTable("document_verifications", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id"),
+  documentType: text("document_type").notNull(), // sbu | skk | nib | npwp | kontrak | lainnya
+  documentNumber: text("document_number").notNull(),
+  issuerName: text("issuer_name"),
+  holderName: text("holder_name").notNull(),
+  requestNotes: text("request_notes"),
+  status: text("status").default("pending"), // pending | verified | not_found | expired | invalid
+  verificationResult: text("verification_result"),
+  verifiedAt: timestamp("verified_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertDocumentVerificationSchema = createInsertSchema(documentVerifications).omit({ id: true, createdAt: true, verifiedAt: true });
+export type InsertDocumentVerification = z.infer<typeof insertDocumentVerificationSchema>;
+export type DocumentVerification = typeof documentVerifications.$inferSelect;
+
+// ─── Saved Calculations (Mini Apps) ───────────────────────────────────────
+export const savedCalculations = pgTable("saved_calculations", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull(),
+  calcType: text("calc_type").notNull(), // jaminan | denda | hps | ahsp | boq | termin | punchlist | threshold
+  title: text("title").notNull(),
+  inputData: text("input_data").notNull(), // JSON string
+  resultSummary: text("result_summary").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertSavedCalculationSchema = createInsertSchema(savedCalculations).omit({ id: true, createdAt: true });
+export type InsertSavedCalculation = z.infer<typeof insertSavedCalculationSchema>;
+export type SavedCalculation = typeof savedCalculations.$inferSelect;

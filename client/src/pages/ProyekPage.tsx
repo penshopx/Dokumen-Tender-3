@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ConsultationModal } from "@/components/ConsultationModal";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -393,8 +394,9 @@ export default function ProyekPage() {
             <Button variant="outline" size="sm" onClick={() => { setShowRegDetail(true); setSelectedReg(0); }} data-testid="button-reg-proyek">
               <BookOpen className="w-4 h-4 mr-1" /> Regulasi
             </Button>
+            <ConsultationModal serviceType="proyek" serviceLabel="Dokumen Proyek" triggerSize="sm" data-testid="button-konsultasi-proyek" />
             <Link href="/agent-hub">
-              <Button size="sm" data-testid="button-konsultasi-proyek">
+              <Button size="sm" variant="outline" data-testid="button-ai-proyek">
                 <Zap className="w-4 h-4 mr-1" /> Konsultasi AI
               </Button>
             </Link>
