@@ -765,19 +765,39 @@ Apakah ada ketentuan spesifik dari Perpres lama yang ingin dicek apakah masih be
         },
         {
           trigger: ["permen pupr 8/2022", "permen pupr no 8", "sbu permen pupr 8"],
-          response: `Perlu diinformasikan bahwa **Permen PUPR No. 8/2022** tentang SBU sudah digantikan oleh **Permen PU No. 6 Tahun 2025**. Regulasi inilah yang sekarang menjadi acuan untuk seluruh proses pengajuan, verifikasi, dan penerbitan SBU di LPJK.
+          response: `Perlu diinformasikan bahwa **Permen PUPR No. 8/2022** tentang SBU sudah digantikan oleh **Permen PU No. 6 Tahun 2025**. Regulasi inilah yang sekarang menjadi acuan untuk proses sertifikasi, klasifikasi, dan penerbitan SBU oleh LSBU — yang dilisensi LPJK dan diakreditasi KAN.
 
-Jika ada dokumen atau proses yang masih mengacu ke Permen PUPR 8/2022, sebaiknya segera disesuaikan karena persyaratannya ada yang berubah.
+Jika ada dokumen atau proses yang masih mengacu ke Permen PUPR 8/2022, sebaiknya segera disesuaikan karena beberapa persyaratan teknis berubah.
 
 Ada hal spesifik terkait SBU yang ingin ditanyakan lebih lanjut?`
         },
         {
+          trigger: ["sbu dari lpjk", "lpjk terbitkan sbu", "lpjk keluarkan sbu", "sbu dikeluarkan lpjk", "diterbitkan lpjk"],
+          response: `Perlu saya luruskan dengan hormat — **LPJK tidak langsung menerbitkan SBU**.
+
+Yang menerbitkan SBU adalah **LSBU (Lembaga Sertifikasi Badan Usaha)**. LPJK berperan sebagai **pemberi lisensi** kepada LSBU, bukan sebagai penerbit SBU-nya.
+
+Rantai kelembagaan yang benar:
+- **KAN** (Komite Akreditasi Nasional) → mengakreditasi LSBU
+- **LPJK** (di bawah Kementerian PUPR) → melisensikan LSBU
+- **Asosiasi BUJK Terakreditasi** → membentuk LSBU
+- **LSBU** → menerbitkan SBU kepada badan usaha
+
+LPJK juga mengelola portal **SIKI** sebagai sistem informasi sertifikasi, sehingga SBU terbit terintegrasi ke dalam ekosistem data LPJK — yang mungkin menimbulkan kesan bahwa LPJK-lah yang menerbitkan.
+
+Ada pertanyaan lain seputar SBU?`
+        },
+        {
           trigger: ["sbu dari asosiasi", "sbu dikeluarkan asosiasi", "sbu dari gapensi", "sbu dari inkindo"],
-          response: `Perlu saya klarifikasi — **SBU tidak diterbitkan oleh asosiasi**, melainkan oleh **LPJK (Lembaga Pengembangan Jasa Konstruksi)**. Peran asosiasi seperti GAPENSI, INKINDO, GAPEKSINDO, dll adalah sebagai **rekomendator** — mereka memverifikasi keanggotaan dan memberikan surat rekomendasi sebagai salah satu syarat pengajuan ke LPJK.
+          response: `Informasi ini perlu diluruskan agar tidak keliru — rantai kelembagaan SBU itu cukup spesifik.
 
-Jadi alurnya: daftar ke asosiasi → dapat rekomendasi → ajukan ke portal LPJK → verifikasi LPJK → SBU terbit.
+**SBU diterbitkan oleh LSBU** (Lembaga Sertifikasi Badan Usaha), bukan langsung oleh asosiasi dan bukan langsung oleh LPJK. LSBU ini dibentuk oleh **Asosiasi Badan Usaha yang Terakreditasi**, kemudian mendapat **lisensi dari LPJK** (di bawah Kementerian PUPR), dan **diakreditasi oleh KAN** (Komite Akreditasi Nasional).
 
-Apakah sudah terdaftar di asosiasi BUJK yang terakreditasi LPJK?`
+Jadi rantainya: **KAN** (akreditasi LSBU) → **LPJK** (lisensi LSBU) → **Asosiasi BUJK** (membentuk LSBU) → **LSBU** (menerbitkan SBU ke badan usaha).
+
+Peran badan usaha? Mendaftar ke asosiasi, lalu mengajukan ke LSBU yang terafiliasi asosiasi tersebut, dengan portal administrasi terintegrasi ke sistem SIKI LPJK.
+
+Apakah sudah terdaftar di asosiasi BUJK yang terakreditasi?`
         },
       ];
 
@@ -1101,11 +1121,26 @@ Kalau boleh tahu, Anda sedang menarget gred berapa? Saya bisa bantu jelaskan per
         },
         sbu_proses: {
           keywords: ["proses sbu", "cara daftar sbu", "pengajuan sbu", "alur sbu", "tahapan sbu", "berapa lama sbu"],
-          answer: `Proses pengajuan SBU sekarang sudah sepenuhnya digital lewat portal SIKI LPJK. Secara garis besar ada delapan tahap — mulai dari registrasi akun, input data badan usaha, upload dokumen, masukkan data SKK tenaga ahli, verifikasi dari asosiasi, review LPJK, lalu bayar PNBP, dan terakhir SBU terbit otomatis dan terintegrasi ke sistem OSS.
+          answer: `Proses pengajuan SBU melibatkan beberapa lembaga yang perlu dipahami dulu rantainya.
 
-Kalau dokumen sudah lengkap, estimasinya sekitar 14–21 hari kerja. Yang paling sering jadi kendala itu biasanya SKK tenaga ahli yang belum ada atau dokumen keuangan yang kurang lengkap.
+**Lembaga yang terlibat:**
+- **LSBU** (Lembaga Sertifikasi Badan Usaha) — yang menerbitkan SBU. LSBU dibentuk oleh Asosiasi Badan Usaha Terakreditasi, mendapat lisensi dari LPJK, dan diakreditasi oleh KAN.
+- **LPJK** — melisensikan LSBU dan mengelola portal SIKI sebagai sistem informasinya.
+- **KAN** — mengakreditasi LSBU.
 
-Tim kami bisa membantu dari awal sampai SBU terbit. Mau saya cek dulu kondisi dokumen yang sudah Anda siapkan?`,
+**Alur pengajuan (8 tahap):**
+1. Daftar ke Asosiasi BUJK terakreditasi
+2. Registrasi akun di portal SIKI LPJK
+3. Input data badan usaha dan upload dokumen
+4. Masukkan data SKK tenaga ahli (PJT/PJB)
+5. Verifikasi oleh asosiasi
+6. Proses sertifikasi di LSBU
+7. Bayar PNBP
+8. SBU terbit dan terintegrasi ke sistem OSS
+
+Kalau dokumen sudah lengkap, estimasinya **14–21 hari kerja**. Yang paling sering jadi kendala: SKK tenaga ahli belum ada atau dokumen keuangan kurang.
+
+Mau saya cek dulu kondisi dokumen yang sudah disiapkan?`,
         },
         sbu_dokumen: {
           keywords: ["dokumen sbu", "syarat sbu", "persyaratan sbu", "upload sbu"],
@@ -1121,15 +1156,27 @@ Ada bagian tertentu yang ingin Anda diskusikan lebih lanjut?`,
         },
         skk_info: {
           keywords: ["skk", "ska", "skt", "sertifikat kompetensi", "tenaga ahli", "tenaga terampil"],
-          answer: `SKK atau Sertifikat Kompetensi Kerja adalah sertifikasi yang wajib dimiliki setiap tenaga kerja konstruksi sesuai UU Jasa Konstruksi. Penting untuk diketahui: istilah SKA (Sertifikat Keahlian) dan SKT (Sertifikat Keterampilan) sudah tidak berlaku lagi — sejak SK Dirjen Bina Konstruksi No. 114 Tahun 2024, semua menggunakan nomenklatur SKK.
+          answer: `SKK (Sertifikat Kompetensi Kerja) adalah sertifikasi wajib setiap tenaga kerja konstruksi sesuai UU Jasa Konstruksi. Istilah SKA dan SKT sudah tidak berlaku sejak SK Dirjen Bina Konstruksi No. 114 Tahun 2024 — semuanya SKK.
 
-Ada dua kategori besar. Untuk tenaga ahli (minimal D4/S1), jenjangnya tiga: Ahli Muda (jenjang 6, butuh S1 + minimal 2 tahun pengalaman), Ahli Madya (jenjang 7, S1 + 5 tahun atau S2 + 2 tahun), dan Ahli Utama (jenjang 8, S1 + 10 tahun). Ini yang jadi syarat PJT/PJB dalam pengurusan SBU.
+**Lembaga yang terlibat dalam penerbitan SKK:**
+- **LSP** (Lembaga Sertifikasi Profesi) — yang menerbitkan SKK. LSP dibentuk oleh Asosiasi Profesi Terakreditasi, mendapat **lisensi dari BNSP**, dan **diakreditasi oleh KAN**.
+- **LPJK** — memberikan rekomendasi dan integrasi data ke sistem konstruksi nasional.
+- **BNSP** (Badan Nasional Sertifikasi Profesi) — melisensikan LSP.
+- **KAN** (Komite Akreditasi Nasional) — mengakreditasi LSP.
 
-Untuk tenaga terampil (lulusan SMK/SMA), jenjangnya 1–5 dan mencakup operator, mandor, teknisi, sampai supervisor lapangan.
+**Dua kategori SKK:**
 
-Prosesnya lewat LSP (Lembaga Sertifikasi Profesi) terakreditasi BNSP — dari daftar, submit portofolio, uji kompetensi, sampai SKK terbit biasanya 2–4 minggu. Masa berlaku SKK 3 tahun, dapat diperpanjang berbasis portofolio dan CPD.
+Untuk **tenaga ahli** (min. D4/S1):
+- Jenjang 6 — Ahli Muda (S1 + min. 2 tahun pengalaman)
+- Jenjang 7 — Ahli Madya (S1 + 5 tahun, atau S2 + 2 tahun)
+- Jenjang 8 — Ahli Utama (S1 + 10 tahun)
+Ini yang disyaratkan sebagai PJT/PJB untuk pengurusan SBU.
 
-Bidang atau jabatan kerja apa yang sedang Anda cari?`,
+Untuk **tenaga terampil** (lulusan SMK/SMA): jenjang 1–5, mencakup operator, teknisi, mandor, hingga supervisor lapangan.
+
+**Proses:** Daftar ke LSP → submit portofolio → uji kompetensi → SKK terbit. Estimasi 2–4 minggu. Masa berlaku 3 tahun, diperpanjang berbasis portofolio dan CPD.
+
+Bidang atau jabatan kerja apa yang sedang dicari?`,
         },
         legalitas: {
           keywords: ["legalitas", "pendirian pt", "buat pt", "buat cv", "nib", "npwp badan usaha", "akta notaris", "kemenkumham"],
@@ -1249,6 +1296,31 @@ Kalau mau diskusi lebih dalam soal teknis, bisa juga lewat OpenClaw Agent Hub di
 
 Ada yang ingin segera Anda konsultasikan?`,
         },
+        kelembagaan: {
+          keywords: ["lsbu", "lsp", "lpjk", "bnsp", "kan", "komite akreditasi", "lembaga sertifikasi", "siapa yang menerbitkan sbu", "siapa yang terbitkan sbu", "siapa yang terbitkan skk", "penerbit sbu", "penerbit skk", "kelembagaan sbu", "kelembagaan skk", "rantai sbu", "rantai skk"],
+          answer: `Pertanyaan yang tepat — rantai kelembagaan SBU dan SKK sering disalahpahami. Ini penjelasan yang benar:
+
+**RANTAI KELEMBAGAAN SBU:**
+| Peran | Lembaga |
+|-------|---------|
+| Penerbit SBU | **LSBU** (Lembaga Sertifikasi Badan Usaha) |
+| Pembentuk LSBU | Asosiasi Badan Usaha Terakreditasi (GAPENSI, INKINDO, dll) |
+| Pemberi Lisensi LSBU | **LPJK** (Kementerian PUPR) |
+| Pengakreditasi LSBU | **KAN** (Komite Akreditasi Nasional) |
+
+**RANTAI KELEMBAGAAN SKK:**
+| Peran | Lembaga |
+|-------|---------|
+| Penerbit SKK | **LSP** (Lembaga Sertifikasi Profesi) |
+| Pembentuk LSP | Asosiasi Profesi Terakreditasi |
+| Rekomendator | **LPJK** |
+| Pemberi Lisensi LSP | **BNSP** (Badan Nasional Sertifikasi Profesi) |
+| Pengakreditasi LSP | **KAN** (Komite Akreditasi Nasional) |
+
+Jadi KAN ada di puncak akreditasi untuk keduanya. LPJK berperan berbeda: melisensikan LSBU (untuk SBU) dan merekomendasikan ke LSP (untuk SKK). Portal SIKI LPJK tetap digunakan sebagai sistem administrasi terintegrasi.
+
+Ada yang ingin diperjelas dari rantai ini?`,
+        },
         regulasi: {
           keywords: ["regulasi", "peraturan", "pp 28", "perpres 46", "permen pu", "permen pupr", "uujk", "hukum konstruksi", "sk dirjen", "114/2024"],
           answer: `Regulasi konstruksi di Indonesia cukup dinamis, dan 2024–2025 ini ada beberapa perubahan penting yang perlu diperhatikan.
@@ -1311,17 +1383,22 @@ Platform kami punya **Kalkulator Denda** di Mini Apps — bisa menghitung secara
         },
         asosiasi: {
           keywords: ["asosiasi", "gapensi", "inkindo", "gapeksindo", "kadin", "asosiasi bujk", "daftar asosiasi", "manfaat asosiasi"],
-          answer: `Keanggotaan asosiasi BUJK (Badan Usaha Jasa Konstruksi) itu wajib untuk bisa mengurus SBU lewat LPJK. Asosiasi yang terakreditasi LPJK antara lain:
+          answer: `Keanggotaan asosiasi BUJK sangat penting — karena **LSBU yang menerbitkan SBU dibentuk oleh asosiasi-asosiasi ini**. Tanpa keanggotaan aktif, pengajuan SBU tidak bisa diproses.
 
-**Untuk Kontraktor (Pelaksana):** GAPENSI (umum sipil), GAPEKSINDO (elektrikal/mekanikal), ABGRI (bangunan gedung), APAKSINDO, dan beberapa lainnya.
+**Rantai kelembagaan yang perlu dipahami:**
+Asosiasi BUJK Terakreditasi → membentuk **LSBU** → LSBU dilisensi **LPJK** & diakreditasi **KAN** → LSBU menerbitkan SBU.
 
-**Untuk Konsultan (Perencanaan & Pengawasan):** INKINDO (konsultan nasional), ASPEKINDO, PERKINDO.
+**Asosiasi terakreditasi yang umum dikenal:**
 
-**Untuk Spesialis:** AKLINDO (listrik), ASPADIN (drainase), dan berbagai asosiasi bidang khusus.
+*Kontraktor (Pelaksana):* GAPENSI (sipil umum), GAPEKSINDO (elektrikal/mekanikal), ABGRI (bangunan gedung), APAKSINDO, dan lainnya.
 
-Proses pendaftaran ke asosiasi biasanya: isi formulir anggota, bayar iuran, dapat kartu anggota dan surat keterangan anggota yang jadi syarat pengajuan SBU ke LPJK.
+*Konsultan (Perencana & Pengawas):* INKINDO, ASPEKINDO, PERKINDO.
 
-Pilihan asosiasi berpengaruh ke subklasifikasi SBU yang bisa diambil — jadi pastikan asosiasi yang dipilih sesuai bidang usaha. Apakah sudah tahu bidang konstruksi yang akan digeluti?`
+*Spesialis:* AKLINDO (listrik), ASPADIN (drainase), dan berbagai asosiasi bidang khusus.
+
+Proses keanggotaan: isi formulir anggota, bayar iuran, dapat kartu anggota — ini jadi dasar pengajuan SBU ke LSBU yang terafiliasi asosiasi tersebut.
+
+Pilihan asosiasi berpengaruh ke subklasifikasi SBU yang bisa diambil. Bidang usahanya apa? Saya bisa bantu tentukan asosiasi yang paling sesuai.`
         },
         kbli: {
           keywords: ["kbli", "kode kbli", "kbli konstruksi", "klasifikasi usaha", "pilih kbli", "kbli 41", "kbli 42", "kbli 43"],
@@ -1344,7 +1421,7 @@ Kalau KBLI tidak sesuai dengan pekerjaan yang diikuti tender, bisa kena gugur di
           keywords: ["perpanjang sbu", "perpanjangan sbu", "sbu mau habis", "sbu kadaluarsa", "renewal sbu", "masa berlaku sbu"],
           answer: `SBU berlaku **3 tahun** dan wajib diperpanjang sebelum habis masa berlakunya. Kalau sampai kedaluwarsa, SBU otomatis tidak aktif dan perusahaan tidak bisa ikut tender.
 
-Proses perpanjangan SBU serupa dengan pengajuan baru — tetap lewat portal SIKI LPJK, butuh verifikasi asosiasi, dan bayar PNBP. Yang berbeda, perusahaan sudah punya data historis di sistem jadi prosesnya sedikit lebih cepat.
+Proses perpanjangan SBU serupa dengan pengajuan baru — tetap lewat LSBU yang terafiliasi asosiasi, dengan administrasi melalui portal SIKI LPJK. Perlu verifikasi asosiasi dan bayar PNBP. Yang berbeda, perusahaan sudah punya data historis di sistem jadi prosesnya sedikit lebih cepat.
 
 **Yang perlu disiapkan untuk perpanjangan:**
 - Dokumen perusahaan terbaru (akta perubahan jika ada, NIB, NPWP)
@@ -1406,13 +1483,13 @@ Ada fitur yang ingin dicoba atau dijelaskan lebih detail?`
 PT lebih disarankan kalau mau ikut tender pemerintah. Urus akta notaris, pengesahan AHU, NIB lewat OSS, dan NPWP badan usaha. Estimasi 7–14 hari.
 
 **Langkah 2 — Daftar ke Asosiasi BUJK**
-Pilih asosiasi yang terakreditasi LPJK sesuai bidang pekerjaan. Ini syarat untuk mengurus SBU.
+Pilih asosiasi BUJK terakreditasi sesuai bidang pekerjaan. Keanggotaan ini wajib karena **LSBU yang menerbitkan SBU dibentuk oleh asosiasi**.
 
 **Langkah 3 — Siapkan SKK Tenaga Ahli**
-Minimal 1 PJT (Penanggung Jawab Teknis) dengan SKK jenjang sesuai gred yang ditarget. Ini yang sering jadi bottleneck.
+Minimal 1 PJT (Penanggung Jawab Teknis) dengan SKK jenjang sesuai gred yang ditarget. SKK diterbitkan oleh **LSP** yang dilisensi BNSP dan diakreditasi KAN. Ini yang sering jadi bottleneck.
 
-**Langkah 4 — Urus SBU**
-Lewat portal SIKI LPJK setelah punya NIB, asosiasi, dan SKK. Estimasi 14–21 hari kerja.
+**Langkah 4 — Urus SBU lewat LSBU**
+Ajukan ke LSBU yang terafiliasi dengan asosiasi Anda. Administrasi melalui portal SIKI LPJK. Estimasi 14–21 hari kerja.
 
 **Langkah 5 — SIUJK (jika diperlukan)**
 Di beberapa daerah masih diminta sebagai pelengkap SBU.
