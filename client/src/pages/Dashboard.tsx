@@ -54,9 +54,12 @@ import {
   Loader2,
   BookMarked,
   Zap,
-  Activity
+  Activity,
+  Download,
+  Smartphone
 } from "lucide-react";
 import { Link, useLocation } from "wouter";
+import { usePWAInstall } from "@/components/PWAInstallPrompt";
 import type { Opportunity, Product, UserProfile, Project, TenderDocument, Consultation } from "@shared/schema";
 
 const moduleLinks: Record<string, string> = {
@@ -241,6 +244,7 @@ const stakeholderLabels: Record<string, string> = {
 export default function Dashboard() {
   const { user, logout, isLoading: authLoading } = useAuth();
   const { toast } = useToast();
+  const { canInstall, isInstalled, install } = usePWAInstall();
   const [ajukanOpen, setAjukanOpen] = useState(false);
   const [ajukanForm, setAjukanForm] = useState({
     layanan: "",
@@ -449,6 +453,32 @@ export default function Dashboard() {
             </div>
           </CardContent>
         </Card>
+
+        {/* PWA Install Banner */}
+        {canInstall && !isInstalled && (
+          <Card className="mb-6 border border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950/40 dark:to-indigo-950/40 dark:border-blue-800">
+            <CardContent className="p-4">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-2xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-600/30 flex-shrink-0">
+                  <Smartphone className="w-6 h-6 text-white" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-bold text-slate-900 dark:text-white text-sm">Install Aplikasi DokumenTender</h3>
+                  <p className="text-slate-500 dark:text-slate-400 text-xs mt-0.5">Akses lebih cepat, bisa offline, tampilan seperti aplikasi mobile</p>
+                </div>
+                <Button
+                  size="sm"
+                  className="bg-blue-600 hover:bg-blue-700 text-white font-bold gap-1.5 flex-shrink-0"
+                  onClick={install}
+                  data-testid="button-dashboard-install-pwa"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  Install
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         <div className="grid md:grid-cols-2 gap-4 mb-8">
           <Link href="/analytics">

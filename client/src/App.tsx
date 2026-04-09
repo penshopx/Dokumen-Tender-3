@@ -29,6 +29,7 @@ import NotFound from "@/pages/not-found";
 import { FloatingChatButton } from "@/components/FloatingChatButton";
 import { Chatbot } from "@/components/Chatbot";
 import { ServiceNav } from "@/components/ServiceNav";
+import { PWAInstallPrompt } from "@/components/PWAInstallPrompt";
 import type { UserProfile } from "@shared/schema";
 
 function AuthenticatedRouter() {
@@ -114,6 +115,7 @@ function AppInner() {
       {user && <ServiceNav />}
       <FloatingChatButton />
       <Chatbot />
+      <PWAInstallPrompt />
     </>
   );
 }
