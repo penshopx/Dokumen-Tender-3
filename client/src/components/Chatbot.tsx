@@ -32,11 +32,15 @@ Tanya apa saja, atau ceritakan kondisi usaha Anda dan saya bantu arahkan.`;
 
 const QUICK_QUESTIONS = [
   "Apa itu SBU dan grednya?",
+  "Dokumen apa yang dibutuhkan untuk tender?",
   "Syarat pendirian PT konstruksi?",
-  "Cara proses OSS-RBA?",
-  "Berapa biaya urus SBU?",
-  "Dokumen apa untuk tender?",
+  "Cara daftar di LPSE/SPSE?",
+  "Apa itu TKDN dan bagaimana cara memenuhinya?",
+  "Apa itu evaluasi sistem gugur?",
+  "Bagaimana proses force majeure di kontrak?",
   "Apa itu SKK tenaga ahli?",
+  "Perubahan apa saja di Perpres 46/2025?",
+  "Buatkan draft surat penawaran",
 ];
 
 export function Chatbot() {

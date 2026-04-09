@@ -724,7 +724,7 @@ export async function registerRoutes(
       const historyTopics = (lastAssistant + " " + lastUser).toLowerCase();
 
       // ─── Deteksi Intent Pembuatan Dokumen (TASK) ───────────────────────
-      const draftTriggers = ["buatkan", "bikinkan", "tolong buat", "tolong buatkan", "draft", "generate", "bisa buat", "bisa buatkan", "coba buat", "tulis", "tuliskan", "contoh surat", "contoh dokumen", "template", "format dokumen"];
+      const draftTriggers = ["buatkan", "bikinkan", "tolong buat", "tolong buatkan", "draft", "generate", "bisa buat", "bisa buatkan", "coba buat", "tulis", "tuliskan", "contoh surat", "contoh dokumen", "template", "format dokumen", "addendum", "surat kuasa", "kuasa direktur"];
       const isDraftIntent = draftTriggers.some(t => q.includes(t));
 
       // ─── Koreksi Umum (Misconception) ─────────────────────────────────
@@ -746,20 +746,27 @@ Untuk tenaga terampil (lulusan SMK/SMA), sekarang disebut **SKK Tenaga Terampil*
 Bidang atau jabatan kerja apa yang ingin disertifikasi?`
         },
         {
-          trigger: ["tender di bawah 200", "tender 200 juta", "tender 150 juta", "tender 100 juta", "tender 50 juta"],
-          response: `Perlu saya luruskan sedikit — untuk pekerjaan konstruksi **di bawah atau sama dengan Rp 200 juta**, sesuai **Perpres 46/2025**, mekanismenya bukan tender, melainkan **Pengadaan Langsung**.
+          trigger: ["tender di bawah 200", "tender 200 juta", "tender 150 juta", "tender 100 juta", "tender 50 juta", "tender di bawah 400", "tender 300 juta", "tender 350 juta", "tender 400 juta"],
+          response: `Perlu saya luruskan — berdasarkan **Perpres 46/2025** yang berlaku sejak 30 April 2025, batas **Pengadaan Langsung untuk pekerjaan konstruksi** adalah **Rp 400 juta** (naik dari sebelumnya Rp 200 juta).
 
-Pengadaan Langsung bisa dilakukan tanpa lelang formal — cukup meminta penawaran dari satu atau beberapa penyedia yang dianggap mampu. Prosesnya jauh lebih sederhana.
+Ini berarti:
+- **Pekerjaan konstruksi ≤ Rp 400 juta** → Pengadaan Langsung (PL) — tanpa lelang formal
+- **Pekerjaan konstruksi > Rp 400 juta** → Tender / Lelang resmi
+- **Non-konstruksi** → PL tetap Rp 200 juta
 
-**Tender** baru dimulai untuk pekerjaan **di atas Rp 200 juta** dan memerlukan dokumen penawaran lengkap, BOQ, spesifikasi teknis, dan proses evaluasi.
+Pengadaan Langsung cukup meminta penawaran dari 1–3 penyedia yang dianggap mampu, prosesnya jauh lebih sederhana dibanding tender formal.
 
-Apakah proyek yang sedang dikejar termasuk pengadaan langsung atau sudah masuk kategori tender?`
+Apakah proyek yang sedang dikejar masuk kategori PL atau sudah di atas Rp 400 juta?`
         },
         {
           trigger: ["perpres 16", "perpres 12/2021", "perpres 12 2021"],
-          response: `Sedikit catatan — **Perpres 16/2018** dan **Perpres 12/2021** sudah tidak berlaku lagi. Regulasi pengadaan yang saat ini berlaku adalah **Perpres 46/2025**, yang resmi menggantikan keduanya.
+          response: `Sedikit catatan — **Perpres 16/2018** dan **Perpres 12/2021** sudah tidak berlaku lagi. Regulasi pengadaan yang saat ini berlaku adalah **Perpres 46/2025**, yang resmi menggantikan keduanya (berlaku sejak April 2025).
 
-Beberapa perubahan penting di Perpres 46/2025 antara lain: batas pengadaan langsung naik ke Rp 200 juta, penguatan e-purchasing via katalog elektronik, dan penyederhanaan beberapa prosedur administrasi.
+Beberapa perubahan penting di Perpres 46/2025:
+- Batas **Pengadaan Langsung konstruksi naik ke Rp 400 juta** (non-konstruksi tetap Rp 200 juta)
+- Penguatan e-purchasing via katalog elektronik LKPP
+- Penyederhanaan prosedur administrasi kualifikasi
+- Penguatan peran e-procurement (SPSE/LPSE)
 
 Apakah ada ketentuan spesifik dari Perpres lama yang ingin dicek apakah masih berlaku atau sudah berubah?`
         },
@@ -1151,6 +1158,102 @@ Tembusan:
 ---
 
 SPMK ditandatangani PPK dan diserahkan kepada kontraktor sebelum mobilisasi dimulai. Ada pertanyaan lain soal dokumen kontrak?`
+        },
+        addendum_kontrak: {
+          trigger: ["addendum", "addendum kontrak", "draft addendum", "template addendum", "perubahan kontrak", "amandemen kontrak"],
+          answer: `Berikut **draft Addendum Kontrak** (perubahan kontrak) yang bisa disesuaikan:
+
+---
+**ADDENDUM KONTRAK**
+**Nomor: [No. Addendum] / [Kode Satker] / [Tahun]**
+
+Pada hari ini, **[Hari], tanggal [Tanggal]**, kami yang bertanda tangan di bawah ini:
+
+**Pihak Pertama (PPK):**
+- Nama : [Nama PPK]
+- Jabatan : Pejabat Pembuat Komitmen
+- Satuan Kerja : [Nama Satker/Instansi]
+
+**Pihak Kedua (Kontraktor):**
+- Nama : [Nama Direktur]
+- Jabatan : Direktur Utama
+- Perusahaan : [Nama PT/CV]
+
+Berdasarkan:
+1. Kontrak asal No. [No. Kontrak] tanggal [Tanggal Kontrak]
+2. [Dasar hukum addendum: force majeure / perubahan desain / addendum sebelumnya]
+
+Sepakat untuk melakukan perubahan kontrak sebagai berikut:
+
+**Pasal yang Diubah:**
+
+| No | Uraian | Semula | Menjadi |
+|----|--------|--------|---------|
+| 1 | Nilai Kontrak | Rp [Nilai Awal] | Rp [Nilai Baru] |
+| 2 | Waktu Pelaksanaan | [X] hari kalender | [Y] hari kalender |
+| 3 | Tanggal Selesai | [Tanggal Asal] | [Tanggal Baru] |
+
+**Alasan Perubahan:**
+[Uraikan alasan teknis/non-teknis: perubahan volume pekerjaan / force majeure / perubahan desain / dll]
+
+Ketentuan lain yang tidak berubah tetap mengacu pada kontrak asal dan adendum sebelumnya (jika ada).
+
+Demikian addendum ini dibuat untuk dipergunakan sebagaimana mestinya.
+
+**Pihak Pertama,** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **Pihak Kedua,**
+
+*(Tanda tangan & Stempel)* &nbsp; *(Tanda tangan & Stempel)*
+
+**[Nama PPK]** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **[Nama Direktur]**
+---
+
+Perlu saya bantu sesuaikan isi addendum sesuai situasi spesifik yang dihadapi?`
+        },
+        surat_kuasa: {
+          trigger: ["surat kuasa", "draft surat kuasa", "template surat kuasa", "kuasa direktur", "penerima kuasa tender", "surat kuasa penandatanganan"],
+          answer: `Berikut **draft Surat Kuasa** untuk keperluan tender atau penandatanganan dokumen:
+
+---
+**SURAT KUASA**
+**No. [Nomor] / [Nama Perusahaan] / [Tahun]**
+
+Yang bertanda tangan di bawah ini:
+
+**Pemberi Kuasa:**
+- Nama : [Nama Direktur Utama]
+- Jabatan : Direktur Utama
+- Perusahaan : [Nama PT/CV]
+- Alamat : [Alamat Perusahaan]
+- No. KTP : [Nomor KTP]
+
+Dengan ini memberikan kuasa penuh kepada:
+
+**Penerima Kuasa:**
+- Nama : [Nama Penerima Kuasa]
+- Jabatan : [Jabatan dalam Perusahaan]
+- No. KTP : [Nomor KTP]
+
+Untuk dan atas nama **[Nama Perusahaan]**, melakukan tindakan-tindakan berikut:
+
+1. Menandatangani dokumen penawaran dan seluruh lampirannya dalam rangka pengadaan **[Nama Pekerjaan/Paket]** pada **[Nama Instansi]**
+2. Mengikuti proses aanwijzing, pembukaan penawaran, dan klarifikasi teknis
+3. Menandatangani kontrak apabila dinyatakan sebagai pemenang pengadaan
+4. [Tambahkan kewenangan lain jika diperlukan]
+
+Surat kuasa ini berlaku sejak ditandatangani sampai dengan selesainya proses pengadaan tersebut.
+
+Demikian surat kuasa ini dibuat dengan sebenarnya untuk dipergunakan sebagaimana mestinya.
+
+*[Kota], [Tanggal]*
+
+| **Pemberi Kuasa,** | **Penerima Kuasa,** |
+|---|---|
+| *(Materai Rp 10.000)* | |
+| **[Nama Direktur Utama]** | **[Nama Penerima Kuasa]** |
+| Direktur Utama | [Jabatan] |
+---
+
+Perlu disesuaikan untuk keperluan spesifik — misalnya kuasa untuk LPSE, kuasa pembukaan rekening, atau kuasa ke notaris?`
         },
       };
 
@@ -2334,20 +2437,44 @@ Jadi KAN ada di puncak akreditasi untuk keduanya. LPJK berperan berbeda: melisen
 Ada yang ingin diperjelas dari rantai ini?`,
         },
         regulasi: {
-          keywords: ["regulasi", "peraturan", "pp 28", "perpres 46", "permen pu", "permen pupr", "uujk", "hukum konstruksi", "sk dirjen", "114/2024"],
-          answer: `Regulasi konstruksi di Indonesia cukup dinamis, dan 2024–2025 ini ada beberapa perubahan penting yang perlu diperhatikan.
+          keywords: ["regulasi", "peraturan", "pp 28", "perpres 46", "permen pu", "permen pupr", "uujk", "hukum konstruksi", "sk dirjen", "114/2024", "regulasi terbaru", "peraturan baru konstruksi", "peraturan 2025"],
+          answer: `Regulasi konstruksi Indonesia cukup dinamis — ini ringkasan perubahan penting 2024–2025:
 
-Untuk pengadaan, **Perpres 46/2025** sudah menggantikan Perpres 16/2018 — batas pengadaan langsung naik ke Rp 200 juta.
+---
+**PENGADAAN BARANG/JASA:**
+- **Perpres 46/2025** → berlaku April 2025, menggantikan Perpres 16/2018
+  - Batas Pengadaan Langsung **konstruksi naik ke Rp 400 juta** (non-konstruksi tetap Rp 200 juta)
+  - Penguatan e-procurement dan katalog elektronik
+  - Penyederhanaan prosedur kualifikasi
 
-Untuk perizinan usaha, **PP 28/2025** mengatur OSS-RBA yang berbasis risiko.
+**PERIZINAN USAHA:**
+- **PP 28/2025** → pembaruan sistem OSS-RBA (Berbasis Risiko), lebih terintegrasi dan digital
+- NIB via OSS mencakup seluruh perizinan dasar termasuk Persetujuan Lingkungan
 
-Di sisi SBU, **Permen PU No. 6/2025** mengatur ulang sertifikasi, klasifikasi, dan subklasifikasi, menggantikan Permen PUPR 8/2022.
+**SERTIFIKASI BADAN USAHA (SBU):**
+- **Permen PU No. 6/2025** → menggantikan Permen PUPR 8/2022
+  - Perubahan struktur klasifikasi dan subklasifikasi
+  - Ketentuan gred, ekuitas, dan persyaratan SKK diperketat
 
-Untuk SKK, **SK Dirjen Bina Konstruksi No. 114 Tahun 2024** menetapkan daftar jabatan kerja terbaru. SKA dan SKT sudah tidak berlaku — semuanya SKK.
+**SERTIFIKASI TENAGA KERJA (SKK):**
+- **SK Dirjen Bina Konstruksi No. 114/2024** → daftar jabatan kerja terbaru
+  - SKA dan SKT sudah tidak berlaku → semua pakai **SKK** (jenjang 1–9)
 
-Untuk kontrak, **Permen PUPR 22/2023** masih berlaku. Untuk K3, **Permen PUPR 10/2021** mewajibkan RK3K di setiap proyek.
+**K3 / KESELAMATAN KONSTRUKSI:**
+- **Permen PUPR 10/2021** → RK3K wajib di semua proyek konstruksi
+- **PP 50/2012** → SMK3 wajib untuk perusahaan dengan ≥100 karyawan atau risiko tinggi
+- **ISO 45001:2018** → standar internasional K3, diakui KAN
 
-Ada regulasi tertentu yang ingin didalami lebih lanjut?`,
+**LINGKUNGAN:**
+- **PP 22/2021** → Persetujuan Lingkungan (bukan lagi "Izin Lingkungan")
+- **PermenLHK 4/2021** → penetapan jenis kegiatan yang wajib AMDAL / UKL-UPL / SPPL
+
+**KETENAGALISTRIKAN:**
+- **Permen ESDM 12/2021** → SBUJPTL untuk kontraktor ketenagalistrikan
+- **Permen ESDM 6/2022** → SKTTK untuk tenaga teknik ketenagalistrikan
+
+---
+Ada regulasi tertentu yang ingin didalami lebih lanjut? Atau ingin tahu implikasinya untuk bisnis Anda?`,
         },
         strategi_tender: {
           keywords: ["strategi tender", "tips tender", "menang tender", "evaluasi tender", "go no go", "analisis tender", "peluang tender", "persiapan tender"],
@@ -2521,6 +2648,357 @@ Kalau nanti ada pertanyaan lagi — soal SBU, SKK, legalitas, tender, atau butuh
 
 Semoga urusan bisnis konstruksinya lancar dan proyeknya sukses!`
         },
+
+        tkdn_p3dn: {
+          keywords: ["tkdn", "tingkat kandungan dalam negeri", "p3dn", "produk dalam negeri", "kandungan lokal", "komponen lokal", "wajib dalam negeri", "tkdn minimum", "preferensi dalam negeri", "pddn", "penggunaan produk dalam negeri"],
+          answer: `**TKDN (Tingkat Kandungan Dalam Negeri)** adalah kebijakan wajib dalam pengadaan pemerintah berdasarkan **PP No. 29 Tahun 2018** tentang Pemberdayaan Industri (P3DN).
+
+**Ketentuan wajib TKDN dalam tender pemerintah:**
+- Barang/jasa dengan TKDN + BMP (Bobot Manfaat Perusahaan) ≥ **40%** → **wajib diutamakan**
+- Jika ada produk lokal yang memenuhi 40%, tidak boleh menggunakan produk impor
+- Wajib mencantumkan nilai TKDN dalam dokumen penawaran
+
+**Cara menghitung dan membuktikan TKDN:**
+1. Gunakan **e-TKDN** di portal TKDN Kemenperin (tkdn.kemenperin.go.id) untuk cek produk yang sudah tersertifikasi
+2. Kontraktor wajib melampirkan **Sertifikat TKDN** untuk produk bersertifikat
+3. Produk belum tersertifikat? Bisa menggunakan **Surat Pernyataan TKDN** (self-declaration) — tapi berisiko digugat pesaing
+
+**BMP (Bobot Manfaat Perusahaan):**
+Poin tambahan untuk perusahaan yang memiliki:
+- Sertifikasi K3 (ISO 45001/SMK3)
+- Standar Mutu (ISO 9001)
+- Pemberdayaan UMK/kemitraan
+- Bina lingkungan/CSR
+
+**Preferensi harga:** Penawaran produk dalam negeri mendapat preferensi harga **15%** dibanding produk impor — artinya produk lokal boleh 15% lebih mahal dan tetap menang.
+
+**Sanksi ketidakpatuhan TKDN:** Kontrak dapat dibatalkan, penyedia masuk daftar hitam.
+
+Apakah butuh bantuan mengecek TKDN untuk produk tertentu atau menyiapkan dokumen TKDN dalam tender?`
+        },
+
+        evaluasi_penawaran: {
+          keywords: ["evaluasi penawaran", "sistem gugur", "sistem nilai", "eblup", "penilaian penawaran", "cara evaluasi tender", "metode evaluasi", "kualifikasi teknis", "penilaian teknis", "ambang batas teknis", "nilai teknis", "harga terendah evaluasi", "harga terendah terkoreksi", "afkir penawaran"],
+          answer: `Dalam sistem pengadaan pemerintah Indonesia, ada beberapa **metode evaluasi penawaran** yang berbeda tergantung jenis pekerjaan:
+
+---
+**1. Sistem Gugur (paling umum untuk konstruksi)**
+Penawaran dievaluasi secara berurutan: administrasi → teknis → harga. Kalau gugur di satu tahap, tidak lanjut ke tahap berikutnya.
+- Administrasi: kelengkapan dokumen, jaminan penawaran, TKDN
+- Teknis: metode pelaksanaan, personel, peralatan, jadwal
+- Harga: harga terendah yang responsif
+
+Dalam sistem gugur, **pemenang adalah harga terendah yang memenuhi semua syarat administrasi dan teknis**.
+
+---
+**2. Sistem Nilai (Merit Point)**
+Evaluasi menggabungkan skor teknis (bobot lebih tinggi) dan harga. Biasanya digunakan untuk:
+- Pekerjaan **jasa konsultansi** (kontraktor desain/pengawas)
+- Pekerjaan kompleks yang membutuhkan kualitas teknis tinggi
+
+Formula: Nilai Akhir = (Bobot Teknis × Skor Teknis) + (Bobot Harga × Skor Harga)
+
+---
+**3. EBLUP (Evaluasi Biaya selama Umur Pakai)**
+Untuk pengadaan yang biaya operasional jangka panjangnya signifikan (contoh: genset, kendaraan, peralatan besar). Tidak hanya harga beli, tapi total biaya operasi + pemeliharaan selama masa kontrak.
+
+---
+**4. Pagu Anggaran / HPS**
+- Penawaran **di atas HPS (Harga Perkiraan Sendiri)** → langsung gugur
+- HPS bukan rahasia — bisa dilihat di dokumen pengadaan
+- **Koreksi Aritmatika:** jika ada kesalahan hitung di BOQ, dilakukan koreksi dan nilai terkoreksi yang digunakan
+
+**Tips praktis:**
+- Cek ambang batas teknis (passing grade) di dokumen — biasanya 70 atau 75
+- Pastikan semua personel kunci punya SKK yang sesuai jenjang yang diminta
+- Harga penawaran di bawah 80% HPS → wajib klarifikasi kewajaran harga
+
+Mau tanya lebih dalam soal salah satu sistem evaluasi ini?`
+        },
+
+        eprocurement_lpse: {
+          keywords: ["lpse", "spse", "e-procurement", "sirup", "rup", "daftar lpse", "cara ikut tender online", "portal pengadaan", "inaproc", "inaproc.lkpp", "e tender", "etender", "daftar vendor pemerintah", "cara ikut lelang", "cara ikut tender pemerintah", "registrasi lpse", "verifikasi lpse", "e katalog", "ekatalog", "katalog elektronik", "e-purchasing"],
+          answer: `**Ekosistem E-Procurement Pemerintah Indonesia** dikelola oleh **LKPP (Lembaga Kebijakan Pengadaan Barang/Jasa Pemerintah)** dan terintegrasi dalam beberapa platform:
+
+---
+**Portal Utama:**
+| Platform | URL | Fungsi |
+|----------|-----|--------|
+| **INAPROC** | inaproc.lkpp.go.id | Portal utama pengadaan nasional |
+| **SPSE** | Berbeda tiap instansi | Sistem Pengadaan Secara Elektronik |
+| **SIRUP** | sirup.lkpp.go.id | Rencana Umum Pengadaan (RUP) |
+| **Katalog Elektronik** | e-katalog.lkpp.go.id | E-purchasing produk terdaftar |
+| **SIKaP** | sikap.lkpp.go.id | Data kualifikasi penyedia |
+
+---
+**Cara Daftar Menjadi Penyedia di LPSE:**
+
+**Langkah 1 — Daftar di SIKaP (wajib)**
+Masuk ke sikap.lkpp.go.id → Daftar → Isi profil perusahaan lengkap → Upload dokumen (NIB, NPWP, SBU, SKK, Akte, dll)
+
+**Langkah 2 — Verifikasi ke LPSE Terdekat**
+Datang ke LPSE setempat (biasanya di kantor pemerintah daerah atau K/L) dengan dokumen asli untuk verifikasi. Setelah verifikasi, akun aktif.
+
+**Langkah 3 — Ikuti Tender**
+Login ke SPSE instansi yang sedang buka tender. Pantau SIRUP untuk melihat paket pengadaan yang direncanakan sebelum dilelang.
+
+---
+**SIRUP — Rencana Umum Pengadaan:**
+Setiap instansi pemerintah wajib mengumumkan seluruh rencana pengadaan tahunan di SIRUP. Ini adalah sumber informasi terbaik untuk mencari peluang tender **sebelum dilelang** — bisa digunakan untuk persiapan lebih matang.
+
+Cara filter di SIRUP:
+- Pilih K/L atau Pemerintah Daerah
+- Filter berdasarkan jenis pekerjaan (konstruksi, konsultansi, barang)
+- Cek nilai dan metode pengadaan
+
+---
+**Katalog Elektronik (E-Katalog):**
+Penyedia bisa mendaftarkan produk ke e-Katalog LKPP. Instansi pemerintah bisa langsung beli (e-purchasing) tanpa proses tender. Syaratnya: produk sudah terstandarisasi, harga kompetitif, TKDN terpenuhi.
+
+Sudah terdaftar di LPSE/SIKaP atau baru akan memulai registrasi?`
+        },
+
+        sbu_konsultan: {
+          keywords: ["sbu konsultan", "sbu konsultansi", "sbu perencana", "sbu pengawas", "inkindo", "konsultan konstruksi sbu", "sbu jasa konsultansi", "konsultan teknik", "konsultan desain", "konsultan perencanaan", "konsultan pengawasan", "badan usaha konsultan", "sbu kp", "sbu kq", "sbu kr"],
+          answer: `**SBU untuk Jasa Konsultansi Konstruksi** berbeda dari SBU kontraktor (jasa pelaksana konstruksi). Ada dua jenis utama:
+
+---
+**1. SBU Jasa Konsultansi Konstruksi Perencana (BUJKP)**
+Untuk perusahaan yang mengerjakan:
+- Perencanaan arsitektur (desain bangunan)
+- Perencanaan rekayasa (struktur, ME, sipil)
+- Perencanaan tata lingkungan dan kota
+
+**Gred:**
+- **Kecil (K)** → Modal usaha > Rp 100 juta, min. 1 tenaga ahli SKK
+- **Menengah (M)** → Modal > Rp 500 juta, tenaga ahli lebih banyak
+- **Besar (B)** → Modal > Rp 2 miliar, tenaga ahli senior
+
+**2. SBU Jasa Konsultansi Konstruksi Pengawas (BUJKPP)**
+Untuk perusahaan yang mengerjakan:
+- Pengawasan konstruksi (supervisi/MK)
+- Manajemen Konstruksi
+- Pengujian dan inspeksi
+
+**Subklasifikasi konsultan** (berbeda dari kontraktor):
+- **AR** – Arsitektur
+- **SI** – Sipil
+- **EL** – Elektrikal
+- **ME** – Mekanikal
+- **LB** – Lansekap/Lingkungan Binaan
+- **LP** – Lingkungan dan Pertambangan
+- **KL** – Manajemen Konstruksi
+
+**Asosiasi konsultan yang terakreditasi:**
+- **INKINDO** (Ikatan Nasional Konsultan Indonesia) — terbesar
+- **PERKINDO** (Persatuan Konsultan Indonesia)
+
+**Persyaratan khusus konsultan:**
+- Tenaga ahlinya harus punya **SKK** bidang yang sesuai
+- Tidak boleh merangkap sebagai kontraktor pelaksana pada proyek yang sama
+- Biasanya diminta dalam tender dengan sistem nilai (merit point)
+
+Apakah perusahaannya bergerak di bidang perencana, pengawas, atau keduanya?`
+        },
+
+        pemutusan_kontrak: {
+          keywords: ["pemutusan kontrak", "putus kontrak", "terminasi kontrak", "kontrak diputus", "sanksi pemutusan", "wanprestasi", "kontraktor wanprestasi", "blacklist", "daftar hitam", "kontraktor di blacklist", "kontrak diakhiri", "teguran kontrak", "surat teguran ppk"],
+          answer: `**Pemutusan Kontrak dalam Pengadaan Pemerintah** diatur dalam Perpres 46/2025 dan berlaku ketentuan berikut:
+
+---
+**Alasan PPK dapat memutus kontrak terhadap penyedia:**
+1. Kontraktor tidak mulai kerja dalam 14 hari setelah SPMK diterbitkan tanpa alasan sah
+2. Kemajuan pekerjaan terlambat lebih dari **kritiskal (50% progress terlambat >15%)**
+3. Terbukti melakukan korupsi, kolusi, atau pemalsuan dokumen
+4. Penyedia menyerahkan sebagian besar pekerjaan ke subkontraktor tanpa izin
+5. Penyedia tidak patuh terhadap perintah PPK atau pengawas
+6. Akumulasi denda keterlambatan telah mencapai **5% dari nilai kontrak**
+
+**Alasan penyedia dapat memutus kontrak:**
+1. PPK tidak membayar prestasi pekerjaan lebih dari **28 hari kalender** setelah tagihan diajukan
+2. Kejadian force majeure berkepanjangan > 90 hari sehingga tidak memungkinkan penyelesaian
+
+---
+**Prosedur pemutusan kontrak:**
+1. **Surat Peringatan I** → diberi kesempatan perbaikan 14 hari
+2. **Surat Peringatan II** → jika tidak ada perbaikan
+3. **Surat Peringatan III** → terakhir sebelum pemutusan
+4. **Surat Pemutusan Kontrak** → efektif setelah diterima penyedia
+
+---
+**Konsekuensi pemutusan kontrak terhadap penyedia:**
+- **Jaminan Pelaksanaan dicairkan** (jika pemutus PPK karena wanprestasi penyedia)
+- **Daftar Hitam (Blacklist)** — larangan mengikuti pengadaan pemerintah selama **1–2 tahun**
+- Penagihan balik atas kerugian negara (jika ada)
+- Pekerjaan yang sudah selesai dibayar sesuai volume, yang belum selesai dilanjutkan penyedia baru
+
+---
+**Cara penyedia keluar dari Daftar Hitam:**
+- Masa sanksi harus habis (tidak bisa dipercepat)
+- Pastikan tidak ada kasus hukum yang menggantung
+- Setelah masa berakhir, status otomatis terangkat di portal SIRUP/LPSE
+
+Apakah ada situasi kontrak tertentu yang sedang dihadapi?`
+        },
+
+        subkontraktor_kontrak: {
+          keywords: ["subkontraktor", "sub kontraktor", "subkon", "subkont", "pekerjaan subkont", "penyedia spesialis", "subkontraktor wajib", "daftar subkontraktor", "persetujuan subkont", "penunjukan subkontraktor", "aturan subkont", "boleh subkont", "subkontraktor pemerintah"],
+          answer: `**Ketentuan Subkontraktor dalam Kontrak Pemerintah** (Perpres 46/2025):
+
+---
+**Batasan umum:**
+- Kontraktor utama **tidak boleh menyerahkan seluruh pekerjaan** kepada subkontraktor
+- Penyerahan ke subkontraktor harus **seijin tertulis dari PPK**
+- Pekerjaan yang disubkontrakkan tetap menjadi **tanggung jawab kontraktor utama**
+
+**Kapan subkontraktor wajib:**
+- Untuk pekerjaan **spesialis** yang membutuhkan SBU/kompetensi tertentu yang tidak dimiliki kontraktor utama (contoh: pondasi tiang pancang, instalasi listrik tegangan tinggi, ground anchor)
+- Sebagian K/L mensyaratkan subkont UMK/koperasi lokal minimal **30% dari nilai kontrak**
+
+**Ketentuan subkont UMK/koperasi:**
+Sejak Perpres 16/2018 (dilanjutkan di Perpres 46/2025), untuk paket pekerjaan konstruksi di atas nilai tertentu, kontraktor besar wajib bermitra atau mensubkontrakkan sebagian pekerjaan kepada **UMK (Usaha Mikro Kecil) atau koperasi** — terutama untuk pekerjaan sederhana yang bisa dikerjakan lokal.
+
+**Cara mendapat persetujuan subkont dari PPK:**
+1. Ajukan **Surat Permohonan Subkontrak** ke PPK sebelum pekerjaan dimulai
+2. Lampirkan profil subkontraktor (NIB, SBU/sertifikasi relevan, pengalaman)
+3. Cantumkan jenis pekerjaan, nilai, dan jadwal yang disubkontrakkan
+4. Tunggu persetujuan tertulis — jangan mulai subkont sebelum ada persetujuan
+
+**Risiko jika subkont tanpa izin:**
+- Dianggap wanprestasi → bisa jadi alasan pemutusan kontrak
+- Masuk Daftar Hitam
+
+---
+**Pembayaran subkontraktor:**
+Pembayaran ke subkontraktor adalah urusan kontraktor utama dengan subkont-nya. PPK tidak wajib membayar langsung ke subkont, kecuali diperjanjikan dalam kontrak.
+
+Ada yang perlu diklarifikasi soal subkont di proyek tertentu?`
+        },
+
+        force_majeure: {
+          keywords: ["force majeure", "keadaan memaksa", "bencana alam", "banjir proyek", "gempa di proyek", "covid proyek", "pandemi kontrak", "force majeur", "keadaan kahar", "kahar", "addendum force majeure", "perpanjangan karena bencana", "perpanjangan waktu bencana"],
+          answer: `**Force Majeure (Keadaan Kahar)** dalam kontrak konstruksi pemerintah diatur dalam Perpres 46/2025 dan clausul kontrak standar.
+
+---
+**Definisi Force Majeure:**
+Keadaan di luar kendali para pihak yang tidak dapat diantisipasi dan tidak dapat dihindari, sehingga mengakibatkan kewajiban kontrak tidak dapat dipenuhi.
+
+**Yang termasuk force majeure:**
+- Bencana alam (gempa, banjir besar, longsor, tsunami)
+- Wabah/pandemi yang dinyatakan resmi
+- Kerusuhan/huru-hara berskala luas
+- Perang atau konflik bersenjata
+- Kebijakan pemerintah yang menghalangi pelaksanaan
+
+**Yang TIDAK termasuk force majeure:**
+- Cuaca buruk biasa (hujan, panas)
+- Kenaikan harga material (kecuali ada ketentuan eskalasi harga)
+- Kesulitan keuangan penyedia
+- Keterlambatan pasokan material akibat kelalaian penyedia
+
+---
+**Prosedur klaim force majeure:**
+
+**Langkah 1 — Notifikasi segera**
+Penyedia wajib memberitahu PPK secara tertulis **dalam 14 hari kalender** sejak terjadinya force majeure. Terlambat notifikasi bisa membatalkan klaim.
+
+**Langkah 2 — Dokumentasi**
+Lampirkan: foto/video kejadian, pernyataan pemerintah/BPBD/otoritas terkait, laporan kerugian, dan estimasi dampak waktu.
+
+**Langkah 3 — Addendum Kontrak**
+Jika klaim diterima PPK, dibuat addendum berisi:
+- Perpanjangan waktu pelaksanaan (tidak terkena denda)
+- Kompensasi biaya jika ada (force majeure yang menimbulkan biaya tambahan nyata)
+
+**Langkah 4 — Jika berkepanjangan (> 90 hari)**
+Baik PPK maupun penyedia berhak mengajukan pemutusan kontrak atas dasar force majeure. Penyedia berhak atas pembayaran pekerjaan yang sudah selesai, tanpa denda.
+
+---
+**Catatan penting:** Force majeure bukan blanket excuse — harus dibuktikan dengan dokumen resmi. PPK punya hak verifikasi dan bisa menolak klaim yang tidak didukung bukti kuat.
+
+Ada kondisi di lapangan yang ingin dikonsultasikan lebih lanjut?`
+        },
+
+        oss_rba_detail: {
+          keywords: ["oss rba", "pp 28/2025", "pp 28 2025", "perizinan berbasis risiko", "nib risiko", "risiko rendah", "risiko menengah", "risiko tinggi", "perubahan oss", "sistem oss baru", "oss 2025", "perizinan baru 2025", "reformasi perizinan"],
+          answer: `**PP 28/2025 — Reformasi Perizinan Berusaha Berbasis Risiko (OSS-RBA)**
+
+PP No. 28 Tahun 2025 merupakan revisi signifikan atas PP 5/2021 tentang Penyelenggaraan Perizinan Berusaha Berbasis Risiko. Regulasi ini mulai berlaku pada pertengahan 2025.
+
+---
+**Perubahan utama PP 28/2025:**
+
+**1. Penyederhanaan Klasifikasi Risiko**
+- **Risiko Rendah** → NIB sudah cukup, tidak perlu sertifikat standar tambahan
+- **Risiko Menengah Rendah** → NIB + Sertifikat Standar (self-declaration)
+- **Risiko Menengah Tinggi** → NIB + Sertifikat Standar (verifikasi pemerintah)
+- **Risiko Tinggi** → NIB + Izin (perlu persetujuan aktif dari pemerintah)
+
+**2. Integrasi Persetujuan Lingkungan**
+Persetujuan lingkungan (AMDAL/UKL-UPL/SPPL) sekarang lebih terintegrasi ke dalam NIB lewat OSS — tidak perlu mengurus secara terpisah untuk sebagian besar usaha risiko rendah-menengah.
+
+**3. Peningkatan Peran Pemda**
+Pemerintah daerah mendapat kewenangan lebih besar dalam penerbitan izin sektoral, dengan standar pelayanan yang lebih ketat (SLA 3–5 hari kerja).
+
+**4. Digitalisasi Penuh**
+Seluruh proses via **oss.go.id** — tidak ada lagi proses manual di loket untuk kebanyakan jenis usaha.
+
+---
+**Untuk bisnis konstruksi, yang perlu diperhatikan:**
+- **NIB** (Nomor Induk Berusaha) otomatis mencakup KBLI sesuai bidang usaha
+- **Izin Usaha Jasa Konstruksi** lewat OSS terintegrasi, tapi **SBU** masih terpisah melalui LSBU/LPJK
+- SIUJK (Surat Izin Usaha Jasa Konstruksi) untuk beberapa daerah masih diminta — cek ketentuan pemda setempat
+
+---
+**Cara mengurus perizinan usaha konstruksi via OSS:**
+1. Akses oss.go.id → login/daftar
+2. Masukkan KBLI sesuai bidang (contoh: 41010 untuk konstruksi bangunan gedung)
+3. Sistem otomatis tentukan klasifikasi risiko
+4. Ikuti tahapan: NIB → Sertifikat Standar/Izin → Persetujuan Lingkungan
+5. Dokumen tambahan diupload sesuai checklist yang muncul
+
+Sedang proses perizinan usaha baru atau perubahan/perpanjangan izin yang sudah ada?`
+        },
+
+        surat_dukungan_bank: {
+          keywords: ["surat dukungan bank", "kemampuan keuangan", "bukti keuangan tender", "neraca keuangan", "laporan keuangan tender", "kekayaan bersih", "modal kerja tender", "surat referensi bank", "bank garansi kemampuan", "finansial penyedia", "keuangan perusahaan tender"],
+          answer: `**Dokumen Kemampuan Keuangan dalam Tender Pemerintah**
+
+Panitia tender sering mensyaratkan bukti kemampuan keuangan untuk memastikan penyedia mampu membiayai pekerjaan sebelum pembayaran dari PPK.
+
+---
+**Dokumen yang umum diminta:**
+
+**1. Surat Dukungan Bank / Referensi Bank**
+- Diterbitkan oleh bank umum (bukan BPR)
+- Nilai dukungan minimal sesuai yang dipersyaratkan dokumen (biasanya 10–15% dari nilai paket)
+- Mencantumkan: nama perusahaan, NPWP, plafon kredit yang bisa didukung
+- Berlaku: biasanya 30–90 hari
+- Biaya: tergantung bank, umumnya Rp 500 ribu–Rp 2 juta
+
+**2. Neraca Keuangan**
+- Laporan neraca **2 tahun terakhir** yang sudah diaudit (untuk paket besar)
+- Paket menengah: neraca cukup dari akuntan publik bersertifikat
+- Paket kecil: neraca internal yang ditandatangani direktur
+
+**3. Nilai Kekayaan Bersih (Net Worth)**
+Dalam kualifikasi SBU/tender, kekayaan bersih = Aset − Kewajiban. Minimal kekayaan bersih:
+- SBU Gred Kecil K1: > Rp 50 juta
+- SBU Gred Kecil K2/K3: > Rp 150–500 juta
+- SBU Gred Menengah M1/M2: > Rp 1–10 miliar
+
+**4. SPTS (Surat Pernyataan Tidak dalam Sengketa)**
+Beberapa panitia mensyaratkan ini sebagai pelengkap, terutama untuk paket besar.
+
+---
+**Tips mengurus Surat Dukungan Bank:**
+- Hubungi relationship manager bank rekening utama perusahaan
+- Minta diterbitkan dalam **2–3 hari kerja** (bank besar biasanya bisa cepat)
+- Pastikan nama perusahaan dan NPWP persis sama dengan di dokumen tender
+- Simpan softcopy untuk keperluan mendatang (format sering bisa dipakai berulang dengan pembaruan tanggal)
+
+Butuh panduan lain soal dokumen kualifikasi tender?`
+        },
       };
 
       // ─── Scoring KB ────────────────────────────────────────────────────
@@ -2539,6 +3017,14 @@ Semoga urusan bisnis konstruksinya lancar dan proyeknya sukses!`
         proyek: ["proyek", "kontrak", "pelaksanaan"],
         jaminan: ["jaminan", "bank garansi"],
         denda_keterlambatan: ["denda", "keterlambatan"],
+        tkdn_p3dn: ["tkdn", "kandungan dalam negeri", "produk lokal"],
+        evaluasi_penawaran: ["evaluasi", "sistem gugur", "penawaran"],
+        eprocurement_lpse: ["lpse", "spse", "pengadaan online"],
+        sbu_konsultan: ["konsultan", "perencana", "pengawas"],
+        pemutusan_kontrak: ["pemutusan", "putus kontrak", "blacklist"],
+        subkontraktor_kontrak: ["subkontraktor", "subkont", "subkontrak"],
+        force_majeure: ["force majeure", "kahar", "bencana"],
+        surat_dukungan_bank: ["dukungan bank", "keuangan", "neraca"],
       };
 
       for (const [key, item] of Object.entries(kb)) {
@@ -2608,6 +3094,8 @@ Dokumen yang bisa saya bantu draftkan langsung:
 - **RK3K** — Rencana Keselamatan Konstruksi Kontrak
 - **SPMK** — Surat Perintah Mulai Kerja
 - **Berita Acara PHO/FHO** — serah terima pekerjaan
+- **Addendum Kontrak** — perubahan nilai/waktu/lingkup
+- **Surat Kuasa** — kuasa penandatanganan untuk tender
 
 Ketikkan nama dokumen yang dibutuhkan, saya siapkan kerangkanya.`;
         }
@@ -2648,13 +3136,14 @@ Kalau dokumennya sudah rapi semua, bisa lebih cepat.`;
 
 Saya asisten AI dari **DokumenTender.com** — platform layanan dokumen dan sertifikasi konstruksi Indonesia. Saya bisa membantu Anda dengan:
 
-- Informasi dan konsultasi seputar **SBU, SKK, Legalitas, Perizinan, ISO/SMK3**
-- Panduan lengkap **dokumen tender dan proyek**
-- **Draft dokumen** siap pakai (surat penawaran, pakta integritas, RK3K, SPMK, dll)
-- **Strategi dan tips** mengikuti tender
-- Meluruskan informasi jika ada yang kurang tepat
+- Informasi dan konsultasi seputar **SBU, SKK, Legalitas, Perizinan, ISO/SMK3, SBUJPTL, SKTTK**
+- Panduan lengkap **dokumen tender** (TKDN, evaluasi penawaran, LPSE/SPSE, strategi)
+- Panduan **dokumen proyek** (kontrak, addendum, force majeure, subkontraktor)
+- **Draft dokumen** siap pakai — surat penawaran, pakta integritas, RK3K, SPMK, addendum, surat kuasa, dll
+- **Regulasi terkini**: Perpres 46/2025, Permen PU 6/2025, PP 28/2025 OSS-RBA
+- Meluruskan informasi yang kurang tepat (perubahan regulasi, istilah usang, dll)
 
-Mau mulai dari mana? Ceritakan saja kondisi atau kebutuhan usahanya.`;
+Mau mulai dari mana? Ceritakan kondisi usaha atau kebutuhan yang sedang dihadapi.`;
 
       } else if (correctionAnswer) {
         finalAnswer = correctionAnswer;
