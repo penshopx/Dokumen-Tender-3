@@ -772,6 +772,28 @@ Jika ada dokumen atau proses yang masih mengacu ke Permen PUPR 8/2022, sebaiknya
 Ada hal spesifik terkait SBU yang ingin ditanyakan lebih lanjut?`
         },
         {
+          trigger: ["skk untuk listrik", "skk ketenagalistrikan", "skk untuk kontraktor listrik", "pakai skk untuk pekerjaan listrik"],
+          response: `Perlu saya luruskan — untuk pekerjaan di **sektor ketenagalistrikan (ESDM)**, sertifikasi yang dibutuhkan bukan SKK, melainkan **SKTTK (Sertifikat Kompetensi Tenaga Teknik Ketenagalistrikan)**.
+
+Perbedaannya:
+- **SKK** (Sertifikat Kompetensi Kerja) → domain **Kementerian PUPR/LPJK**, untuk tenaga konstruksi umum (sipil, arsitektur, mekanikal gedung, dll). Diterbitkan LSP, dilisensi BNSP.
+- **SKTTK** → domain **Kementerian ESDM / Ditjen Gatrik**, untuk tenaga teknik ketenagalistrikan (pembangkit, transmisi, distribusi, instalasi listrik). Diterbitkan LSK, dilisensi ESDM.
+
+Badan usaha yang mengerjakan instalasi ketenagalistrikan perlu **SBUJPTL** (bukan SBU PUPR) dan tenaga tekniknya harus punya **SKTTK** (bukan SKK).
+
+Bidang pekerjaan listrik yang sedang dijalani apa? Pembangkitan, distribusi, atau instalasi pemanfaatan?`
+        },
+        {
+          trigger: ["sbu untuk listrik", "sbu untuk ketenagalistrikan", "sbu lpjk untuk pekerjaan listrik"],
+          response: `Ada hal penting yang perlu diluruskan — untuk pekerjaan di **sektor ketenagalistrikan**, sertifikat badan usaha yang dibutuhkan bukan SBU LPJK (PUPR), melainkan **SBUJPTL (Sertifikat Badan Usaha Jasa Penunjang Tenaga Listrik)** yang diterbitkan di bawah regulasi **Kementerian ESDM**.
+
+Pengajuan SBUJPTL dilakukan lewat portal **SIUJANG GATRIK** (siujang.esdm.go.id), dan tenaga tekniknya wajib punya **SKTTK** (bukan SKK).
+
+Kecuali — kalau pekerjaan listriknya adalah bagian dari konstruksi bangunan gedung (misalnya instalasi listrik dalam gedung yang disubkontrakan), maka SBU PUPR dengan subklasifikasi ME (Mekanikal-Elektrikal) bisa relevan juga.
+
+Jenis pekerjaan listrik yang dimaksud seperti apa?`
+        },
+        {
           trigger: ["sbu dari lpjk", "lpjk terbitkan sbu", "lpjk keluarkan sbu", "sbu dikeluarkan lpjk", "diterbitkan lpjk"],
           response: `Perlu saya luruskan dengan hormat — **LPJK tidak langsung menerbitkan SBU**.
 
@@ -1416,6 +1438,101 @@ Ada yang perlu dibantu dengan akunnya?`,
 Kalau mau diskusi lebih dalam soal teknis, bisa juga lewat OpenClaw Agent Hub di /agent-hub yang aktif 24/7.
 
 Ada yang ingin segera Anda konsultasikan?`,
+        },
+        sbujptl: {
+          keywords: ["sbujptl", "sbu esdm", "sbu ketenagalistrikan", "sbu listrik", "jasa penunjang tenaga listrik", "jptl", "kontraktor listrik", "izin usaha listrik", "sertifikat badan usaha listrik", "sbujptl kecil", "sbujptl menengah", "sbujptl besar", "siujang", "siujang esdm", "siujang gatrik", "permen esdm 12", "uu 30 2009"],
+          answer: `**SBUJPTL (Sertifikat Badan Usaha Jasa Penunjang Tenaga Listrik)** adalah sertifikat legalitas usaha bagi perusahaan yang bergerak di bidang ketenagalistrikan — diterbitkan di bawah regulasi **Kementerian ESDM**, berbeda dari SBU konstruksi yang di bawah PUPR/LPJK.
+
+**Dasar Hukum:**
+- UU No. 30 Tahun 2009 tentang Ketenagalistrikan
+- PP No. 25 Tahun 2021 (Penyelenggaraan Bidang ESDM)
+- Permen ESDM No. 12 Tahun 2021 tentang Klasifikasi, Kualifikasi, Akreditasi, dan Sertifikasi
+
+**5 Jenis Usaha JPTL:**
+1. Jasa Konsultansi Instalasi Tenaga Listrik
+2. Jasa Pembangunan & Pemasangan Instalasi Tenaga Listrik
+3. Jasa Pemeriksaan & Pengujian Instalasi Tenaga Listrik
+4. Jasa Pengoperasian Instalasi Tenaga Listrik
+5. Jasa Pemeliharaan Instalasi Tenaga Listrik
+
+**Klasifikasi & Subklasifikasi Bidang Usaha:**
+| Bidang | Sub Bidang |
+|--------|-----------|
+| **Pembangkitan** | PLTU, PLTG, PLTGU, PLTP, PLTA (Kecil & Menengah), PLTD, PLTS, PLTB, PLTBiomassa, PLTBiogas, PLTSa, BESS, EBT lainnya |
+| **Transmisi** | Jaringan TT (Tegangan Tinggi), ETT (Ekstra Tinggi), UTT (Ultra Tinggi), Gardu Induk |
+| **Distribusi** | Jaringan Tegangan Menengah (TM), Jaringan Tegangan Rendah (TR) |
+| **Pemanfaatan** | Instalasi Tegangan Tinggi, Tegangan Menengah, Tegangan Rendah |
+
+**Kualifikasi & Persyaratan SKTTK:**
+| Kualifikasi | Modal Bersih | Batas Nilai Pekerjaan | PJT | Tenaga Teknik |
+|-------------|-------------|----------------------|-----|---------------|
+| Kecil | Rp 50–250 juta | Maks Rp 1 miliar | 1 orang SKTTK Level 6 | 1 orang SKTTK Level 4 |
+| Menengah | Rp 250–500 juta | Maks Rp 2,5 miliar | 1 orang SKTTK Level 6 | 2 orang SKTTK Level 4 |
+| Besar | > Rp 500 juta | Tak terbatas | 1 orang SKTTK Level 6 | 3 orang SKTTK Level 4 |
+
+**Penting:** PJT dan Tenaga Teknik **dilarang rangkap jabatan** pada bidang & sub bidang yang sama di badan usaha lain.
+
+**Portal pengajuan SBUJPTL:** SIUJANG GATRIK — siujang.esdm.go.id
+
+Jenis usaha atau bidang mana yang sedang ingin diurus?`,
+        },
+        skttk: {
+          keywords: ["skttk", "skt tkdjk", "sertifikat kompetensi tenaga teknik ketenagalistrikan", "tenaga teknik listrik", "kompetensi listrik", "sertifikasi listrik", "level skttk", "skttk level 6", "skttk level 4", "pjt listrik", "tenaga teknik listrik", "lsk listrik", "permen esdm 6 2021", "uu 30 2009 ketenagalistrikan"],
+          answer: `**SKTTK (Sertifikat Kompetensi Tenaga Teknik Ketenagalistrikan)** adalah sertifikasi wajib bagi setiap tenaga teknik yang bekerja di sektor ketenagalistrikan, berdasarkan **UU No. 30 Tahun 2009 Pasal 44 ayat 6** dan **Permen ESDM No. 6 Tahun 2021**.
+
+Perlu dicatat: SKTTK ini **berbeda** dari SKK konstruksi (PUPR). SKTTK adalah ranah **Kementerian ESDM / Ditjen Gatrik**, dengan sistem dan LSK (Lembaga Sertifikasi Kompetensi) tersendiri.
+
+**Struktur Jenjang SKTTK (Level 1–9):**
+| Level | Kategori | Keterangan |
+|-------|----------|-----------|
+| 1–3 | Operator Dasar–Menengah | Pekerjaan teknis lapangan dasar |
+| 4–5 | Teknisi/Supervisor | Penyelia pekerjaan teknis |
+| 6 | Ahli Muda | Wajib sebagai PJT dalam SBUJPTL |
+| 7 | Ahli Madya | Pengambil keputusan teknis |
+| 8–9 | Ahli Utama/Senior | Pakar ketenagalistrikan |
+
+**Bidang SKTTK yang umum:**
+- Pembangkit Tenaga Listrik (PLTU, PLTS, PLTA, dll)
+- Transmisi & Gardu Induk
+- Distribusi Tegangan Menengah & Rendah
+- Instalasi Pemanfaatan (TT, TM, TR)
+- Pemeriksaan & Pengujian Instalasi
+
+**Proses Sertifikasi SKTTK:**
+1. Daftar ke LSK (Lembaga Sertifikasi Kompetensi) yang berlisensi ESDM
+2. Submit portofolio dan dokumen teknis
+3. Uji kompetensi oleh Asesor bersertifikat ESDM
+4. SKTTK diterbitkan, terintegrasi ke portal skttkdjk.esdm.go.id
+5. SKTTK berlaku **5 tahun** (berbeda dari SKK konstruksi yang 3 tahun)
+
+**Portal resmi:** skttkdjk.esdm.go.id
+
+Bidang ketenagalistrikan atau level SKTTK yang sedang dicari?`,
+        },
+        sbu_perbedaan: {
+          keywords: ["perbedaan sbu", "sbu pupr vs esdm", "sbu konstruksi vs listrik", "sbu lpjk vs esdm", "dua jenis sbu", "sbu mana yang diperlukan", "sbu untuk kontraktor listrik"],
+          answer: `Ini pertanyaan penting yang sering membingungkan. Ada **dua jenis SBU yang berbeda sistem dan lembaganya**:
+
+**SBU Konstruksi (di bawah PUPR/LPJK)**
+- Nama resmi: SBU (Sertifikat Badan Usaha Jasa Konstruksi)
+- Diterbitkan oleh: **LSBU** (dibentuk Asosiasi BUJK, dilisensi LPJK, diakreditasi KAN)
+- Klasifikasi: BG, BS, IN, KK, KP, PA, PB, PL
+- Tenaga ahli: Butuh **SKK** (Sertifikat Kompetensi Kerja) dari LSP berlisensi BNSP
+- Portal: SIKI LPJK
+- Regulasi: Permen PU No. 6/2025
+
+**SBUJPTL (di bawah ESDM/Gatrik)**
+- Nama resmi: SBUJPTL (Sertifikat Badan Usaha Jasa Penunjang Tenaga Listrik)
+- Diterbitkan oleh: Lembaga Sertifikasi Badan Usaha ESDM (PT SKI, dll)
+- Klasifikasi: Pembangkitan, Transmisi, Distribusi, Instalasi Pemanfaatan
+- Tenaga ahli: Butuh **SKTTK** (Sertifikat Kompetensi Tenaga Teknik Ketenagalistrikan)
+- Portal: SIUJANG Gatrik (siujang.esdm.go.id)
+- Regulasi: Permen ESDM No. 12 Tahun 2021
+
+**Kapan perlu keduanya?**
+Kontraktor yang mengerjakan proyek bangunan gedung sekaligus instalasi listrik di dalamnya — bisa jadi perlu SBU PUPR (untuk konstruksi gedungnya) DAN SBUJPTL (untuk instalasi listriknya).
+
+Bidang usaha yang Anda jalankan apa? Saya bisa bantu tentukan mana yang diperlukan.`,
         },
         sbu_subklasifikasi: {
           keywords: ["subklasifikasi sbu", "sub klasifikasi", "kode sbu", "bg001", "bg002", "bs001", "bs002", "bangunan gedung sbu", "bangunan sipil sbu", "instalasi sbu", "konstruksi khusus sbu", "kk001", "in001", "pb001", "pl001", "kp001", "pa001", "daftar subklasifikasi", "kode klasifikasi", "klasifikasi sbu", "spesialis sbu", "sbu spesialis", "sbu umum"],
