@@ -73,6 +73,10 @@ const moduleLinks: Record<string, string> = {
   "Laporan": "/projects",
   "Mini Apps": "/mini-apps",
   "Kalkulator": "/mini-apps",
+  "Generator Dokumen": "/doc-generator",
+  "Doc Generator": "/doc-generator",
+  "Surat Penawaran": "/doc-generator",
+  "Template Dokumen": "/doc-generator",
   "AI Hub": "/agent-hub",
 };
 
