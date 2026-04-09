@@ -772,6 +772,31 @@ Jika ada dokumen atau proses yang masih mengacu ke Permen PUPR 8/2022, sebaiknya
 Ada hal spesifik terkait SBU yang ingin ditanyakan lebih lanjut?`
         },
         {
+          trigger: ["izin lingkungan", "izin amdal", "izin ukl upl", "izin pplh", "surat izin lingkungan"],
+          response: `Perlu saya luruskan — sejak **UU Cipta Kerja (UU No. 11 Tahun 2020)** dan **PP No. 22 Tahun 2021**, istilah "Izin Lingkungan" sudah tidak ada lagi.
+
+Sebagai gantinya, sekarang sistemnya adalah:
+
+- **Persetujuan Lingkungan** (bukan Izin Lingkungan) — merupakan bagian dari Perizinan Berusaha (NIB) via OSS, bukan produk tersendiri
+- **AMDAL/UKL-UPL/SPPL** masih tetap ada sebagai dokumen kajian lingkungan, tapi hasilnya berupa **Persetujuan Lingkungan** yang terintegrasi di NIB
+
+Jadi kalau ada pihak yang masih menyebut "Izin Lingkungan", itu mengacu ke regulasi lama (sebelum 2021). Regulasi yang berlaku sekarang adalah PP 22/2021.
+
+Yang sedang diproses untuk kegiatan/proyek apa?`
+        },
+        {
+          trigger: ["amdal tidak perlu", "amdal opsional", "proyek kecil tidak amdal", "konstruksi tanpa amdal"],
+          response: `Perlu dicermati — tidak semua proyek butuh AMDAL, tapi **semua kegiatan usaha wajib memiliki dokumen lingkungan** dalam salah satu dari 3 tingkatan berdasarkan **PermenLHK No. 4 Tahun 2021**:
+
+- **AMDAL** → dampak penting (proyek besar, berisiko tinggi)
+- **UKL-UPL** → dampak menengah
+- **SPPL (Surat Pernyataan Pengelolaan Lingkungan)** → skala sangat kecil
+
+Jadi "tidak perlu AMDAL" bukan berarti bebas dari kewajiban dokumen lingkungan. Yang benar adalah "cukup UKL-UPL" atau "cukup SPPL" — tergantung skala dan jenis kegiatannya.
+
+Jenis proyek atau kegiatan yang sedang direncanakan?`
+        },
+        {
           trigger: ["skk untuk listrik", "skk ketenagalistrikan", "skk untuk kontraktor listrik", "pakai skk untuk pekerjaan listrik"],
           response: `Perlu saya luruskan — untuk pekerjaan di **sektor ketenagalistrikan (ESDM)**, sertifikasi yang dibutuhkan bukan SKK, melainkan **SKTTK (Sertifikat Kompetensi Tenaga Teknik Ketenagalistrikan)**.
 
@@ -1438,6 +1463,172 @@ Ada yang perlu dibantu dengan akunnya?`,
 Kalau mau diskusi lebih dalam soal teknis, bisa juga lewat OpenClaw Agent Hub di /agent-hub yang aktif 24/7.
 
 Ada yang ingin segera Anda konsultasikan?`,
+        },
+        skup_migas: {
+          keywords: ["skup migas", "skup", "sbu migas", "usaha penunjang migas", "usaha penunjang minyak gas", "kontraktor migas", "jasa migas", "jasa penunjang migas", "permen esdm 14 2018", "skt migas", "klasifikasi migas", "bintang skup", "migas esdm", "sertifikat migas"],
+          answer: `**SKUP Migas (Surat Kemampuan Usaha Penunjang Minyak dan Gas Bumi)** adalah sertifikat legalitas bagi perusahaan jasa penunjang di sektor migas, berdasarkan **Permen ESDM No. 14 Tahun 2018**. SKUP Migas menggantikan SKT (Surat Keterangan Terdaftar) yang sudah tidak berlaku.
+
+**3 Klasifikasi Usaha Penunjang Migas:**
+
+**1. Jasa Konstruksi Migas**
+| Sub-Bidang | Keterangan |
+|-----------|-----------|
+| Jasa Konsultansi Konstruksi | Perencanaan & pengawasan konstruksi fasilitas migas |
+| Jasa Pekerjaan Konstruksi | Mekanikal, elektrikal, sipil, gedung penunjang migas |
+| Jasa Konstruksi Terintegrasi | EPC (Engineering, Procurement & Construction) migas |
+
+**2. Jasa Non-Konstruksi Migas**
+- Jasa Geologi & Geofisika (eksplorasi, survei seismik)
+- Jasa Pemboran (pengeboran sumur migas)
+- Jasa Reservoir (manajemen sumur produksi)
+- Jasa Produksi (pengelolaan fasilitas produksi)
+- Jasa Pengolahan (kilang, pemurnian, LNG)
+- Jasa Operasi & Pemeliharaan
+- Jasa Inspeksi Teknis & Pengujian
+- Jasa Lingkungan
+- Jasa Keselamatan Migas
+
+**3. Usaha Industri Penunjang Migas**
+Perusahaan manufaktur dalam negeri yang memproduksi peralatan/material untuk industri migas.
+
+**Sistem Kualifikasi SKUP (Bintang):**
+| Level | Keterangan |
+|-------|-----------|
+| Bintang 1 | Pengajuan awal (default baru daftar) |
+| Bintang 2–5 | Naik setelah memenuhi persyaratan tambahan (kapasitas, track record, modal, SDM) |
+
+**Penilaian mencakup:**
+- Aspek Legal (status usaha, finansial, NPWP, NIB)
+- Aspek Teknis (kapasitas produksi, sistem manajemen)
+- Jaringan pemasaran & purna jual
+
+**Portal:** perizinan.migas.esdm.go.id
+
+Jenis usaha migas yang ingin diproses? Saya bisa bantu arahkan klasifikasi yang tepat.`,
+        },
+        iujp_minerba: {
+          keywords: ["iujp", "sbu minerba", "sbu tambang", "izin usaha jasa pertambangan", "kontraktor tambang", "jasa pertambangan", "skt pertambangan", "permen esdm 34 2017", "pp 96 2021", "batubara jasa", "tambang jasa penunjang", "inti pertambangan", "non inti pertambangan", "minerba esdm"],
+          answer: `Untuk perusahaan jasa di sektor **pertambangan mineral dan batubara**, ada dua jenis perizinan di bawah **Ditjen Minerba ESDM**:
+
+---
+
+**A. IUJP (Izin Usaha Jasa Pertambangan) — Kegiatan INTI**
+Wajib untuk kegiatan yang langsung terkait proses penambangan.
+
+| Bidang | Sub-Bidang/Kegiatan |
+|--------|---------------------|
+| Konsultasi & Perencanaan | Studi kelayakan, perencanaan tambang, eksplorasi geologi |
+| Penambangan | Pembongkaran, penggalian, pemuatan, pengangkutan batubara, land clearing, overburden removal (pengupasan tanah penutup) |
+| Pengangkutan & Penjualan | Hauling, conveyor, tongkang |
+| Reklamasi & Pascatambang | Revegetasi, penataan lahan bekas tambang |
+| Teknologi Informasi Pertambangan | Sistem monitoring, telemetri tambang |
+
+**B. SKT Pertambangan — Kegiatan NON-INTI**
+Untuk kegiatan pendukung tidak langsung: catering, penyediaan alat berat, keamanan, transportasi, medis, dll.
+
+**Dasar Hukum:**
+- PP No. 96 Tahun 2021 tentang Pelaksanaan Kegiatan Usaha Pertambangan Minerba
+- PP No. 25 Tahun 2024 (perubahan PP 96/2021)
+- Permen ESDM No. 5 Tahun 2021 tentang Standar Perizinan Berusaha Berbasis Risiko Sektor ESDM
+
+**Catatan Penting:**
+Untuk pekerjaan **konstruksi infrastruktur tambang** (jalan hauling permanen, gedung kantor tambang, fasilitas pelabuhan batubara), biasanya juga diperlukan **SBU konstruksi PUPR/LPJK** secara bersamaan dengan IUJP.
+
+Portal pengajuan: melalui **OSS RBA** (oss.go.id) dan terintegrasi ke sistem Minerba.
+
+Kegiatan pertambangan yang sedang ditekuni di bidang apa?`,
+        },
+        ebtke: {
+          keywords: ["ebtke", "energi baru terbarukan", "energi terbarukan", "konservasi energi", "plts", "plta", "pltb", "pltbm", "bioenergi", "surya", "angin", "tenaga air", "geothermal", "panas bumi", "energi surya", "solar panel", "panel surya"],
+          answer: `**EBTKE (Energi Baru Terbarukan dan Konservasi Energi)** adalah subdirektorat ESDM yang menangani seluruh sumber energi terbarukan dan efisiensi energi di Indonesia.
+
+**Klasifikasi Pembangkit EBT (Energi Baru Terbarukan):**
+| Jenis Pembangkit | Singkatan | Sumber Energi |
+|-----------------|-----------|---------------|
+| Pembangkit Listrik Tenaga Surya | PLTS | Panel fotovoltaik |
+| Pembangkit Listrik Tenaga Bayu | PLTB | Angin (wind turbine) |
+| Pembangkit Listrik Tenaga Air | PLTA/PLTMH | Air (skala besar & mikro-hidro) |
+| Pembangkit Listrik Tenaga Panas Bumi | PLTP | Geothermal |
+| Pembangkit Listrik Tenaga Biomassa | PLTBm | Kayu, sekam padi, dll |
+| Pembangkit Listrik Tenaga Biogas | PLTBg | Biogas dari limbah organik |
+| Pembangkit Listrik Tenaga Sampah | PLTSa | Waste-to-Energy |
+| Battery Energy Storage System | BESS | Penyimpan energi |
+
+**Relevansi untuk Kontraktor/Usaha:**
+- Perusahaan yang mengerjakan proyek **pembangunan/pemasangan PLTS, PLTA, PLTB, dll** → butuh **SBUJPTL** bidang Pembangkitan, subklasifikasi sesuai jenis pembangkit (lihat daftar di SBUJPTL)
+- Pekerja teknisnya wajib punya **SKTTK** (level sesuai skala proyek)
+- Untuk proyek pembangkit skala besar, perlu juga **AMDAL/UKL-UPL** dan **Persetujuan Teknis** dari KLHK
+
+**Regulasi kunci EBTKE:**
+- Permen ESDM No. 26 Tahun 2021 (PLTS Atap)
+- Permen ESDM No. 4 Tahun 2020 (pengembangan EBT)
+- UU No. 30 Tahun 2007 tentang Energi
+- Perpres No. 112 Tahun 2022 (percepatan EBT)
+
+Portal: ebtke.esdm.go.id
+
+Jenis proyek energi terbarukan yang sedang direncanakan atau dijalani?`,
+        },
+        amdal_lingkungan: {
+          keywords: ["amdal", "upaya pengelolaan lingkungan", "ukl upl", "sppl", "dokumen lingkungan", "analisis dampak lingkungan", "kajian lingkungan", "izin lingkungan", "persetujuan lingkungan", "permen lhk 18 2021", "pp 22 2021", "sertifikasi amdal", "ktpa", "atpa", "penyusun amdal", "lpjp amdal", "klhk"],
+          answer: `**AMDAL (Analisis Mengenai Dampak Lingkungan Hidup)** adalah kajian wajib untuk proyek-proyek yang berpotensi berdampak penting terhadap lingkungan — diatur dalam **PP No. 22 Tahun 2021** dan turunannya.
+
+**Jenis Dokumen Lingkungan (Berdasarkan Skala Dampak):**
+| Jenis | Untuk | Dasar Hukum |
+|-------|-------|-------------|
+| **AMDAL** | Kegiatan berdampak penting (proyek besar: pabrik, tambang, jalan tol, PLTU, dll) | PP 22/2021 + PermenLHK 4/2021 |
+| **UKL-UPL** | Kegiatan berdampak tidak penting/menengah | PP 22/2021 |
+| **SPPL** | Kegiatan skala kecil/mikro tanpa dampak signifikan | PP 22/2021 |
+
+**Sertifikasi Kompetensi Penyusun AMDAL (PermenLHK No. 18/2021):**
+| Jabatan | Kode | Kewajiban |
+|---------|------|-----------|
+| **KTPA** — Ketua Tim Penyusun AMDAL | KTPA | Wajib lulus uji kompetensi Lampiran I PermenLHK 18/2021 |
+| **ATPA** — Anggota Tim Penyusun AMDAL | ATPA | Wajib lulus uji kompetensi Lampiran II PermenLHK 18/2021 |
+
+**LPJP-AMDAL** = Lembaga Penyedia Jasa Penyusun AMDAL — perusahaan konsultan lingkungan yang teregistrasi KLHK.
+
+**Proses Dokumen Lingkungan:**
+1. Pra-screening: tentukan jenis dokumen (AMDAL/UKL-UPL/SPPL) berdasarkan PermenLHK 4/2021
+2. Penyusunan dokumen oleh Tim KTPA + ATPA bersertifikat
+3. Penilaian/pemeriksaan oleh Komisi Penilai AMDAL atau DPLH
+4. Penerbitan **Persetujuan Lingkungan** (terintegrasi dalam NIB via OSS)
+
+Proyek apa yang memerlukan dokumen lingkungan? Saya bisa bantu tentukan jenis dokumen yang sesuai.`,
+        },
+        pertek_slo: {
+          keywords: ["persetujuan teknis", "pertek", "slo", "sertifikat laik operasi", "izin lingkungan", "baku mutu emisi", "baku mutu air limbah", "pengendalian pencemaran", "permen lhk 5 2021", "pp 22 2021 lingkungan", "pengelolaan limbah b3", "limbah b3", "laik operasi"],
+          answer: `**Persetujuan Teknis (PERTEK)** dan **Sertifikat Laik Operasi (SLO)** adalah dua instrumen baru dalam sistem perizinan lingkungan hidup pasca-UU Cipta Kerja, berdasarkan **PP No. 22 Tahun 2021** dan **PermenLHK No. 5 Tahun 2021**.
+
+**Definisi Kunci:**
+
+**Persetujuan Teknis (PERTEK)**
+Persetujuan pemerintah berupa ketentuan teknis standar perlindungan dan pengelolaan lingkungan hidup, diberikan **sebelum** usaha/kegiatan beroperasi. Merupakan bagian dari proses penerbitan Persetujuan Lingkungan.
+
+Contoh PERTEK yang umum diperlukan:
+- PERTEK Pengendalian Pencemaran Air (air limbah)
+- PERTEK Pengendalian Pencemaran Udara (emisi)
+- PERTEK Pengelolaan Limbah B3
+
+**Sertifikat Laik Operasi (SLO)**
+Surat pernyataan pemenuhan standar lingkungan, diterbitkan **setelah** fasilitas pengelolaan lingkungan terbangun dan terverifikasi. SLO diintegrasikan ke dalam **Perizinan Berusaha** via OSS.
+
+**Regulasi Utama:**
+| Regulasi | Perihal |
+|---------|---------|
+| PP No. 22 Tahun 2021 | Penyelenggaraan Perlindungan & Pengelolaan Lingkungan Hidup |
+| PermenLHK No. 5 Tahun 2021 | Tata cara penerbitan PERTEK dan SLO pengendalian pencemaran |
+| PermenLHK No. 6 Tahun 2021 | Tata cara pengelolaan Limbah B3 |
+| PermenLHK No. 4 Tahun 2021 | Daftar usaha/kegiatan wajib AMDAL, UKL-UPL, atau SPPL |
+
+**Alur Singkat:**
+1. Tentukan dokumen lingkungan (AMDAL/UKL-UPL/SPPL)
+2. Proses **PERTEK** untuk setiap aspek teknis lingkungan yang diperlukan
+3. Bangun fasilitas pengelolaan lingkungan (IPAL, cerobong, TPS Limbah B3, dll)
+4. Verifikasi lapangan → terbitkan **SLO**
+5. SLO terintegrasi ke Persetujuan Lingkungan dan NIB
+
+Jenis industri atau proyek yang sedang membutuhkan PERTEK/SLO ini?`,
         },
         sbujptl: {
           keywords: ["sbujptl", "sbu esdm", "sbu ketenagalistrikan", "sbu listrik", "jasa penunjang tenaga listrik", "jptl", "kontraktor listrik", "izin usaha listrik", "sertifikat badan usaha listrik", "sbujptl kecil", "sbujptl menengah", "sbujptl besar", "siujang", "siujang esdm", "siujang gatrik", "permen esdm 12", "uu 30 2009"],
