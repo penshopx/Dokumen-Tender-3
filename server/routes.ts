@@ -1482,26 +1482,329 @@ Apakah Anda sudah punya NIB, atau ini dari nol? Itu bisa menentukan langkah mana
 Mana yang paling dibutuhkan sekarang? Saya bisa bantu arahkan lembaga sertifikasi yang tepat.`,
         },
         tender: {
-          keywords: ["tender", "dokumen tender", "pengadaan", "penawaran", "boq", "rab", "e-purchasing", "perpres 46", "perpres 16"],
-          answer: `Dunia pengadaan sekarang sudah berubah sejak Perpres 46/2025 keluar menggantikan Perpres 16/2018. Salah satu perubahan besar adalah naiknya batas pengadaan langsung ke Rp 200 juta — artinya tender formal baru mulai di atas angka itu.
+          keywords: ["tender", "dokumen tender", "pengadaan", "penawaran", "boq", "rab", "e-purchasing", "perpres 46", "perpres 16", "lelang", "spse", "inaproc", "lpse", "evaluasi penawaran", "hps", "aanwijzing", "rks", "ssuk", "sskk", "ikp", "pakta integritas", "metode pelaksanaan", "rkk", "rk3k", "jaminan penawaran", "jaminan pelaksanaan", "jaminan uang muka", "jaminan pemeliharaan", "penunjukan langsung", "pengadaan langsung"],
+          answer: `**Pengadaan Barang/Jasa Pemerintah** diatur dalam **Perpres No. 46 Tahun 2025** (perubahan kedua Perpres 16/2018), berlaku sejak 30 April 2025.
 
-Untuk dokumen tender sendiri, yang wajib ada biasanya: surat penawaran, jaminan penawaran, spesifikasi teknis, metode pelaksanaan, BOQ dan RAB, RK3K, pakta integritas, dan beberapa surat pernyataan lainnya.
+**Perubahan Kunci Perpres 46/2025:**
+| Aspek | Sebelumnya (Perpres 12/2021) | Sesudah (Perpres 46/2025) |
+|-------|----------------------------|--------------------------|
+| Penunjukan Langsung Konstruksi | Maks. Rp 200 juta | **Maks. Rp 400 juta** |
+| Penunjukan Langsung Non-Konstruksi | Maks. Rp 200 juta | Tetap Rp 200 juta |
+| Program Prioritas Presiden | Tidak ada klausul khusus | PL diperluas (Pasal 38 & 41) |
+| Fokus pengadaan | Umum | + produk dalam negeri & TKDN |
 
-Platform kami punya Generator Dokumen dengan 9 template yang bisa langsung diisi dan diunduh. Cukup input data proyek, dokumennya langsung terbentuk.
+**Metode Pengadaan Berdasarkan Nilai (Konstruksi):**
+| Nilai Paket | Metode |
+|------------|--------|
+| s/d Rp 400 juta | Penunjukan Langsung (PL) |
+| > Rp 400 juta – Rp 200 miliar | Tender/Lelang |
+| > Rp 200 miliar | Tender Internasional |
 
-Mau tanya soal strategi mengikuti tender, atau lebih ke kelengkapan dokumennya?`,
+---
+
+**Dokumen Penawaran Tender — 3 Amplop/Bagian:**
+
+**A. Dokumen Administrasi (Kelayakan Perusahaan)**
+| No | Dokumen | Keterangan |
+|----|---------|-----------|
+| 1 | Surat Penawaran Harga | Berkop, bermeterai Rp 10.000, TTD Direktur |
+| 2 | Pakta Integritas | Pernyataan bebas KKN |
+| 3 | Akta Pendirian PT + SK Kemenkumham | + semua akta perubahan |
+| 4 | NIB (Nomor Induk Berusaha) | Sesuai KBLI pekerjaan |
+| 5 | NPWP Perusahaan | Aktif |
+| 6 | KTP Direktur Utama | |
+| 7 | SBU (Sertifikat Badan Usaha) | Sesuai gred & sub-bidang paket |
+| 8 | Surat Pernyataan Tidak Pailit | |
+| 9 | Surat Pernyataan Tidak Masuk Daftar Hitam | |
+| 10 | Surat Pernyataan Tidak Terafiliasi | |
+| 11 | Data Pengalaman Perusahaan | Kontrak 3–5 tahun terakhir |
+
+**B. Dokumen Teknis**
+| No | Dokumen | Keterangan |
+|----|---------|-----------|
+| 1 | Metode Pelaksanaan Pekerjaan | Wajib untuk paket kompleks/kualifikasi besar |
+| 2 | Jadwal Pelaksanaan (Time Schedule / Kurva-S) | |
+| 3 | Daftar Personel Inti + SKK | Minimal PJT & PJSK sesuai gred SBU |
+| 4 | Daftar Peralatan Utama | Kepemilikan / sewa |
+| 5 | RKK (Rencana Keselamatan Konstruksi) | Permen PUPR 10/2021, ganti RK3K lama |
+| 6 | Spesifikasi Teknis Material | |
+
+**C. Dokumen Harga**
+| No | Dokumen | Keterangan |
+|----|---------|-----------|
+| 1 | RAB (Rencana Anggaran Biaya) | Total nilai penawaran |
+| 2 | BOQ (Bill of Quantity) | Rincian volume × harga satuan |
+| 3 | Analisa Harga Satuan Pekerjaan (AHSP) | Untuk paket tertentu |
+| 4 | Jaminan Penawaran | Untuk nilai kontrak > Rp 10 miliar |
+
+---
+
+**RKK (Rencana Keselamatan Konstruksi) — Pengganti RK3K:**
+RKK adalah nama baru untuk RK3K berdasarkan **Permen PUPR No. 10/2021**. Struktur 5 elemen SMKK:
+1. Kepemimpinan & partisipasi tenaga kerja dalam K3
+2. Perencanaan (IBPRP: Identifikasi Bahaya, Penilaian Risiko, Pengendalian)
+3. Dukungan K3 (sumber daya, kompetensi, komunikasi)
+4. Operasi K3 (SOP, APD, tanggap darurat)
+5. Evaluasi kinerja K3
+
+---
+
+**Metode Pelaksanaan Pekerjaan — Isi Wajib:**
+1. Uraian pekerjaan utama (berdasarkan bobot biaya tertinggi)
+2. Mobilisasi alat, material, dan personel
+3. Metode teknis per item pekerjaan (galian, pondasi, struktur, finishing)
+4. Jadwal pelaksanaan & Kurva-S
+5. Pengendalian mutu (QC & pengujian material)
+6. Network Planning/CPM untuk pengendalian waktu
+7. Demobilisasi & rencana serah terima
+
+---
+
+**4 Jaminan dalam Pengadaan Pemerintah:**
+| Jenis | Nilai | Berlaku | Fungsi |
+|-------|-------|---------|--------|
+| **Jaminan Penawaran** (Bid Bond) | 1–3% dari HPS | Selama proses tender | Jaminan keseriusan peserta; wajib jika nilai > Rp 10 M |
+| **Jaminan Pelaksanaan** (Performance Bond) | 5–10% dari nilai kontrak | Hingga pekerjaan selesai | Jaminan penyelesaian pekerjaan sesuai kontrak |
+| **Jaminan Uang Muka** (Advance Payment Bond) | Senilai uang muka (20–30%) | Hingga uang muka terserap | Jaminan pengembalian uang muka |
+| **Jaminan Pemeliharaan** (Maintenance Bond) | 5% dari nilai kontrak | 3–12 bulan masa pemeliharaan | Jaminan perbaikan kerusakan pasca PHO |
+
+> Jaminan dapat berupa **Bank Garansi** (dari bank umum) atau **Surety Bond** (dari perusahaan asuransi penjaminan yang disetujui LKPP).
+
+---
+
+**Pakta Integritas:**
+Pernyataan komitmen bebas KKN yang ditandatangani peserta tender. Isi pokok: tidak menerima/memberi suap, tidak mengikat perjanjian dengan peserta lain, siap dilaporkan jika melanggar.
+
+Platform kami punya Generator Dokumen untuk semua template di atas — surat penawaran, pakta integritas, RKK, metode pelaksanaan, dan surat pernyataan. Tinggal isi data, langsung jadi.
+
+Sedang persiapan tender paket apa? Saya bisa bantu cek kesiapan dokumennya.`,
         },
         proyek: {
-          keywords: ["dokumen proyek", "kontrak", "berita acara", "bast", "spmk", "laporan harian", "addendum"],
-          answer: `Dokumen proyek konstruksi itu cukup banyak dan terus bertambah dari awal sampai serah terima. Yang paling penting dimulai dari SPMK (Surat Perintah Mulai Kerja), kontrak sesuai Permen PUPR 22/2023, dan RK3K.
+          keywords: ["dokumen proyek", "kontrak", "berita acara", "bast", "spmk", "laporan harian", "addendum", "pho", "fho", "serah terima", "kontrak konstruksi", "surat perjanjian", "masa pemeliharaan", "laporan mingguan", "laporan bulanan", "mutual check", "mc0", "cco"],
+          answer: `**Dokumen Proyek Konstruksi** adalah seluruh dokumen yang harus disiapkan, dibuat, dan dikelola dari awal penandatanganan kontrak hingga serah terima akhir (FHO).
 
-Selama pelaksanaan, laporan harian, mingguan, dan bulanan perlu dibuat rutin. Berita acara kemajuan pekerjaan (mutual check) juga krusial untuk pencairan termin.
+**Alur Dokumen Proyek:**
+\`\`\`
+KONTRAK → SPMK → MC-0 → Laporan Harian/Mingguan/Bulanan
+    ↓
+ADDENDUM (jika ada perubahan)
+    ↓
+BAKP (Berita Acara Kemajuan Pekerjaan) → Pencairan Termin
+    ↓
+PHO (Serah Terima Pertama) → Masa Pemeliharaan
+    ↓
+FHO (Serah Terima Akhir) → Proyek Selesai
+\`\`\`
 
-Di akhir proyek ada dua tahap serah terima — PHO (serah terima pertama) dan FHO (serah terima akhir setelah masa pemeliharaan).
+**1. Jenis Kontrak Konstruksi:**
+| Jenis | Karakteristik | Cocok Untuk |
+|-------|--------------|------------|
+| **Harga Satuan** | Pembayaran per volume pekerjaan aktual | Pekerjaan dengan volume belum pasti |
+| **Lump Sum** | Harga tetap, semua risiko ke kontraktor | Gambar & spec sudah 100% selesai |
+| **Gabungan** | Kombinasi harga satuan + lump sum | Pekerjaan campuran |
+| **EPC (Terima Jadi)** | Kontraktor tanggung jawab penuh desain-bangun | Proyek industri/pembangkit besar |
 
-Semua template dokumen ini tersedia di Generator Dokumen platform kami. Addendum kontrak pun ada templatenya.
+**2. SPMK — Surat Perintah Mulai Kerja**
+Diterbitkan PPK setelah penandatanganan kontrak. Isi: tanggal mulai, lokasi, nama paket, periode pelaksanaan. Mobilisasi harus dimulai **paling lambat 14 hari** setelah SPMK.
+
+**3. MC-0 (Mutual Check Awal)**
+Pengukuran & pemeriksaan bersama kondisi lapangan sebelum pekerjaan dimulai. Hasil MC-0 menjadi acuan volume pekerjaan untuk penagihan.
+
+**4. Laporan Pelaksanaan (wajib rutin):**
+| Jenis | Frekuensi | Isi Pokok |
+|-------|----------|-----------|
+| **Laporan Harian** | Setiap hari kerja | Volume pekerjaan, tenaga kerja, material, cuaca, hambatan |
+| **Laporan Mingguan** | Setiap akhir pekan | Rekapitulasi harian, progres kumulatif vs rencana, Kurva-S |
+| **Laporan Bulanan** | Setiap akhir bulan | Progres fisik & keuangan, deviasi jadwal, foto dokumentasi |
+
+> Laporan harian → direkap menjadi mingguan → direkap menjadi bulanan. Laporan harian adalah fondasi semua laporan proyek.
+
+**5. BAKP — Berita Acara Kemajuan Pekerjaan (Opname / Termin)**
+Dokumen pencairan pembayaran. Dibuat bersama konsultan pengawas saat progress mencapai batas termin (misal: 30%, 60%, 100%). Isi: volume pekerjaan terlaksana, nilai tagihan, laporan foto, tanda tangan PPK & Kontraktor.
+
+**6. Addendum Kontrak**
+Perubahan kontrak yang harus dilakukan **sebelum masa kontrak berakhir**. Jenis addendum yang diizinkan:
+| Alasan Addendum | Batasan |
+|----------------|---------|
+| Perubahan volume/CCO (Contract Change Order) | Maks. ±10% dari nilai kontrak |
+| Perpanjangan waktu | Karena keadaan kahar / kesalahan PPK |
+| Perubahan spesifikasi teknis | Berdasarkan kondisi lapangan |
+| Penambahan item pekerjaan baru | Dengan negosiasi harga baru |
+
+**7. PHO — Provisional Hand Over (Serah Terima Pertama)**
+Dilakukan saat pekerjaan **100% selesai**. Proses: pemeriksaan oleh Panitia Penerima Hasil Pekerjaan → identifikasi cacat/kekurangan → perbaikan → tandatangan BAST-1. Setelah PHO: **Jaminan Pemeliharaan mulai berlaku**.
+
+**8. Masa Pemeliharaan (Warranty Period)**
+| Jenis Pekerjaan | Durasi |
+|----------------|--------|
+| Pekerjaan Gedung | 6 bulan |
+| Pekerjaan Jalan/Jembatan | 12 bulan |
+| Pekerjaan Konstruksi Lainnya | 3–12 bulan (sesuai kontrak) |
+
+Selama masa ini, kontraktor wajib memperbaiki kerusakan yang bukan akibat kelalaian pemilik.
+
+**9. FHO — Final Hand Over (Serah Terima Akhir)**
+Serah terima setelah masa pemeliharaan selesai. Setelah FHO: tanggung jawab penuh beralih ke pemilik. Jaminan Pemeliharaan dikembalikan.
+
+Semua template dokumen proyek (SPMK, BAKP, PHO, FHO, Addendum) tersedia di Generator Dokumen platform kami — tinggal isi data dan langsung cetak.
 
 Sedang di fase mana proyeknya sekarang?`,
+        },
+        jaminan_kontrak: {
+          keywords: ["jaminan kontrak", "jaminan penawaran", "jaminan pelaksanaan", "jaminan uang muka", "jaminan pemeliharaan", "bid bond", "performance bond", "bank garansi", "surety bond", "jaminan tender", "jaminan proyek", "besaran jaminan", "nilai jaminan"],
+          answer: `**Jaminan Pengadaan Barang/Jasa Pemerintah** adalah instrumen mitigasi risiko yang wajib disertakan dalam proses tender dan pelaksanaan proyek. Ada 4 jenis jaminan dengan fungsi, nilai, dan waktu berlaku yang berbeda.
+
+**Pihak-Pihak dalam Jaminan:**
+| Peran | Siapa |
+|-------|-------|
+| **Principal** | Kontraktor / Peserta Tender |
+| **Obligee** | Pemilik Proyek / PPK / Pemberi Kerja |
+| **Surety / Penjamin** | Bank Umum (Bank Garansi) atau Perusahaan Asuransi Penjaminan (Surety Bond) |
+
+**Tabel Lengkap 4 Jenis Jaminan:**
+| No | Jenis Jaminan | Nilai | Masa Berlaku | Fungsi |
+|----|--------------|-------|-------------|--------|
+| 1 | **Jaminan Penawaran** (Bid Bond / Tender Bond) | 1–3% dari nilai HPS/Penawaran | Selama proses tender | Menjamin peserta tidak mundur setelah dinyatakan menang. **Wajib hanya jika nilai kontrak > Rp 10 miliar** |
+| 2 | **Jaminan Pelaksanaan** (Performance Bond) | 5–10% dari nilai kontrak | Hingga PHO (pekerjaan 100%) | Menjamin kontraktor menyelesaikan pekerjaan sesuai kontrak |
+| 3 | **Jaminan Uang Muka** (Advance Payment Bond) | Senilai uang muka yg diterima (20–30%) | Hingga uang muka terserap habis di progres | Menjamin pengembalian uang muka jika kontrak gagal |
+| 4 | **Jaminan Pemeliharaan** (Maintenance Bond) | 5% dari nilai kontrak | 3–12 bulan (masa pemeliharaan) | Menjamin perbaikan kerusakan pasca PHO sampai FHO |
+
+**Alur Jaminan dalam Proyek:**
+\`\`\`
+[TENDER] → Jaminan Penawaran → Kontrak Ditandatangani
+    ↓
+[KONTRAK] → Jaminan Penawaran dikembalikan → Jaminan Pelaksanaan diserahkan
+    ↓
+[UANG MUKA] → Jaminan Uang Muka diserahkan (senilai uang muka)
+    ↓
+[PHO] → Jaminan Pelaksanaan & Uang Muka dikembalikan → Jaminan Pemeliharaan diserahkan
+    ↓
+[FHO] → Jaminan Pemeliharaan dikembalikan
+\`\`\`
+
+**Bank Garansi vs Surety Bond:**
+| Aspek | Bank Garansi | Surety Bond |
+|-------|-------------|-------------|
+| Penerbit | Bank Umum | Perusahaan Asuransi Penjaminan |
+| Pencairan | On demand (lebih mudah dicairkan) | Verifikasi klaim lebih ketat |
+| Biaya premi | 0,5–2% per tahun | 0,3–1% per tahun (lebih murah) |
+| Jaminan aset | Diperlukan (agunan bank) | Tidak selalu diperlukan |
+| Regulasi LKPP | Keduanya diterima |
+
+**Pencairan Jaminan (oleh Obligee) terjadi jika:**
+- Peserta tender menang tapi mengundurkan diri (Jaminan Penawaran)
+- Pekerjaan tidak selesai sesuai kontrak (Jaminan Pelaksanaan)
+- Uang muka tidak diserap / kontrak gagal (Jaminan Uang Muka)
+- Kontraktor tidak memperbaiki kerusakan di masa pemeliharaan (Jaminan Pemeliharaan)
+
+Nilai jaminan yang ingin dihitung? Gunakan Mini Apps Kalkulator Jaminan di platform kami — langsung otomatis tanpa perlu menghitung manual.`,
+        },
+        metode_pelaksanaan: {
+          keywords: ["metode pelaksanaan", "isi metode pelaksanaan", "metode kerja", "cara pengerjaan", "sistematika metode", "metode konstruksi", "network planning", "kurva s", "cpm konstruksi", "mobilisasi demobilisasi"],
+          answer: `**Metode Pelaksanaan Pekerjaan** adalah dokumen teknis yang menjelaskan bagaimana kontraktor akan melaksanakan pekerjaan — mulai dari persiapan, mobilisasi, urutan pekerjaan utama, hingga serah terima.
+
+**Kapan Metode Pelaksanaan Wajib Disertakan?**
+Berdasarkan Dokumen Pemilihan LKPP: **wajib untuk pekerjaan bersifat kompleks dan/atau paket dengan kualifikasi usaha besar (M1, M2, B1, B2)**. Untuk paket kecil biasanya tidak diwajibkan, tapi tetap dinilai secara teknis jika dilampirkan.
+
+**Sistematika Standar Metode Pelaksanaan:**
+
+**BAB I — PENDAHULUAN**
+- Latar Belakang & Maksud-Tujuan
+- Data Proyek (nama paket, lokasi, nilai, durasi)
+- Peta Lokasi Pekerjaan
+
+**BAB II — LINGKUP PEKERJAAN**
+- Uraian Pekerjaan Utama (berdasarkan item dengan bobot biaya tertinggi)
+- Uraian Pekerjaan Penunjang
+- Volume & Satuan Pekerjaan
+
+**BAB III — METODE PENYELESAIAN PEKERJAAN**
+| Tahap | Uraian |
+|-------|--------|
+| **Persiapan** | Mobilisasi alat & personel, direksi keet, papan nama proyek, pengukuran MC-0 |
+| **Pekerjaan Sipil/Struktur** | Galian, pondasi, bekisting, pengecoran, curing beton |
+| **Pekerjaan Arsitektur** | Pasangan bata, plesteran, acian, kusen, finishing |
+| **Pekerjaan MEP** | Instalasi mekanikal, elektrikal, perpipaan |
+| **Pengendalian Mutu** | Pengujian material (slump test, uji tekan beton, CBR tanah) |
+| **Pengendalian K3** | Penggunaan APD, safety briefing, UKK (Unit Keselamatan Konstruksi) |
+| **Demobilisasi** | Pembersihan lapangan, pengangkutan sisa material |
+
+**BAB IV — JADWAL PELAKSANAAN**
+- Time Schedule (Bar Chart)
+- Kurva-S (rencana progres kumulatif vs aktual)
+- Network Planning / CPM (untuk paket kompleks)
+- Jadwal Penggunaan Alat
+- Jadwal Penggunaan Material
+- Jadwal Personel
+
+**BAB V — ORGANISASI PROYEK**
+- Struktur Organisasi Pelaksanaan
+- Tugas & Tanggung Jawab per Jabatan
+- Daftar Personel Inti + Sertifikat SKK
+
+**Pengendalian Waktu dengan Kurva-S:**
+Kurva-S menggambarkan progress pekerjaan kumulatif vs waktu. Jika grafik realisasi berada di atas kurva rencana = ahead (lebih cepat dari target). Jika di bawah = behind (terlambat). Digunakan setiap minggu untuk laporan kemajuan.
+
+Perlu template metode pelaksanaan untuk jenis pekerjaan tertentu? Generator Dokumen kami bisa membantu menyusunnya berdasarkan data paket Anda.`,
+        },
+        rkk_smkk: {
+          keywords: ["rkk", "smkk", "rk3k", "rencana keselamatan konstruksi", "ibprp", "k3 konstruksi", "keselamatan konstruksi", "permen pupr 10 2021", "ukk", "unit keselamatan konstruksi", "sistematika rkk", "isi rkk"],
+          answer: `**RKK (Rencana Keselamatan Konstruksi)** adalah dokumen wajib yang harus dilampirkan dalam dokumen penawaran teknis setiap tender pekerjaan konstruksi, berdasarkan **Permen PUPR No. 10 Tahun 2021** tentang SMKK.
+
+> RKK adalah nama baru dari RK3K (Rencana Keselamatan dan Kesehatan Kerja Kontrak). Sejak Permen PUPR 10/2021 berlaku, istilah RK3K **sudah tidak digunakan lagi**.
+
+**Struktur Dokumen SMKK secara keseluruhan:**
+- Rancangan Konseptual SMKK
+- **RKK (Rencana Keselamatan Konstruksi)** ← dokumen untuk tender
+- RMPK (Rencana Mutu Pelaksanaan Konstruksi)
+- Program Mutu
+- RKPPL (Rencana Kerja Pengelolaan Pemantauan Lingkungan)
+- RMLLP (Rencana Manajemen Lalu Lintas Pekerjaan)
+
+**Format RKK — 5 Elemen SMKK:**
+
+**ELEMEN 1 — Kepemimpinan & Partisipasi Tenaga Kerja**
+- Kebijakan K3 perusahaan (ditandatangani pimpinan)
+- Struktur Organisasi UKK (Unit Keselamatan Konstruksi)
+- Pakta Komitmen Keselamatan Konstruksi
+
+**ELEMEN 2 — Perencanaan Keselamatan Konstruksi**
+| Sub-Elemen | Isi |
+|-----------|-----|
+| **IBPRP** | Tabel Identifikasi Bahaya, Penilaian Risiko & Pengendalian per aktivitas pekerjaan |
+| Rencana Tindakan | Sasaran K3, program K3, penanggung jawab per risiko |
+| Pemenuhan Peraturan | Daftar regulasi K3 yang berlaku di proyek |
+
+**Cara Mengisi Tabel IBPRP:**
+| No | Aktivitas | Bahaya yang Teridentifikasi | Risiko | Tingkat Risiko | Pengendalian | Penanggung Jawab |
+|----|-----------|--------------------------|--------|---------------|--------------|-----------------|
+| 1 | Pekerjaan galian | Longsor, pekerja terjatuh | Cedera/kematian | Tinggi | Pengamanan tepi, rambu K3, APD lengkap | Pelaksana |
+
+**ELEMEN 3 — Dukungan Keselamatan Konstruksi**
+- Sumber daya K3 (anggaran, SDM, peralatan safety)
+- Kompetensi personel K3 (SKK Keselamatan Konstruksi)
+- Komunikasi K3 (safety briefing, toolbox meeting)
+- Dokumentasi K3
+
+**ELEMEN 4 — Operasi Keselamatan Konstruksi**
+- SOP & Instruksi Kerja per jenis pekerjaan berisiko
+- Daftar APD (Alat Pelindung Diri) yang diperlukan
+- Izin Kerja (Work Permit) untuk pekerjaan berbahaya
+- Rencana Tanggap Darurat (termasuk jalur evakuasi, kotak P3K, petugas P3K)
+
+**ELEMEN 5 — Evaluasi Kinerja SMKK**
+- Inspeksi K3 berkala
+- Pelaporan & investigasi kecelakaan
+- Tinjauan manajemen K3
+
+**Tingkat Risiko Proyek (Permen PUPR 10/2021):**
+| Risiko | Kriteria | Kewajiban |
+|--------|---------|-----------|
+| **Kecil** | Pekerjaan sederhana, tidak melibatkan pekerjaan berbahaya | RKK ringkas |
+| **Sedang** | Ada pekerjaan ketinggian / ruang terbatas | RKK lengkap |
+| **Besar** | Ada pekerjaan sprialatan berat, pembongkaran, terowongan, kelistrikan | RKK lengkap + Ahli K3 Konstruksi bersertifikat |
+
+Template RKK siap pakai tersedia di Generator Dokumen platform kami — diisi sesuai data paket pekerjaan Anda.`,
         },
         mini_apps: {
           keywords: ["mini apps", "kalkulator", "tools", "hitung", "analisis tender", "go no go", "jaminan", "denda"],
