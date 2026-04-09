@@ -27,7 +27,7 @@ export function FloatingChatButton() {
             <span className="font-semibold text-sm">AI Chat</span>
           </div>
           <p className="text-xs text-muted-foreground">
-            Buat apa saja draft dokumen tender dan proyek
+            Buat apa saja draft dokumen perusahaan: legalitas, perijinan, sertifikasi, tender dan proyek
           </p>
         </div>
       )}
