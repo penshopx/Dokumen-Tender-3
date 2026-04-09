@@ -288,9 +288,9 @@ export default function LandingPage() {
               { 
                 icon: Search, color: "text-amber-500 bg-amber-50 border-amber-100",
                 title: "Tidak Paham Regulasi yang Terus Berubah",
-                stat: "5+ regulasi baru/tahun",
-                desc: "Sejak UUJK No.2/2017, telah terbit Perpres 12/2021, Permen PUPR 8/2022 (SBU), dan berbagai SE LPJK. Banyak perusahaan masih menggunakan panduan lama yang sudah tidak berlaku.",
-                tags: ["UUJK 2017", "Perpres 12/2021", "Permen PUPR 8/2022"]
+                stat: "6+ regulasi baru/tahun",
+                desc: "Sejak 2024–2025: Perpres 46/2025 (pengadaan), Permen PU 6/2025 (SBU), PP 28/2025 (OSS-RBA), SK Dirjen 114/2024 (SKK) — semua berubah. Banyak perusahaan masih menggunakan panduan lama yang sudah tidak berlaku.",
+                tags: ["Perpres 46/2025", "Permen PU 6/2025", "PP 28/2025"]
               },
               { 
                 icon: FolderOpen, color: "text-slate-500 bg-slate-50 border-slate-100",
@@ -688,12 +688,12 @@ export default function LandingPage() {
                 title: "Tender Intelligence Center",
                 badge: "Premium",
                 badgeColor: "bg-purple-100 text-purple-700",
-                desc: "Analisis komprehensif sebelum Anda memutuskan ikut tender. Meliputi: Go/No-Go scoring (7 dimensi), compliance matrix builder per dokumen pemilihan, analisis kekuatan penawaran vs. estimasi pesaing, risk register tender, dan checklist final submission berbasis Perpres 12/2021.",
+                desc: "Analisis komprehensif sebelum Anda memutuskan ikut tender. Meliputi: Go/No-Go scoring (7 dimensi), compliance matrix builder, evaluasi sistem gugur/nilai/EBLUP, cek TKDN, panduan LPSE/SPSE, dan checklist final submission berbasis Perpres 46/2025.",
                 highlights: [
                   "Go/No-Go scoring 7 dimensi",
-                  "Compliance matrix builder otomatis",
-                  "Risk register & mitigasi tender",
-                  "Post-mortem analisis tender gagal"
+                  "Panduan daftar & pakai LPSE/SPSE",
+                  "TKDN checker & surat dukungan bank",
+                  "Evaluasi sistem gugur, nilai & EBLUP"
                 ]
               },
             ].map((feat, idx) => {
@@ -1259,24 +1259,24 @@ export default function LandingPage() {
                 <div className="flex-1 space-y-3 text-xs font-mono overflow-hidden">
                   <div className="flex justify-end">
                     <div className="bg-indigo-600 text-white rounded-xl rounded-tr-sm px-3 py-2 max-w-[85%] text-[11px] leading-relaxed">
-                      Buatkan surat penawaran untuk tender pengadaan gedung senilai Rp 4,8 miliar. Perusahaan: PT Bangun Nusantara, SBU M1.
+                      Buatkan surat penawaran untuk tender gedung Rp 4,8 miliar. Perusahaan: PT Bangun Nusantara, SBU M1. Juga buatkan addendum jika nanti ada perubahan nilai.
                     </div>
                   </div>
                   <div className="bg-white/5 border border-white/10 rounded-xl rounded-tl-sm px-3 py-3 max-w-[95%] text-[10px] text-slate-300 leading-relaxed space-y-1">
-                    <p className="text-indigo-400 font-bold text-[10px] mb-1.5">📄 Draft Surat Penawaran — Perpres 12/2021</p>
+                    <p className="text-indigo-400 font-bold text-[10px] mb-1.5">📄 Draft Surat Penawaran — Perpres 46/2025</p>
                     <p className="text-slate-400 font-semibold">KOP SURAT PT BANGUN NUSANTARA</p>
                     <p>No: [001]/SP/BN/[Bulan]/[Tahun]</p>
-                    <p className="text-slate-500">Kepada Yth. Panitia Pengadaan Pembangunan Gedung [Nama Paket] Perihal: Penawaran Harga...</p>
-                    <p className="text-slate-400 mt-1">Dengan hormat, yang bertanda tangan di bawah ini kami dari PT Bangun Nusantara, berdasarkan dokumen pengadaan yang kami pelajari, dengan ini mengajukan penawaran harga sebagai berikut...</p>
-                    <p className="text-emerald-400 font-bold text-[10px] mt-2">✓ Draft selesai • Format Perpres 12/2021 • Siap export Word/PDF</p>
+                    <p className="text-slate-500">Kepada Yth. Pokja Pengadaan Pembangunan Gedung [Nama Paket] · Nilai: Rp 4.800.000.000</p>
+                    <p className="text-slate-400 mt-1">Yang bertanda tangan di bawah ini, atas nama PT Bangun Nusantara (SBU Gred M1), dengan ini mengajukan penawaran harga sebesar...</p>
+                    <p className="text-emerald-400 font-bold text-[10px] mt-2">✓ Draft selesai • Perpres 46/2025 • + Template Addendum Kontrak tersedia</p>
                   </div>
                   <div className="flex justify-end">
                     <div className="bg-indigo-600/60 text-white/80 rounded-xl rounded-tr-sm px-3 py-1.5 text-[11px]">
-                      Tambahkan klausul jaminan penawaran dan pakta integritas
+                      Cek juga apakah nilai ini butuh TKDN dan cara daftar LPSE
                     </div>
                   </div>
                   <div className="bg-white/5 border border-white/10 rounded-xl rounded-tl-sm px-3 py-2 max-w-[85%] text-[10px] text-slate-400 leading-relaxed">
-                    Menambahkan klausul Jaminan Penawaran (Ps. 67 Perpres 12/2021) dan Pakta Integritas standar LKPP... ✓
+                    Pekerjaan konstruksi Rp 4,8M → wajib TKDN (PP 29/2018). Panduan daftar LPSE + SIKaP disiapkan... ✓
                   </div>
                 </div>
                 <div className="mt-3 flex items-center gap-2 bg-white/5 border border-white/10 rounded-lg px-3 py-2">
@@ -1333,9 +1333,9 @@ export default function LandingPage() {
                   icon: Award, gradient: "from-amber-500 to-orange-700",
                   tag: "GPT Sertifikasi SBU & SKK",
                   title: "GPT Dokumen SBU & SKK",
-                  desc: "Optimasi dan penulisan dokumen sertifikasi yang sesuai persyaratan LPJK, BNSP, dan asosiasi konstruksi berdasarkan Permen PUPR 8/2022.",
+                  desc: "Optimasi dan penulisan dokumen sertifikasi sesuai persyaratan LPJK, BNSP, dan asosiasi konstruksi berdasarkan Permen PU 6/2025 (SBU) dan SK Dirjen 114/2024 (SKK).",
                   docs: [
-                    "Surat Permohonan SBU ke LPJK & Asosiasi",
+                    "Surat Permohonan SBU ke LSBU & Asosiasi BUJK",
                     "Surat Pernyataan Kebenaran Data Perusahaan",
                     "CV Tenaga Ahli (format SIKI LPJK — terstruktur)",
                     "Portofolio Pengalaman Perusahaan (format LPJK)",
@@ -1343,7 +1343,7 @@ export default function LandingPage() {
                     "Surat Permohonan Uji Kompetensi (ke LSP/BNSP)",
                   ],
                   baseModel: "GPT-4o",
-                  customDomain: "SIKI LPJK, PerBNSP, Permen PUPR 8/2022",
+                  customDomain: "SIKI LPJK, PerBNSP, Permen PU 6/2025, SK Dirjen 114/2024",
                 },
                 {
                   icon: Shield, gradient: "from-teal-500 to-cyan-700",
@@ -1365,18 +1365,18 @@ export default function LandingPage() {
                   icon: FileText, gradient: "from-rose-500 to-red-700",
                   tag: "GPT Tender",
                   title: "GPT Generator Dokumen Tender",
-                  desc: "Engine paling komprehensif — menghasilkan seluruh paket dokumen penawaran sesuai Perpres 12/2021 dan format SPSE LKPP, dari surat penawaran hingga metodologi.",
+                  desc: "Engine paling komprehensif — menghasilkan seluruh paket dokumen penawaran sesuai Perpres 46/2025 dan format LPSE/SPSE LKPP, termasuk TKDN, evaluasi harga, dan panduan e-tendering.",
                   docs: [
-                    "Surat Penawaran Harga (format SPSE/Perpres 12/2021)",
+                    "Surat Penawaran Harga (format SPSE/Perpres 46/2025)",
                     "Pakta Integritas & Surat Pernyataan",
                     "Metode Pelaksanaan & Jadwal Pelaksanaan",
-                    "Spesifikasi Teknis & Shop Drawing References",
-                    "Daftar Personel + Daftar Peralatan (format tender)",
+                    "TKDN Statement & Perhitungan Komponen Lokal",
                     "Surat Dukungan Bank & Jaminan Penawaran",
                     "Analisa Harga Satuan & Rekapitulasi BOQ",
+                    "Addendum Kontrak & Klaim Keterlambatan/Force Majeure",
                   ],
                   baseModel: "GPT-4o",
-                  customDomain: "Perpres 12/2021, PerLem LKPP 12/2021, SPSE",
+                  customDomain: "Perpres 46/2025, PerLem LKPP 18/2022, LPSE/SPSE",
                 },
                 {
                   icon: FolderOpen, gradient: "from-violet-500 to-purple-700",
@@ -1453,8 +1453,8 @@ export default function LandingPage() {
                   color: "bg-rose-50 border-rose-100 hover:border-rose-300",
                   iconBg: "bg-rose-100 text-rose-600",
                   title: "Tender Document Builder",
-                  desc: "Wizard 5 langkah — isi profil perusahaan, pilih paket tender, dan sistem generate seluruh paket dokumen penawaran sesuai Perpres 12/2021 secara otomatis.",
-                  tags: ["Perpres 12/2021", "SPSE Format", "Auto-fill"],
+                  desc: "Wizard 5 langkah — isi profil perusahaan, pilih paket tender, dan sistem generate seluruh paket dokumen penawaran sesuai Perpres 46/2025 + format LPSE/SPSE secara otomatis.",
+                  tags: ["Perpres 46/2025", "LPSE Format", "Auto-fill"],
                   link: "/tender-generator",
                   cta: "Buka Generator",
                 },
@@ -1572,8 +1572,8 @@ export default function LandingPage() {
                 </p>
                 <div className="space-y-3">
                   {[
-                    { icon: BookMarked, title: "Knowledge Base Regulasi Indonesia", desc: "UUJK 2017, Perpres 12/2021, Permen PUPR 8/2022, PP 50/2012, PerBNSP, SE LPJK — diperbarui secara rutin" },
-                    { icon: FileCheck, title: "Template & Format Dokumen Terstandar", desc: "Format yang sesuai SPSE, LPJK, BNSP, BSN, dan instansi pemerintah Indonesia" },
+                    { icon: BookMarked, title: "Knowledge Base Regulasi Indonesia", desc: "UUJK 2017, Perpres 46/2025, Permen PU 6/2025, PP 28/2025, PP 50/2012, PerBNSP, SE LPJK — diperbarui terus-menerus" },
+                    { icon: FileCheck, title: "Template & Format Dokumen Terstandar", desc: "Format sesuai LPSE/SPSE, SIKI LPJK, BNSP, BSN, dan instansi pemerintah Indonesia" },
                     { icon: Users, title: "Konteks Industri Konstruksi Indonesia", desc: "Terminologi, praktik lapangan, dan kebiasaan regulasi yang spesifik untuk pasar konstruksi Indonesia" },
                     { icon: Workflow, title: "Persona & Role-Playing Spesifik", desc: "GPT berperan sebagai spesialis dokumen konstruksi — bukan generalis. Hasilnya jauh lebih tepat sasaran." },
                   ].map((item, i) => {
@@ -1597,9 +1597,9 @@ export default function LandingPage() {
                   <p className="text-indigo-400 text-xs font-bold mb-3">⚡ Perbandingan: ChatGPT Umum vs GPT Dokumentender</p>
                   <div className="space-y-3">
                     {[
-                      { q: "Format surat penawaran tender", gpt: "Format generik, perlu banyak revisi", dt: "Format Perpres 12/2021, siap submit ke SPSE" },
-                      { q: "Pasal relevan untuk kontrak", gpt: "Hukum kontrak umum / internasional", dt: "UU No.2/2017, pasal spesifik jasa konstruksi" },
-                      { q: "Persyaratan SBU", gpt: "Jawaban umum, tidak akurat", dt: "Permen PUPR 8/2022, SIKI LPJK, per gred" },
+                      { q: "Format surat penawaran tender", gpt: "Format generik, perlu banyak revisi", dt: "Format Perpres 46/2025, siap submit ke LPSE/SPSE" },
+                      { q: "Persyaratan SBU terbaru", gpt: "Jawaban umum, regulasi lama", dt: "Permen PU 6/2025 & PP 28/2025, per subklasifikasi" },
+                      { q: "Addendum & force majeure", gpt: "Template generik, tidak sesuai kontrak nasional", dt: "Klausul sesuai UU No.2/2017 & praktik Indonesia" },
                     ].map((item, i) => (
                       <div key={i} className="text-[10px]">
                         <p className="text-slate-400 font-semibold mb-1">"{item.q}"</p>
@@ -1635,22 +1635,22 @@ export default function LandingPage() {
       <section className="py-16 bg-gradient-to-br from-slate-800 to-slate-900">
         <div className="container">
           <div className="text-center mb-10">
-            <span className="text-amber-400 font-bold tracking-wide uppercase text-xs">Tren Industri 2024–2025</span>
+            <span className="text-amber-400 font-bold tracking-wide uppercase text-xs">Tren Industri 2025–2026</span>
             <h3 className="text-white text-2xl font-extrabold mt-2">Mengapa Digitalisasi Dokumen Konstruksi Tidak Bisa Ditunda</h3>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               {
                 icon: Globe,
-                title: "OSS-RBA & Digitalisasi Wajib",
-                desc: "Sejak 2022, semua perizinan usaha wajib melalui OSS-RBA. Perusahaan yang tidak adaptif secara digital tertinggal dalam proses perizinan dan mengalami lebih banyak penolakan.",
-                stat: "100% izin online"
+                title: "Regulasi Berubah Serentak di 2025",
+                desc: "Perpres 46/2025 (pengadaan), Permen PU 6/2025 (SBU), PP 28/2025 (OSS-RBA) terbit hampir bersamaan. BUJK yang tidak update dokumen dan strateginya langsung berisiko gugur administrasi.",
+                stat: "3 regulasi baru"
               },
               {
                 icon: TrendingUp,
-                title: "Anggaran Infrastruktur Terus Naik",
-                desc: "APBN 2024 mengalokasikan Rp 515T untuk infrastruktur, naik dari Rp 456T di 2023. PSN (Proyek Strategis Nasional) terus bertambah — peluang tender semakin besar bagi BUJK yang siap.",
-                stat: "+13% YoY"
+                title: "Anggaran Infrastruktur 2025",
+                desc: "APBN 2025 mengalokasikan Rp 400,3T untuk infrastruktur. PSN dan IKN terus bergulir — peluang tender makin besar bagi BUJK yang dokumennya siap dan comply.",
+                stat: "+PSN & IKN"
               },
               {
                 icon: Brain,
@@ -1660,8 +1660,8 @@ export default function LandingPage() {
               },
               {
                 icon: CheckSquare,
-                title: "Seleksi Tender Makin Ketat",
-                desc: "Permen PUPR dan peraturan LKPP terus diperbarui — persyaratan dokumen makin detail, SBU harus sesuai subklasifikasi yang spesifik, dan e-tendering mensyaratkan format digital yang tepat.",
+                title: "TKDN & e-Tendering Makin Wajib",
+                desc: "Perpres 46/2025 memperkuat wajib TKDN untuk konstruksi pemerintah. LPSE semakin canggih — peserta tender yang tidak paham alur e-procurement sering gugur di tahap teknis administrasi.",
                 stat: "68% gugur adm."
               },
             ].map((item, idx) => {
@@ -2463,7 +2463,7 @@ export default function LandingPage() {
               {
                 title: "BUJK & Kontraktor",
                 desc: "Badan Usaha Jasa Konstruksi yang membutuhkan SBU, SIUJK, dan dokumen tender untuk bisa mengikuti lelang pemerintah maupun swasta. Target utama layanan kami.",
-                needs: ["SBU Kontraktor (semua gred)", "SIUJK & perizinan operasional", "Dokumen tender Perpres 12/2021", "Upgrade & perpanjangan sertifikat"],
+                needs: ["SBU Kontraktor (semua gred)", "SIUJK & perizinan operasional", "Dokumen tender Perpres 46/2025", "Upgrade & perpanjangan sertifikat"],
                 count: "1.200+ klien"
               },
               {
@@ -2515,7 +2515,7 @@ export default function LandingPage() {
               <Badge className="mb-4">Mengapa Pilih Kami?</Badge>
               <h2 className="mb-5">Kenapa Percayakan Dokumen Usaha ke <span className="text-accent">DokumenTender.com</span>?</h2>
               <p className="text-base text-muted-foreground mb-8 leading-relaxed">
-                Kami bukan biro jasa biasa. Kami adalah platform terintegrasi yang memahami kompleksitas regulasi jasa konstruksi Indonesia — mulai dari UUJK No.2/2017, Perpres 12/2021, Permen PUPR 8/2022, PP 50/2012 K3, hingga standar LPJK dan BNSP terbaru.
+                Kami bukan biro jasa biasa. Kami adalah platform terintegrasi yang memahami kompleksitas regulasi jasa konstruksi Indonesia — mulai dari UUJK No.2/2017, Perpres 46/2025, Permen PU 6/2025, PP 28/2025, PP 50/2012 K3, hingga standar LPJK dan BNSP terbaru.
               </p>
               
               {isLoading ? (
@@ -2539,7 +2539,7 @@ export default function LandingPage() {
               <div className="mt-8 p-4 bg-white border border-slate-200 rounded-xl">
                 <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Regulasi Acuan Utama</p>
                 <div className="flex flex-wrap gap-2">
-                  {["UU No.2/2017 Jaskon", "Perpres 12/2021", "Permen PUPR 8/2022", "PP 50/2012 K3", "PerBNSP 2023", "SE LPJK 2024"].map((reg, i) => (
+                  {["UU No.2/2017 Jaskon", "Perpres 46/2025", "Permen PU 6/2025", "PP 28/2025 OSS", "PP 50/2012 K3", "SE LPJK 2024"].map((reg, i) => (
                     <span key={i} className="text-[10px] bg-slate-100 text-slate-600 border border-slate-200 px-2 py-1 rounded-md font-mono">{reg}</span>
                   ))}
                 </div>
@@ -2714,7 +2714,7 @@ export default function LandingPage() {
             <div>
               <h4 className="text-white font-bold mb-5">Regulasi & Info</h4>
               <ul className="space-y-2.5 text-sm text-slate-400">
-                {["UU No.2/2017 Jaskon", "Perpres 12/2021 Pengadaan", "Permen PUPR 8/2022 SBU", "PP 50/2012 SMK3", "SE LPJK Terbaru"].map((reg, i) => (
+                {["UU No.2/2017 Jaskon", "Perpres 46/2025 Pengadaan", "Permen PU 6/2025 SBU", "PP 28/2025 OSS-RBA", "PP 50/2012 SMK3"].map((reg, i) => (
                   <li key={i} className="text-xs font-mono bg-slate-800/50 px-2 py-1 rounded">{reg}</li>
                 ))}
               </ul>
