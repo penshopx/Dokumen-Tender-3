@@ -1296,6 +1296,70 @@ Kalau mau diskusi lebih dalam soal teknis, bisa juga lewat OpenClaw Agent Hub di
 
 Ada yang ingin segera Anda konsultasikan?`,
         },
+        sbu_subklasifikasi: {
+          keywords: ["subklasifikasi sbu", "sub klasifikasi", "kode sbu", "bg001", "bg002", "bs001", "bs002", "bangunan gedung sbu", "bangunan sipil sbu", "instalasi sbu", "konstruksi khusus sbu", "kk001", "in001", "pb001", "pl001", "kp001", "pa001", "daftar subklasifikasi", "kode klasifikasi", "klasifikasi sbu", "spesialis sbu", "sbu spesialis", "sbu umum"],
+          answer: `Berikut daftar lengkap klasifikasi dan subklasifikasi SBU berdasarkan PP No. 5 Tahun 2021 (berlaku untuk BUJKN & BUJKA):
+
+---
+**SIFAT UMUM**
+
+**BG — Bangunan Gedung** (Kualifikasi: Kecil, Menengah, Besar)
+| Kode | Subklasifikasi |
+|------|----------------|
+| BG001 | Konstruksi Gedung Hunian |
+| BG002 | Konstruksi Gedung Perkantoran |
+| BG003 | Konstruksi Gedung Industri |
+| BG004 | Konstruksi Gedung Perbelanjaan |
+| BG005 | Konstruksi Gedung Kesehatan |
+| BG006 | Konstruksi Gedung Pendidikan |
+| BG007 | Konstruksi Gedung Penginapan |
+| BG008 | Konstruksi Gedung Tempat Hiburan dan Olahraga |
+| BG009 | Konstruksi Gedung Lainnya |
+
+**BS — Bangunan Sipil**
+| Kode | Subklasifikasi | Kualifikasi |
+|------|----------------|-------------|
+| BS001 | Konstruksi Bangunan Sipil Jalan | Kecil, Menengah, Besar |
+| BS002 | Bangunan Sipil Jembatan, Jalan Layang, Fly Over, dan Underpass | Kecil, Menengah, Besar |
+| BS003 | Konstruksi Jalan Rel | Kecil, Menengah, Besar |
+| BS004 | Konstruksi Jaringan Irigasi dan Drainase | Kecil, Menengah, Besar |
+| BS005 | Konstruksi Bangunan Sipil Pengolahan Air Bersih | Kecil, Menengah, Besar |
+| BS006 | Konstruksi Bangunan Sipil Prasarana Pengolahan Limbah Padat, Cair, dan Gas | Kecil, Menengah, Besar |
+| BS007 | Konstruksi Bangunan Sipil Elektrikal | Kecil, Menengah, Besar |
+| BS008 | Konstruksi Bangunan Sipil Telekomunikasi untuk Prasarana Transportasi | Kecil, Menengah, Besar |
+| BS009 | Konstruksi Sentral Telekomunikasi | Kecil, Menengah, Besar |
+| BS010 | Konstruksi Bangunan Prasarana Sumber Daya Air | Kecil, Menengah, Besar |
+| BS011 | Konstruksi Bangunan Pelabuhan Bukan Perikanan | Kecil, Menengah, Besar |
+| BS012 | Konstruksi Bangunan Pelabuhan Perikanan | Kecil, Menengah, Besar |
+| BS013 | Konstruksi Bangunan Sipil Minyak dan Gas Bumi | Menengah, Besar |
+| BS014 | Konstruksi Bangunan Sipil Pertambangan | Menengah, Besar |
+| BS015 | Konstruksi Bangunan Sipil Panas Bumi | Menengah, Besar |
+| BS016 | Konstruksi Bangunan Sipil Fasilitas Olah Raga | Kecil, Menengah, Besar |
+| BS017 | Konstruksi Bangunan Sipil Lainnya (Ytdl) | Kecil, Menengah, Besar |
+| BS018 | Konstruksi Bangunan Sipil Fasilitas Pengolahan Produk Kimia, Petrokimia, Farmasi | Menengah, Besar |
+| BS019 | Konstruksi Bangunan Sipil Fasilitas Militer dan Peluncuran Satelit | Menengah, Besar |
+| BS020 | Konstruksi Jaringan Irigasi, Komunikasi, dan Limbah Lainnya | Kecil, Menengah, Besar |
+
+---
+**SIFAT SPESIALIS** (tidak ada batasan kualifikasi gred)
+
+**IN — Instalasi:** IN001 Mekanikal · IN002 Telekomunikasi · IN003 Peralatan Infrastruktur Pertambangan & Manufaktur · IN004 Minyak dan Gas · IN005 Navigasi Laut, Sungai, dan Udara · IN006 Elektronika · IN007 Saluran Air (Plumbing) · IN008 Pendingin dan Ventilasi Udara · IN010 Pengolahan Air untuk PLTA
+
+**KK — Konstruksi Khusus:** KK001 Pondasi · KK002 Reservoir PLTA · KK003 Intake/Control Gate/Penstock PLTA · KK004 Pelindung Pantai · KK005 Lapis Perkerasan Beton · KK006 Kedap Air, Minyak, Gas · KK007 Kedap Suara · KK008 Perkerasan Aspal · KK009 Perkerasan Berbutir · KK010 Drilling & Grouting · KK011 Rangka dan Atap · KK012 Struktur Beton · KK013 Beton Pascatarik (Post Tensioned) · KK014 Terowongan · KK015 Konstruksi Tahan Api · KK016 Kerangka Baja
+
+**KP — Konstruksi Prapabrikasi:** KP001 Gedung · KP002 Bangunan Sipil
+
+**PA — Penyewaan Peralatan:** PA001 Penyewaan Peralatan Konstruksi
+
+**PB — Penyelesaian Bangunan:** PB001 Kaca & Aluminium · PB003 Lantai, Dinding, Saniter, Plafon · PB004 Dekorasi Interior · PB005 Ornamen & Pekerjaan Seni · PB007 Pengecatan · PB009 Pembersihan & Perapihan · PB010 Lanskap & Pertamanan · PB011 Pemulihan Lahan
+
+**PL — Persiapan:** PL001 Pembongkaran · PL002 Pengerukan · PL003 Penyiapan Lahan · PL004 Pekerjaan Tanah · PL005 Pengeboran Sumur Air Tanah · PL006 Pekerjaan Utilitas · PL007 Survei Penyelidikan Lapangan · PL008 Pemasangan Perancah (Steiger)
+
+---
+Catatan penting untuk BS013, BS014, BS015, BS018, BS019 — **hanya tersedia untuk kualifikasi Menengah dan Besar** (tidak ada kualifikasi Kecil).
+
+Subklasifikasi mana yang sedang Anda cari atau ingin diajukan?`,
+        },
         kelembagaan: {
           keywords: ["lsbu", "lsp", "lpjk", "bnsp", "kan", "komite akreditasi", "lembaga sertifikasi", "siapa yang menerbitkan sbu", "siapa yang terbitkan sbu", "siapa yang terbitkan skk", "penerbit sbu", "penerbit skk", "kelembagaan sbu", "kelembagaan skk", "rantai sbu", "rantai skk"],
           answer: `Pertanyaan yang tepat — rantai kelembagaan SBU dan SKK sering disalahpahami. Ini penjelasan yang benar:
