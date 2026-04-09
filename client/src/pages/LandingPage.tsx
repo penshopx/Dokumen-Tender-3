@@ -372,7 +372,7 @@ export default function LandingPage() {
                 desc: "Sertifikasi yang menentukan perusahaan Anda bisa ikut tender mana dan di nilai berapa. Kami handle dari pengumpulan dokumen, upload SIKI, verifikasi asosiasi, hingga terbit.",
                 items: [
                   "SBU Kontraktor & Konsultan (semua sub)",
-                  "SKK Tenaga Ahli (SKA) & Terampil (SKT)",
+                  "SKK Tenaga Ahli & Tenaga Terampil",
                   "Uji Kompetensi LSP/BNSP & Pendampingan",
                   "ISO 9001 / 14001 / 45001 / 37001 & SMK3",
                   "Upgrade, perpanjangan & surveillance audit",
@@ -789,7 +789,7 @@ export default function LandingPage() {
                   { icon: Building2, title: "Agen Legalitas", desc: "NIB, OSS, KBLI, AHU, PT/CV" },
                   { icon: ShieldCheck, title: "Agen Perizinan", desc: "SIUJK, IUJK, izin sektoral" },
                   { icon: Award, title: "Agen SBU", desc: "SBU LPJK, grading, renewal" },
-                  { icon: GraduationCap, title: "Agen SKK", desc: "SKA, SKT, LSP, BNSP" },
+                  { icon: GraduationCap, title: "Agen SKK", desc: "Tenaga Ahli, Terampil, LSP/BNSP" },
                   { icon: Shield, title: "Agen ISO/SMK3", desc: "Gap analysis, implementasi" },
                   { icon: FileText, title: "Agen Tender", desc: "Go/No-Go, compliance matrix" },
                   { icon: FolderOpen, title: "Agen Proyek", desc: "Kontrak, laporan, close-out" },
@@ -1044,7 +1044,7 @@ export default function LandingPage() {
                 {
                   icon: GraduationCap, color: "from-purple-600 to-violet-700", border: "border-purple-100",
                   title: "Sertifikasi Kompetensi Kerja",
-                  sub: "SKK, SKA, SKT — Tenaga Ahli & Terampil",
+                  sub: "SKK — Tenaga Ahli & Tenaga Terampil",
                   items: [
                     "Jabatan kerja & jenjang (Junior, Madya, Utama)",
                     "Unit kompetensi sesuai SKKNI per bidang",
@@ -2468,7 +2468,7 @@ export default function LandingPage() {
               },
               {
                 title: "Tenaga Ahli & Profesional",
-                desc: "Insinyur, arsitek, dan profesional konstruksi yang membutuhkan SKK/SKA untuk syarat SBU perusahaan atau untuk meningkatkan nilai jual diri di pasar kerja.",
+                desc: "Insinyur, arsitek, dan profesional konstruksi yang membutuhkan SKK untuk syarat SBU perusahaan atau untuk meningkatkan nilai jual diri di pasar kerja.",
                 needs: ["SKK Tenaga Ahli (Muda/Madya/Utama)", "SKK Tenaga Terampil (Kelas I/II/III)", "Uji kompetensi LSP/BNSP", "Perpanjangan & upgrade SKK"],
                 count: "800+ individu"
               },

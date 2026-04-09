@@ -99,7 +99,7 @@ const coreServices = [
   { icon: Building2, label: "Legalitas Usaha", description: "PT, CV, NIB, NPWP", color: "bg-slate-600", link: "/legalitas" },
   { icon: ShieldCheck, label: "Perizinan & OSS-RBA", description: "SIUJK, IUJK, NIB, OSS", color: "bg-blue-600", link: "/oss-rba" },
   { icon: Award, label: "Sertifikasi SBU", description: "SBU Kontraktor & Konsultan", color: "bg-amber-500", link: "/sbu" },
-  { icon: GraduationCap, label: "Sertifikasi SKK", description: "SKA & SKT Tenaga Ahli", color: "bg-purple-600", link: "/skk" },
+  { icon: GraduationCap, label: "Sertifikasi SKK", description: "Tenaga Ahli & Terampil", color: "bg-purple-600", link: "/skk" },
   { icon: FileText, label: "Dokumen Tender", description: "Penawaran, BOQ, RAB", color: "bg-green-600", link: "/tender-generator" },
   { icon: FolderOpen, label: "Dokumen Proyek", description: "Kontrak, BA, Laporan", color: "bg-orange-600", link: "/proyek" },
   { icon: Zap, label: "Mini Apps", description: "Kalkulator & tools instan", color: "bg-teal-600", link: "/mini-apps" },
@@ -148,7 +148,7 @@ const modulesByStakeholder: Record<string, Array<{icon: any, label: string, desc
     { icon: ClipboardList, label: "Riwayat Dokumen", description: "Semua dokumen Anda", color: "bg-slate-500" },
   ],
   tenaga_kerja: [
-    { icon: GraduationCap, label: "Sertifikasi SKK", description: "SKA & SKT tenaga ahli", color: "bg-purple-600" },
+    { icon: GraduationCap, label: "Sertifikasi SKK", description: "Tenaga Ahli & Terampil", color: "bg-purple-600" },
     { icon: BadgeCheck, label: "Portofolio", description: "Sertifikat & pengalaman", color: "bg-blue-600" },
     { icon: FileText, label: "Dok. Kontrak", description: "Kontrak kerja & BAST", color: "bg-green-600" },
     { icon: BookMarked, label: "Generator Dokumen", description: "Buat dokumen instan", color: "bg-rose-600" },

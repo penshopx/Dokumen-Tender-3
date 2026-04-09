@@ -32,14 +32,25 @@ const regulasiSKK = [
     ],
   },
   {
+    kode: "SK Dirjen Bina Konstruksi No. 114 Tahun 2024",
+    judul: "Penetapan Jabatan Kerja & Skema Sertifikasi SKK Konstruksi (Terbaru)",
+    poin: [
+      "Menetapkan daftar jabatan kerja konstruksi yang berlaku untuk proses SKK — menggantikan daftar lama berbasis SKA/SKT.",
+      "Tidak ada lagi istilah SKA (Sertifikat Keahlian) dan SKT (Sertifikat Keterampilan) — semua menggunakan nomenklatur SKK.",
+      "Skema sertifikasi diorganisir per jabatan kerja dan jenjang KKNI (1–9), bukan per 'tingkat' seperti sebelumnya.",
+      "LSP wajib mengacu pada skema yang telah ditetapkan dalam SK ini saat melakukan asesmen dan penerbitan SKK.",
+      "SKK yang diterbitkan sebelum SK ini tetap berlaku sampai masa berlakunya habis, kemudian wajib diperpanjang menggunakan skema baru.",
+    ],
+  },
+  {
     kode: "PP No. 28 Tahun 2025",
     judul: "Peraturan Pelaksanaan Jasa Konstruksi (terbaru)",
     poin: [
-      "Memperbarui ketentuan kompetensi tenaga kerja konstruksi dari PP 22/2020.",
-      "Jenjang SKK disempurnakan: 9 jenjang KKNI (Kerangka Kualifikasi Nasional Indonesia) jenjang 1–9.",
+      "Memperbarui ketentuan kompetensi tenaga kerja konstruksi, menggantikan PP No. 22 Tahun 2020.",
+      "Jenjang SKK menggunakan 9 jenjang KKNI (Kerangka Kualifikasi Nasional Indonesia) secara konsisten.",
       "SKK menjadi syarat mutlak untuk bertindak sebagai PJT/PJB/PJBU dalam pengurusan SBU.",
       "Digitalisasi data SKK melalui integrasi SIKI LPJK ↔ OSS-RBA ↔ portal BNSP.",
-      "Kewajiban pembaruan SKK setiap 3 tahun — perpanjangan berbasis portofolio & CPD.",
+      "Masa berlaku SKK 3 tahun — perpanjangan berbasis portofolio & CPD (Continuous Professional Development).",
     ],
   },
   {
@@ -280,7 +291,8 @@ export default function SKKPage() {
             <GraduationCap className="w-5 h-5 text-purple-600" />
             <span className="font-bold text-slate-800">Sertifikasi SKK</span>
             <Badge className="text-xs bg-purple-100 text-purple-800 border border-purple-200">UUJK No. 2/2017</Badge>
-            <Badge className="text-xs bg-blue-100 text-blue-800 border border-blue-200">PP 28/2025</Badge>
+            <Badge className="text-xs bg-blue-100 text-blue-800 border border-blue-200">SK Dirjen BK No. 114/2024</Badge>
+            <Badge className="text-xs bg-slate-100 text-slate-700 border border-slate-200">PP 28/2025</Badge>
           </div>
           <div className="ml-auto flex gap-2">
             <Button variant="outline" size="sm" onClick={() => { setShowRegDetail(true); setSelectedReg(0); }} data-testid="button-reg-skk">
@@ -310,10 +322,11 @@ export default function SKKPage() {
             </h1>
             <p className="text-slate-600 leading-relaxed mb-4">
               SKK (Sertifikat Kompetensi Kerja) adalah bukti pengakuan kompetensi tenaga kerja konstruksi
-              yang diterbitkan oleh <strong>LSP terakreditasi BNSP</strong>. Berdasarkan
-              <strong> Pasal 70 UU No. 2/2017</strong> dan <strong>PP No. 28/2025</strong>,
-              setiap tenaga kerja konstruksi <span className="text-red-600 font-semibold">WAJIB</span> memiliki SKK.
-              SKK juga menjadi syarat mutlak sebagai PJT/PJB dalam pengurusan SBU LPJK.
+              yang diterbitkan oleh <strong>LSP terakreditasi BNSP</strong>. Tidak ada lagi istilah SKA atau SKT —
+              berdasarkan <strong>SK Dirjen Bina Konstruksi No. 114 Tahun 2024</strong>, semua menggunakan
+              nomenklatur SKK dengan jabatan kerja dan jenjang KKNI. Per <strong>Pasal 70 UU No. 2/2017</strong>,
+              setiap tenaga kerja konstruksi <span className="text-red-600 font-semibold">WAJIB</span> memiliki SKK
+              dan menjadi syarat mutlak PJT/PJB dalam pengurusan SBU LPJK.
             </p>
             <div className="flex flex-wrap gap-2">
               <Badge variant="outline" className="text-xs gap-1"><CheckCircle2 className="w-3 h-3 text-green-500" /> 9 Jenjang KKNI</Badge>

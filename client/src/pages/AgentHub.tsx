@@ -83,8 +83,8 @@ const AGENTS: Agent[] = [
     color: "text-purple-600",
     bgColor: "bg-purple-50",
     borderColor: "border-purple-200",
-    description: "SKK/SKA/SKT untuk tenaga ahli dan terampil — uji kompetensi, resertifikasi, BNSP.",
-    capabilities: ["SKK Tenaga Ahli (SKA)", "SKK Tenaga Terampil (SKT)", "Uji kompetensi LSP/BNSP", "Perpanjangan & upgrade SKK"],
+    description: "SKK untuk tenaga ahli dan terampil sesuai SK Dirjen BK No. 114/2024 — uji kompetensi, resertifikasi, BNSP.",
+    capabilities: ["SKK Tenaga Ahli (jenjang 6–9)", "SKK Tenaga Terampil (jenjang 1–5)", "Uji kompetensi LSP/BNSP", "Perpanjangan & upgrade SKK"],
     status: "idle",
   },
   {
@@ -332,11 +332,11 @@ Saya siapkan checklist dokumen lengkap sesuai bidang usaha Anda?`,
     { role: "orchestrator", content: "Kebutuhan perizinan terdeteksi. Mendelegasikan ke Agen Perizinan — analisis kelayakan SIUJK dimulai.", delay: 800 },
     {
       role: "agent", agentId: "perizinan",
-      content: `Saya bantu pengurusan SIUJK (Surat Izin Usaha Jasa Konstruksi) sesuai Permen PUPR terbaru.
+      content: `Saya bantu pengurusan SIUJK (Surat Izin Usaha Jasa Konstruksi) sesuai regulasi terbaru.
 
 **DASAR HUKUM SIUJK**
 • UU No. 2/2017 tentang Jasa Konstruksi
-• Permen PUPR No. 8/2022 tentang Tata Cara Sertifikasi SBU
+• Permen PU No. 6/2025 tentang Tata Cara Sertifikasi SBU
 • OSS-RBA (PP No. 28/2025 — terbaru)
 
 **PERSYARATAN SIUJK — Checklist Lengkap:**
@@ -421,7 +421,7 @@ SKK PJT sudah ada? Saya koordinasikan dengan Agen SKK untuk proses paralel agar 
     },
   ],
   skk: [
-    { role: "orchestrator", content: "Kebutuhan SKK terdeteksi. Mengakses knowledge base regulasi BNSP & LPJK terbaru. Mendelegasikan ke Agen Sertifikasi SKK.", delay: 800 },
+    { role: "orchestrator", content: "Kebutuhan SKK terdeteksi. Mengakses knowledge base SK Dirjen Bina Konstruksi No. 114/2024 & regulasi BNSP terbaru. Mendelegasikan ke Agen Sertifikasi SKK.", delay: 800 },
     {
       role: "agent", agentId: "skk",
       content: `Saya bantu proses SKK (Sertifikat Kompetensi Kerja) sesuai UUJK No.2/2017 & PerBNSP terbaru.
@@ -431,18 +431,19 @@ Per Pasal 70 UUJK 2017: setiap tenaga kerja konstruksi WAJIB memiliki SKK.
 BNSP 2024: ada 4 juta+ tenaga kerja konstruksi yang belum bersertifikat.
 Tanpa SKK PJT → SBU tidak bisa diterbitkan → tidak bisa ikut tender.
 
-**JENIS SKK KONSTRUKSI:**
+**SKK KONSTRUKSI — SK Dirjen Bina Konstruksi No. 114 Tahun 2024:**
+Tidak ada lagi istilah SKA atau SKT. Semua menggunakan nomenklatur SKK dengan jabatan kerja dan jenjang KKNI.
 
-**SKA (Tenaga Ahli) — Minimal D3/S1:**
+**SKK Tenaga Ahli (Jenjang 6–9) — Minimal D4/S1:**
 Jabatan Kerja & Jenjang (contoh Teknik Sipil):
-• Ahli Teknik Sipil — Muda (S1 + 2 thn pengalaman)
-• Ahli Teknik Sipil — Madya (S1 + 5 thn / S2 + 2 thn)
-• Ahli Teknik Sipil — Utama (S1 + 10 thn / S2 + 7 thn)
+• Ahli Muda (Jenjang 6): S1 + min. 2 thn pengalaman
+• Ahli Madya (Jenjang 7): S1 + 5 thn / S2 + 2 thn
+• Ahli Utama (Jenjang 8): S1 + 10 thn / S2 + 7 thn / S3
 
-Subklasifikasi lainnya: Arsitektur, ME, Geoteknik, Hidrologi, Manajemen Proyek, K3 Konstruksi, dll.
+Bidang lain: Arsitektur, ME, Geoteknik, Hidrologi, Manajemen Proyek, K3 Konstruksi, dll.
 
-**SKT (Tenaga Terampil) — SMK/SMA/D3:**
-• Pelaksana Lapangan Pekerjaan Gedung (Kelas I/II/III)
+**SKK Tenaga Terampil (Jenjang 1–5) — SMK/SMA/D3:**
+• Pelaksana Lapangan Pekerjaan Gedung
 • Surveyor Pemetaan, Estimator Biaya, Operator Alat Berat
 • Mandor Konstruksi & Supervisor Lapangan
 
@@ -455,7 +456,7 @@ Subklasifikasi lainnya: Arsitektur, ME, Geoteknik, Hidrologi, Manajemen Proyek, 
 6. SKK terbit → data otomatis terhubung ke SIKI LPJK
 
 ⏱️ Total: 2–4 minggu
-📅 Masa berlaku: 5 tahun (wajib diperpanjang atau upgrade)
+📅 Masa berlaku: 3 tahun (wajib diperpanjang berbasis portofolio & CPD)
 💰 Biaya: Rp 500.000–2.500.000 per jabatan kerja
 
 **JABATAN KERJA POPULER UNTUK SBU (sebagai PJT):**
@@ -859,8 +860,8 @@ Saya adalah **Orchestrator** yang menganalisis intent Anda, memecah tugas, dan m
 **11 Agen Spesialis — Siap Bekerja Sekarang:**
 • 🏢 **Agen Legalitas** — Pendirian PT/CV, NIB OSS-RBA, KBLI, AHU, NPWP
 • 🛡️ **Agen Perizinan** — SIUJK, IUJK, izin lingkungan, AMDAL, OSS sektoral
-• 🏅 **Agen Sertifikasi SBU** — SBU LPJK (K1/K2/M1/M2/B1/B2/SP), Permen PUPR 8/2022
-• 🎓 **Agen Sertifikasi SKK** — SKA/SKT, LSP/BNSP, semua jabatan kerja & jenjang
+• 🏅 **Agen Sertifikasi SBU** — SBU LPJK (K1/K2/M1/M2/B1/B2/SP), Permen PU No. 6/2025
+• 🎓 **Agen Sertifikasi SKK** — Tenaga Ahli & Terampil, LSP/BNSP, semua jabatan kerja & jenjang (SK Dirjen BK 114/2024)
 • 🔒 **Agen ISO & SMK3** — ISO 9001/14001/45001/37001, PP 50/2012, gap analysis
 • 📄 **Agen Tender** — Go/No-Go scoring, compliance matrix, Perpres 12/2021
 • 📁 **Agen Proyek** — Kontrak KKK, laporan, BAST, klaim, close-out

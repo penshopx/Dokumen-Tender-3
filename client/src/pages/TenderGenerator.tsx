@@ -60,7 +60,7 @@ const dokumenTenderDetail = [
       { nama: "Pakta Integritas", ket: "Pernyataan tidak melakukan KKN/fraud — Perpres 46/2025", wajib: true },
       { nama: "Formulir Isian Kualifikasi", ket: "Data perusahaan, pengalaman, personel kunci, SBU", wajib: true },
       { nama: "Daftar Peralatan Utama", ket: "List alat konstruksi yang dimiliki/dikuasai peserta", wajib: true },
-      { nama: "Daftar Personel Manajerial", ket: "PM, Site Manager, K3 — nama + SKK/SKA + pengalaman", wajib: true },
+      { nama: "Daftar Personel Manajerial", ket: "PM, Site Manager, K3 — nama + SKK + jabatan kerja + pengalaman", wajib: true },
     ],
   },
   {

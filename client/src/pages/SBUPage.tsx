@@ -248,7 +248,6 @@ const gredData = {
       "Referensi proyek selesai min. Rp 500 miliar",
       "SMK3 Gold / ISO 45001:2018",
       "ISO 9001:2015 + ISO 14001:2015",
-      "OHSAS / SMM tersertifikasi lembaga independen",
       "Rekomendasi asosiasi BUJK terakreditasi LPJK",
     ],
     biayaPNBP: "Rp 8.000.000 – Rp 12.000.000",
@@ -369,7 +368,7 @@ const dokumenChecklist: Record<GredKey, Array<{ nama: string; ket: string; wajib
     { nama: "ISO 9001:2015 + ISO 14001:2015", ket: "Mutu & Lingkungan — keduanya wajib untuk B2", wajib: true },
     { nama: "Rekomendasi Asosiasi BUJK (terakreditasi LPJK)", ket: "Asosiasi level nasional terakreditasi", wajib: true },
     { nama: "Bukti Pembayaran PNBP", ket: "Jumlah tertinggi di antara gred", wajib: true },
-    { nama: "OHSAS / SMM dari lembaga sertifikasi independen", ket: "Penguatan sistem manajemen keselamatan", wajib: false },
+    { nama: "IMS (Integrated Management System: ISO 9001 + 14001 + 45001)", ket: "Sangat dianjurkan untuk BUJK B2 berskala nasional/internasional", wajib: false },
   ],
 };
 

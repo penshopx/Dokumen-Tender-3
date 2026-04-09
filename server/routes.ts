@@ -752,13 +752,13 @@ Ada bagian tertentu yang ingin Anda diskusikan lebih lanjut?`,
         },
         skk_info: {
           keywords: ["skk", "ska", "skt", "sertifikat kompetensi", "tenaga ahli", "tenaga terampil"],
-          answer: `SKK atau Sertifikat Kompetensi Kerja adalah sertifikasi yang wajib dimiliki setiap tenaga kerja konstruksi sesuai UU Jasa Konstruksi.
+          answer: `SKK atau Sertifikat Kompetensi Kerja adalah sertifikasi yang wajib dimiliki setiap tenaga kerja konstruksi sesuai UU Jasa Konstruksi. Penting untuk diketahui: istilah SKA (Sertifikat Keahlian) dan SKT (Sertifikat Keterampilan) sudah tidak berlaku lagi — sejak SK Dirjen Bina Konstruksi No. 114 Tahun 2024, semua menggunakan nomenklatur SKK.
 
-Ada dua kategori besar. Untuk tenaga ahli (minimal D3/S1), jenjangnya ada tiga: Ahli Muda butuh S1 + minimal 2 tahun pengalaman, Ahli Madya butuh S1 + 5 tahun atau S2 + 2 tahun, dan Ahli Utama butuh minimal S1 + 10 tahun pengalaman di bidangnya.
+Ada dua kategori besar. Untuk tenaga ahli (minimal D4/S1), jenjangnya tiga: Ahli Muda (jenjang 6, butuh S1 + minimal 2 tahun pengalaman), Ahli Madya (jenjang 7, S1 + 5 tahun atau S2 + 2 tahun), dan Ahli Utama (jenjang 8, S1 + 10 tahun). Ini yang jadi syarat PJT/PJB dalam pengurusan SBU.
 
-Untuk tenaga terampil (lulusan SMK/SMA), jenjangnya 1–6 dan mencakup operator, mandor, teknisi, sampai pelaksana lapangan.
+Untuk tenaga terampil (lulusan SMK/SMA), jenjangnya 1–5 dan mencakup operator, mandor, teknisi, sampai supervisor lapangan.
 
-Prosesnya lewat LSP (Lembaga Sertifikasi Profesi) yang terakreditasi BNSP — dari daftar, submit portofolio, uji kompetensi, sampai SKK terbit biasanya 2–4 minggu. Masa berlaku SKK 5 tahun.
+Prosesnya lewat LSP (Lembaga Sertifikasi Profesi) terakreditasi BNSP — dari daftar, submit portofolio, uji kompetensi, sampai SKK terbit biasanya 2–4 minggu. Masa berlaku SKK 3 tahun, dapat diperpanjang berbasis portofolio dan CPD.
 
 Bidang atau jabatan kerja apa yang sedang Anda cari?`,
         },
@@ -881,16 +881,20 @@ Kalau mau diskusi lebih dalam soal teknis, bisa juga lewat OpenClaw Agent Hub di
 Ada yang ingin segera Anda konsultasikan?`,
         },
         regulasi: {
-          keywords: ["regulasi", "peraturan", "pp 28", "perpres 46", "permen pu", "permen pupr", "uujk", "hukum konstruksi"],
-          answer: `Regulasi konstruksi di Indonesia cukup dinamis, dan 2025 ini ada beberapa perubahan penting yang perlu diperhatikan.
+          keywords: ["regulasi", "peraturan", "pp 28", "perpres 46", "permen pu", "permen pupr", "uujk", "hukum konstruksi", "sk dirjen", "114/2024"],
+          answer: `Regulasi konstruksi di Indonesia cukup dinamis, dan 2024–2025 ini ada beberapa perubahan penting yang perlu diperhatikan.
 
 Untuk pengadaan, Perpres 46/2025 sudah menggantikan Perpres 16/2018 — salah satu perubahan utamanya adalah batas pengadaan langsung naik jadi Rp 200 juta.
 
-Untuk perizinan usaha, PP 28/2025 mengatur OSS-RBA yang sekarang berbasis risiko — jadi tidak semua usaha perlu proses yang sama beratnya.
+Untuk perizinan usaha, PP 28/2025 mengatur OSS-RBA yang sekarang berbasis risiko.
 
-Di sisi SBU, Permen PU 6/2025 mengatur ulang tata cara sertifikasi dan klasifikasi. Sementara untuk kontrak konstruksi, Permen PUPR 22/2023 dan untuk K3 ada Permen PUPR 10/2021 yang mewajibkan RK3K di setiap proyek.
+Di sisi SBU, Permen PU No. 6/2025 mengatur ulang tata cara sertifikasi, klasifikasi, dan subklasifikasi — menggantikan Permen PUPR No. 8/2022.
 
-Regulasi yang mana ingin dibahas lebih lanjut?`,
+Untuk SKK, ada perubahan penting: SK Dirjen Bina Konstruksi No. 114 Tahun 2024 menetapkan daftar jabatan kerja terbaru. Istilah SKA dan SKT sudah tidak berlaku — semuanya SKK.
+
+Untuk kontrak konstruksi, Permen PUPR 22/2023 masih berlaku. Untuk K3, Permen PUPR 10/2021 mewajibkan RK3K di setiap proyek.
+
+Ada regulasi tertentu yang ingin didalami lebih lanjut?`,
         },
       };
 

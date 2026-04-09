@@ -410,7 +410,7 @@ export default function ProyekPage() {
         <div className="grid md:grid-cols-2 gap-6 items-start">
           <div>
             <Badge className="mb-3 bg-orange-600 text-white text-xs px-3 py-1">
-              Permen PUPR 22/2023 × Perpres 46/2025 × PP 22/2020
+              Permen PUPR 22/2023 × Perpres 46/2025 × PP 28/2025
             </Badge>
             <h1 className="text-3xl font-bold text-slate-900 mb-3 leading-tight">
               Dokumen Proyek<br />
