@@ -22,7 +22,9 @@ interface Message {
 function formatMarkdown(text: string): string {
   return text
     .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="underline text-blue-600 hover:text-blue-800 dark:text-blue-400">$1</a>')
     .replace(/\*(.*?)\*/g, '<em>$1</em>')
+    .replace(/^---$/gm, '<hr class="my-2 border-t border-gray-200 dark:border-gray-600"/>')
     .replace(/^• /gm, '&nbsp;&nbsp;• ')
     .replace(/\n/g, '<br/>');
 }
@@ -30,12 +32,14 @@ function formatMarkdown(text: string): string {
 const QUICK_PROMPTS = [
   { icon: FileText, text: "Buatkan draft Surat Penawaran", color: "text-green-500" },
   { icon: Award, text: "Apa saja gred SBU kontraktor?", color: "text-amber-500" },
-  { icon: FolderOpen, text: "Buatkan template RK3K untuk proyek", color: "text-orange-500" },
+  { icon: FolderOpen, text: "Cara daftar dan ikut tender di LPSE?", color: "text-orange-500" },
   { icon: GraduationCap, text: "Cara urus SKK tenaga ahli?", color: "text-purple-500" },
-  { icon: BookMarked, text: "Buatkan draft Pakta Integritas", color: "text-rose-500" },
+  { icon: BookMarked, text: "Apa itu TKDN dan cara memenuhinya?", color: "text-rose-500" },
   { icon: Building2, text: "Langkah pertama jadi kontraktor baru?", color: "text-blue-500" },
-  { icon: Zap, text: "Strategi menang tender konstruksi?", color: "text-teal-500" },
-  { icon: Shield, text: "Bagaimana proses OSS-RBA?", color: "text-indigo-500" },
+  { icon: Zap, text: "Perubahan apa saja di Perpres 46/2025?", color: "text-teal-500" },
+  { icon: Shield, text: "Bagaimana proses OSS-RBA PP 28/2025?", color: "text-indigo-500" },
+  { icon: FileText, text: "Buatkan draft Addendum Kontrak", color: "text-cyan-500" },
+  { icon: Sparkles, text: "Evaluasi penawaran sistem gugur itu apa?", color: "text-yellow-500" },
 ];
 
 const WELCOME_MESSAGE: Message = {

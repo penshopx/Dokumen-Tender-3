@@ -19,7 +19,9 @@ interface Message {
 function formatMarkdown(text: string): string {
   return text
     .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="underline text-blue-600 hover:text-blue-800">$1</a>')
     .replace(/\*(.*?)\*/g, '<em>$1</em>')
+    .replace(/^---$/gm, '<hr class="my-2 border-t border-gray-200"/>')
     .replace(/^• /gm, '&nbsp;&nbsp;• ')
     .replace(/\n/g, '<br/>');
 }

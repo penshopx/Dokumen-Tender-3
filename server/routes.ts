@@ -3181,6 +3181,9 @@ Mau mulai dari mana? Ceritakan kondisi usaha atau kebutuhan yang sedang dihadapi
 
       await new Promise(r => setTimeout(r, 180));
 
+      const chatFooter = `\n\n---\n*Untuk membuat draft dokumen lebih akurat dan lengkap dengan persona dan knowledge base yang relevan, bisa diakses di **[chat.dokumentender.com](https://chat.dokumentender.com)***`;
+      finalAnswer = finalAnswer + chatFooter;
+
       res.json({ 
         reply: finalAnswer,
         timestamp: new Date().toISOString(),
