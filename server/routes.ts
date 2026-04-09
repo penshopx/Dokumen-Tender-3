@@ -1154,6 +1154,127 @@ Ketiga, dokumen keuangan: laporan keuangan dua tahun terakhir, neraca, laba rugi
 
 Ada bagian tertentu yang ingin Anda diskusikan lebih lanjut?`,
         },
+        skk_jabatan_kerja: {
+          keywords: ["jabatan kerja skk", "daftar jabatan kerja", "jabatan konstruksi", "ahli teknik jalan", "ahli teknik jembatan", "ahli sumber daya air", "ahli geoteknik", "ahli bangunan gedung", "arsitek skk", "ahli mekanikal", "ahli elektrikal", "ahli k3", "ahli manajemen konstruksi", "ahli manajemen mutu", "operator alat berat", "mandor", "tukang", "surveyor", "juru gambar", "drafter", "pelaksana bangunan", "skk teknik sipil", "skk arsitektur", "skk mekanikal", "skk elektrikal", "skk k3 konstruksi"],
+          answer: `Berikut daftar jabatan kerja SKK konstruksi sesuai **SK Dirjen Bina Konstruksi No. 114 Tahun 2024**:
+
+**BIDANG TEKNIK SIPIL (Tenaga Ahli)**
+| Kode | Jabatan Kerja | Jenjang | Relevansi SBU |
+|------|--------------|---------|---------------|
+| SKK-S-001 | Ahli Teknik Jalan | 6–8 | BS001, BS002 |
+| SKK-S-002 | Ahli Teknik Jembatan | 7–8 | BS002 |
+| SKK-S-003 | Ahli Teknik Sumber Daya Air | 6–8 | BS004, BS005 |
+| SKK-S-004 | Ahli Teknik Geoteknik | 7–8 | KK001 (Spesialis) |
+| SKK-S-005 | Ahli Teknik Bangunan Gedung | 6–8 | BG001–BG009 |
+
+**BIDANG ARSITEKTUR (Tenaga Ahli)**
+| Kode | Jabatan Kerja | Jenjang |
+|------|--------------|---------|
+| SKK-A-001 | Arsitek | 6–8 |
+| SKK-A-002 | Ahli Desain Interior | 6–7 |
+| SKK-A-003 | Ahli Teknik Lanskap | 6–7 |
+
+**BIDANG MEKANIKAL-ELEKTRIKAL (Tenaga Ahli)**
+| Kode | Jabatan Kerja | Jenjang |
+|------|--------------|---------|
+| SKK-ME-001 | Ahli Teknik Tenaga Listrik | 6–8 |
+| SKK-ME-002 | Ahli Teknik Mekanikal | 6–8 |
+| SKK-ME-003 | Ahli Teknik Sistem Proteksi Kebakaran | 6–7 |
+
+**BIDANG MANAJEMEN & K3 (Tenaga Ahli)**
+| Kode | Jabatan Kerja | Jenjang | Catatan |
+|------|--------------|---------|---------|
+| SKK-M-001 | Ahli Manajemen Konstruksi | 6–8 | Wajib sebagai PM proyek |
+| SKK-M-002 | Ahli K3 Konstruksi | 6–8 | Wajib di setiap proyek risiko tinggi |
+| SKK-M-003 | Ahli Manajemen Mutu Konstruksi | 6–7 | Untuk sistem ISO 9001 |
+
+**TENAGA TERAMPIL (Jenjang 1–5)**
+| Kode | Jabatan Kerja | Jenjang |
+|------|--------------|---------|
+| SKK-T-001 | Pelaksana Bangunan Gedung/Penyelia | 4–5 |
+| SKK-T-002 | Tukang Batu/Beton | 3–4 |
+| SKK-T-003 | Operator Alat Berat | 3–5 |
+| SKK-T-004 | Mandor Konstruksi Bangunan | 4–5 |
+| SKK-T-005 | Juru Gambar / Drafter | 4–5 |
+| SKK-T-006 | Surveyor Pemetaan Konstruksi | 4–5 |
+
+Ada 600+ skema sertifikasi SKK di BNSP — daftar di atas adalah yang paling umum dibutuhkan. Jabatan kerja dan jenjang apa yang sedang dicari?`,
+        },
+        skk_jenjang: {
+          keywords: ["jenjang skk", "jenjang kkni", "jenjang 6", "jenjang 7", "jenjang 8", "ahli muda", "ahli madya", "ahli utama", "jenjang 1", "jenjang 2", "jenjang 3", "jenjang 4", "jenjang 5", "operator", "pelaksana terampil", "perbedaan jenjang", "syarat jenjang skk"],
+          answer: `Jenjang SKK mengikuti 9 tingkat **KKNI (Kerangka Kualifikasi Nasional Indonesia)** sesuai PP No. 28 Tahun 2025:
+
+**TENAGA TERAMPIL (Jenjang 1–5)**
+| Jenjang | Label | Pendidikan Min. | Pengalaman |
+|---------|-------|-----------------|-----------|
+| 1–2 | Operator Dasar | SD / SMP | – |
+| 3 | Pelaksana Terampil Muda | SMP / SMK | Min. 2 tahun |
+| 4 | Pelaksana Terampil Madya | SMK | Min. 3 tahun |
+| 5 | Pelaksana Terampil Utama / Teknisi | SMK / D3 | Min. 5 tahun |
+
+**TENAGA AHLI (Jenjang 6–9)**
+| Jenjang | Label | Pendidikan Min. | Pengalaman Kerja |
+|---------|-------|-----------------|-----------------|
+| 6 | Ahli Muda | S1 / D4 | Min. 2 tahun |
+| 7 | Ahli Madya | S1 + 5 thn atau S2 + 2 thn | Min. 5 tahun (S1) |
+| 8 | Ahli Utama | S1 + 10 thn, S2 + 7 thn, atau S3 | Min. 10 tahun (S1) |
+| 9 | Ahli Utama Senior / Pakar | S3 / Profesor | Min. 15+ tahun |
+
+**Kaitannya dengan SBU:**
+- Gred K1–K2 (Kecil): PJT minimal SKK Jenjang **6** (Ahli Muda)
+- Gred M1–M2 (Menengah): PJT minimal SKK Jenjang **7** (Ahli Madya)
+- Gred B1–B2 (Besar): PJT minimal SKK Jenjang **8** (Ahli Utama)
+
+Satu SKK tidak boleh dipakai sebagai PJT/PJB di dua perusahaan sekaligus — ini yang sering jadi masalah saat pengajuan SBU.
+
+Jenjang berapa yang sedang ingin dikejar?`,
+        },
+        skk_persyaratan: {
+          keywords: ["syarat skk", "dokumen skk", "persyaratan skk", "berkas skk", "daftar skk", "pendaftaran skk", "asesmen skk", "uji kompetensi", "portofolio skk", "cv skk", "ijazah skk", "biaya skk", "lama proses skk"],
+          answer: `Persyaratan SKK dibagi berdasarkan kategori:
+
+**TENAGA TERAMPIL (Jenjang 1–5)**
+Dokumen yang diperlukan:
+- KTP yang masih berlaku
+- Ijazah SD/SMP/SMK sesuai jenjang
+- Pas foto 4×6 latar merah (4 lembar)
+- CV / Daftar Riwayat Hidup
+- Surat keterangan pengalaman kerja (jika ada)
+- Portofolio / foto dokumentasi pekerjaan lapangan
+- Sertifikat pelatihan BLK/BPVP (jika ada — sangat membantu)
+
+Estimasi waktu: **3–7 hari kerja** | Biaya LSP: **Rp 300.000 – Rp 800.000**
+
+---
+**TENAGA AHLI (Jenjang 6–8)**
+Dokumen yang diperlukan:
+- KTP yang masih berlaku
+- Ijazah D4/S1/S2/S3 yang dilegalisir
+- Transkrip nilai akademis
+- Pas foto 4×6 latar merah (4 lembar)
+- CV lengkap dengan rincian pengalaman proyek
+- Surat keterangan pengalaman kerja + Surat Referensi dari pemberi kerja
+- Portofolio minimal 3–5 proyek (dokumen kontrak/SPK/BAST)
+- NPWP pribadi aktif
+- STR/izin profesi jika berlaku (Arsitek: IAI, dll)
+
+Estimasi waktu: **7–14 hari kerja** | Biaya LSP: **Rp 1.500.000 – Rp 4.000.000**
+
+---
+**PJT / PJB untuk SBU (Tambahan setelah SKK terbit)**
+- SKK Tenaga Ahli yang masih berlaku (sesuai jenjang gred SBU)
+- Surat pernyataan menjabat PJT/PJB di BUJK (bermaterai)
+- Tidak boleh double jabatan di perusahaan lain
+- SK pengangkatan dari Direktur Utama
+- Kontrak kerja aktif dengan BUJK
+- Bukti BPJS Ketenagakerjaan dari BUJK
+
+**Alur proses SKK:** Identifikasi jabatan & jenjang → Pilih LSP terakreditasi BNSP → Daftar & submit dokumen → Verifikasi portofolio → Uji kompetensi → Pleno LSP → SKK terbit → Integrasi ke SIKI LPJK.
+
+SKK berlaku **3 tahun**, dapat diperpanjang berbasis CPD (min. 40 SKS/tahun untuk Tenaga Ahli).
+
+Ada yang ingin diperjelas lebih lanjut?`,
+        },
         skk_info: {
           keywords: ["skk", "ska", "skt", "sertifikat kompetensi", "tenaga ahli", "tenaga terampil"],
           answer: `SKK (Sertifikat Kompetensi Kerja) adalah sertifikasi wajib setiap tenaga kerja konstruksi sesuai UU Jasa Konstruksi. Istilah SKA dan SKT sudah tidak berlaku sejak SK Dirjen Bina Konstruksi No. 114 Tahun 2024 — semuanya SKK.
